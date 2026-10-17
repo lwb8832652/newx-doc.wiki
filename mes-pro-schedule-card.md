@@ -1,7 +1,5 @@
 # 【生产】生产排产、工序流转卡
 
-> 原文：https://doc.iocoder.cn/mes/pro/schedule-card/
-
 生产排产与工序流转卡模块，由 `yudao-module-mes` 后端模块的 `pro.task` 和 `pro.card` 包实现，是生产管理中承接工单、驱动车间实际执行的核心环节。
 
 - **生产排产（生产任务）**：在实际生产中，同一道工序可能由多个工作站协同完成。生产排产就是将已确认的生产工单按工艺路线中的各道工序，分解为具体可执行的生产任务，指定到对应工作站。每个任务包含工作站、排产数量、开始时间、生产时长等信息，排产结果通过**甘特图**可视化展示，便于对多个工单的时间分布和资源分配进行统筹调整。
@@ -24,19 +22,19 @@ CREATE TABLE `mes_pro_task` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `code` varchar(64) NOT NULL COMMENT '任务编码',
   `name` varchar(255) NOT NULL COMMENT '任务名称',
-    
+
   `work_order_id` bigint NOT NULL COMMENT '生产工单编号',
   `workstation_id` bigint NOT NULL COMMENT '工作站编号',
   `route_id` bigint NOT NULL COMMENT '工艺路线编号',
   `process_id` bigint NOT NULL COMMENT '工序编号',
   `item_id` bigint NOT NULL COMMENT '产品物料编号',
-    
+
   `quantity` decimal(14,2) NOT NULL DEFAULT '0.00' COMMENT '排产数量',
   `produced_quantity` decimal(14,2) NOT NULL DEFAULT '0.00' COMMENT '已生产数量',
   `qualify_quantity` decimal(14,2) NOT NULL DEFAULT '0.00' COMMENT '合格品数量',
   `unqualify_quantity` decimal(14,2) NOT NULL DEFAULT '0.00' COMMENT '不良品数量',
   `changed_quantity` decimal(14,2) NOT NULL DEFAULT '0.00' COMMENT '调整数量',
-    
+
   `client_id` bigint DEFAULT NULL COMMENT '客户编号',
   `start_time` datetime DEFAULT NULL COMMENT '开始生产时间',
   `duration` int NOT NULL DEFAULT '1' COMMENT '生产时长（工作日，1=8小时）',
@@ -44,7 +42,7 @@ CREATE TABLE `mes_pro_task` (
   `color_code` char(7) DEFAULT '#00AEF3' COMMENT '甘特图显示颜色',
   `finish_date` datetime DEFAULT NULL COMMENT '完成日期',
   `cancel_date` datetime DEFAULT NULL COMMENT '取消日期',
-    
+
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '任务状态',
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`id`)
@@ -65,11 +63,11 @@ CREATE TABLE `mes_pro_task` (
 
 | 字段 | 说明 |
 | --- | --- |
-| `quantity` | 排产数量（创建任务时填写） |
-| `produced_quantity` | 已生产数量（仅关键工序回写：关键非质检工序审批通过时即时累加，关键质检工序在 IPQC 完成后累加；非关键工序不更新） |
-| `qualify_quantity` | 合格品数量（回写时机同上） |
-| `unqualify_quantity` | 不良品数量（回写时机同上） |
-| `changed_quantity` | 调整数量（用于生产过程中的数量变更） |
+| `quantity` | 排产数量（创建任务时填写）|
+| `produced_quantity` | 已生产数量（仅关键工序回写：关键非质检工序审批通过时即时累加，关键质检工序在 IPQC 完成后累加；非关键工序不更新）|
+| `qualify_quantity` | 合格品数量（回写时机同上）|
+| `unqualify_quantity` | 不良品数量（回写时机同上）|
+| `changed_quantity` | 调整数量（用于生产过程中的数量变更）|
 
 ⑦ `client_id` 关联 `mes_md_client` 表（客户），创建任务时若未指定客户，系统自动从工单中继承，详见 [《【基础】客户管理、供应商管理》](mes-md-client-vendor)。
 
@@ -157,25 +155,25 @@ mes\_pro\_task\_issue 表结构
 ```SQL
 CREATE TABLE `mes_pro_task_issue` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `task_id` bigint NOT NULL COMMENT '生产任务编号',
   `work_order_id` bigint DEFAULT NULL COMMENT '生产工单编号',
   `workstation_id` bigint DEFAULT NULL COMMENT '工作站编号',
-    
+
   `source_doc_type` varchar(64) DEFAULT NULL COMMENT '来源单据类型',
   `source_doc_id` bigint NOT NULL COMMENT '来源单据编号',
   `source_line_id` bigint DEFAULT NULL COMMENT '来源单据行编号',
   `source_doc_code` varchar(64) DEFAULT NULL COMMENT '来源单据编码',
-    
+
   `batch_code` varchar(64) DEFAULT NULL COMMENT '投料批次',
-  
+
   `item_id` bigint DEFAULT NULL COMMENT '产品物料编号',
   `unit_measure_id` bigint DEFAULT NULL COMMENT '单位编号',
-  
+
   `issued_quantity` decimal(12,2) DEFAULT '0.00' COMMENT '总投料数量',
   `available_quantity` decimal(12,2) DEFAULT '0.00' COMMENT '当前可用数量',
   `used_quantity` decimal(12,2) DEFAULT '0.00' COMMENT '当前使用数量',
-    
+
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 生产任务投料';
@@ -203,16 +201,16 @@ CREATE TABLE `mes_pro_task_issue` (
 CREATE TABLE `mes_pro_card` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `code` varchar(64) NOT NULL COMMENT '流转卡编码',
-    
+
   `work_order_id` bigint NOT NULL COMMENT '生产工单编号',
-    
+
   `item_id` bigint NOT NULL COMMENT '产品物料编号',
   `batch_code` varchar(64) DEFAULT NULL COMMENT '批次号',
-    
+
   `transfered_quantity` decimal(14,2) NOT NULL DEFAULT '0.00' COMMENT '流转数量',
-    
+
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '状态',
-  
+
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 生产流转卡';
@@ -284,26 +282,26 @@ mes\_pro\_card\_process 表结构
 ```SQL
 CREATE TABLE `mes_pro_card_process` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `card_id` bigint NOT NULL COMMENT '流转卡编号',
-    
+
   `sort` int DEFAULT NULL COMMENT '序号',
-    
+
   `process_id` bigint DEFAULT NULL COMMENT '工序编号',
-    
+
   `input_time` datetime DEFAULT NULL COMMENT '进入工序时间',
   `output_time` datetime DEFAULT NULL COMMENT '出工序时间',
-    
+
   `input_quantity` decimal(14,2) DEFAULT NULL COMMENT '投入数量',
   `output_quantity` decimal(14,2) DEFAULT NULL COMMENT '产出数量',
   `unqualified_quantity` decimal(14,2) DEFAULT NULL COMMENT '不合格品数量',
-    
+
   `workstation_id` bigint DEFAULT NULL COMMENT '工位编号',
-    
+
   `user_id` bigint DEFAULT NULL COMMENT '操作人编号',
-    
+
   `ipqc_id` bigint DEFAULT NULL COMMENT '过程检验单编号',
-    
+
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`id`),
   KEY `idx_card_id` (`card_id`)

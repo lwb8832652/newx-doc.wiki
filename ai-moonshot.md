@@ -1,7 +1,5 @@
 # 【模型接入】月之暗面
 
-> 原文：https://doc.iocoder.cn/ai/moonshot/
-
 项目基于 Spring AI + 自己实现的 `models/moonshot`，实现 [Moonshot](https://www.moonshot.cn/)  的接入，底层复用兼容 OpenAI 协议的客户端：
 
 | 功能 | 模型 | Spring AI 客户端 |

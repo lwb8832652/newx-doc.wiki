@@ -1,7 +1,5 @@
 # 移动端 FMS
 
-> 原文：https://doc.iocoder.cn/fms/mobile/
-
 友情提示
 
 本文讲解 yudao 移动端（uni-app 版）的 FMS 系统，重点说清楚两件事：FMS 已经提供手机端、当前支持的主要功能。

@@ -1,7 +1,5 @@
 # 【v2025-08】
 
-> 原文：https://doc.iocoder.cn/changelog/2025-08/
-
 ## 完善 vben5(antd) 工作流、迁移 vben5(ep) 商城、支持 IoT TCP 协议
 
 ### 📈 Statistic

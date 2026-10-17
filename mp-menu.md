@@ -1,7 +1,5 @@
 # 公众号菜单
 
-> 原文：https://doc.iocoder.cn/mp/menu/
-
 本章节，讲解公众号菜单的相关内容，对应 [公众号管理 -> 菜单管理] 菜单，对应 [《微信公众号官方文档 —— 自定义菜单》](https://developers.weixin.qq.com/doc/offiaccount/Custom_Menus/Creating_Custom-Defined_Menu.html)  文档。如下图所示：
 
 ![界面](images/88582cb5cf3e.png)

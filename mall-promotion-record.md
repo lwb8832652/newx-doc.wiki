@@ -1,7 +1,5 @@
 # 【营销】满减送活动
 
-> 原文：https://doc.iocoder.cn/mall/promotion-record/
-
 满减送活动，主要由 `yudao-module-promotion` 后端模块的 `reward` 实现，支持减金额、减运费、送积分、送优惠券等等。
 
 ## 1. 表结构
@@ -15,12 +13,12 @@ CREATE TABLE `promotion_reward_activity` (
   `start_time` datetime NOT NULL COMMENT '开始时间',
   `end_time` datetime NOT NULL COMMENT '结束时间',
   `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '备注',
-  
+
   `status` tinyint NOT NULL DEFAULT '-1' COMMENT '活动状态',
-  
+
   `product_scope` tinyint NOT NULL COMMENT '商品范围',
   `product_scope_values` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '商品范围编号的数组',
-  
+
   `condition_type` tinyint NOT NULL DEFAULT '-1' COMMENT '条件类型',
   `rules` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '优惠规则的数组',
   PRIMARY KEY (`id`) USING BTREE

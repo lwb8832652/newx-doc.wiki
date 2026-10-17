@@ -1,7 +1,5 @@
 # 微信小程序登录
 
-> 原文：https://doc.iocoder.cn/member/weixin-lite-login/
-
 前置阅读文章：
 
 - [《用户体系》](user-center)

@@ -1,7 +1,5 @@
 # 【库存】库存记录、流水、统计
 
-> 原文：https://doc.iocoder.cn/wms/inventory/
-
 库存模块由 **2 张数据表** + 1 个事务服务组成，对应下文 3 节：
 
 - §1 **库存记录**（`wms_inventory` 表）：按 `仓库 + SKU` 聚合的**实时**数量。用户**只读**，无直接 CRUD 接口。
@@ -56,12 +54,12 @@ CREATE TABLE `wms_inventory` (
 
 `InventorySelect.vue`（`@/views/wms/inventory/components/InventorySelect.vue`）是**出库 / 移库**单据明细行选择"可用库存"的统一弹窗组件（宽 80% Dialog）。与商品 SKU 选择器（[§1.4 SKU 选择器](wms-md-item#_1-4-sku-选择器)）的关键差异：
 
-| 维度 | SKU 选择器（`ItemSkuSelect.vue`） | 库存选择器（`InventorySelect.vue`） |
+| 维度 | SKU 选择器（`ItemSkuSelect.vue`）| 库存选择器（`InventorySelect.vue`）|
 | --- | --- | --- |
-| 数据源 | `wms_item_sku`（全量 SKU） | `wms_inventory`（按 `仓库 + SKU` 的库存行，且仅取 `quantity > 0`） |
-| 使用场景 | 入库（加库存）、盘库（手工添加首次出现的 SKU 行） | 出库、移库 —— 必须基于现有库存的"扣减 / 转移"类操作 |
+| 数据源 | `wms_item_sku`（全量 SKU）| `wms_inventory`（按 `仓库 + SKU` 的库存行，且仅取 `quantity > 0`）|
+| 使用场景 | 入库（加库存）、盘库（手工添加首次出现的 SKU 行）| 出库、移库 —— 必须基于现有库存的"扣减 / 转移"类操作 |
 | props | 无强制依赖 | `warehouseId` **必填**，未传则提示"请先选择仓库" |
-| 返回字段 | SKU 全属性 | SKU + 仓库 + `availableQuantity`（可用库存） |
+| 返回字段 | SKU 全属性 | SKU + 仓库 + `availableQuantity`（可用库存）|
 
 > 盘库另有「**导入仓库库存**」按钮（调 `InventoryApi.getInventoryList`）一次性拉取仓库全部余额作为账面快照，详见 [《【单据】盘库》§1.4 新增](wms-order-check#新增)。
 

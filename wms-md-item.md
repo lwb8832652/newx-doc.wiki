@@ -1,7 +1,5 @@
 # 【基础】商品、SKU、分类、品牌
 
-> 原文：https://doc.iocoder.cn/wms/md/item/
-
 WMS 物料体系由 4 张表组成，对应 3 个独立菜单 + 1 张子表：
 
 - **商品**（`wms_item`）+ **SKU**（`wms_item_sku`，子表）：一个商品对应至少 1 个 SKU，在商品管理弹窗中同步维护。

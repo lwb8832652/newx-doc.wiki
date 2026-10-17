@@ -1,7 +1,5 @@
 # 会员用户、标签、分组
 
-> 原文：https://doc.iocoder.cn/member/user/
-
 本小节，我们主要看看会员用户、标签、分组相关的表。如下图所示：
 
 ![表关系](images/249b034f78df.png)
@@ -31,13 +29,13 @@ CREATE TABLE `member_user` (
   `area_id` bigint DEFAULT NULL COMMENT '所在地',
   `birthday` datetime DEFAULT NULL COMMENT '出生日期',
   `mark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '会员备注',
-  
+
   `tag_ids` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '用户标签编号列表，以逗号分隔',
   `group_id` bigint DEFAULT NULL COMMENT '用户分组编号',
-  
+
   `level_id` bigint DEFAULT NULL COMMENT '等级编号',
   `experience` int NOT NULL DEFAULT '0' COMMENT '经验',
-  
+
   `point` int NOT NULL DEFAULT '0' COMMENT '积分',
 
   PRIMARY KEY (`id`) USING BTREE

@@ -1,7 +1,5 @@
 # 【社保】社保管理
 
-> 原文：https://doc.iocoder.cn/hrm/insurance/
-
 社保管理模块，由 `yudao-module-hrm` 后端模块的 `insurance`、`portal.insurance` 包实现，前端实现在 `@/views/hrm/insurance` 和 `@/views/hrm/portal/insurance` 目录。
 
 模块采用「**当前配置 + 月度快照**」的设计：参保方案随时可以调整，但每张月表在生成时会把方案项目复制成 JSON 快照，因此历史月份的缴费口径不会被后续改动影响。

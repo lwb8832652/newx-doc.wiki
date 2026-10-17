@@ -1,7 +1,5 @@
 # 【质量】检测项设置、常见缺陷
 
-> 原文：https://doc.iocoder.cn/mes/qc/base/
-
 质量管理覆盖**来料检验**（IQC）、**过程检验**（IPQC）、**出货检验**（OQC）、**退货检验**（RQC）四个环节，贯穿从原材料入库到成品出货的全流程。本文介绍质量检验的基础数据，由 `yudao-module-mes` 后端模块的 `qc.indicator`、`qc.defect` 包实现。
 
 本文涉及两个子模块：
@@ -26,7 +24,7 @@ CREATE TABLE `mes_qc_indicator` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `code` varchar(64) NOT NULL COMMENT '检测项编码',
   `name` varchar(255) NOT NULL COMMENT '检测项名称',
-    
+
   `type` tinyint NOT NULL COMMENT '检测项类型',
 
   `tool` varchar(255) DEFAULT NULL COMMENT '检测工具',
@@ -73,7 +71,7 @@ CREATE TABLE `mes_qc_defect` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `code` varchar(64) NOT NULL COMMENT '缺陷编码',
   `name` varchar(500) NOT NULL COMMENT '缺陷描述',
-    
+
   `type` tinyint NOT NULL COMMENT '检测项类型',
   `level` int NOT NULL COMMENT '缺陷等级',
 
@@ -107,7 +105,7 @@ CREATE TABLE `mes_qc_defect` (
 基础数据在质量检验体系中的位置
 
 ```
-检测项设置 ──→ 质检方案（模板） ──→ 来料检验(IQC) / 过程检验(IPQC) / 出货检验(OQC) / 退货检验(RQC)
+检测项设置 ──→ 质检方案（模板）──→ 来料检验(IQC) / 过程检验(IPQC) / 出货检验(OQC) / 退货检验(RQC)
                                                     │
 常见缺陷   ──→ 缺陷记录（检验过程中引用）──────────────┘
 ```

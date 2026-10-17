@@ -1,7 +1,5 @@
 # 服务监控
 
-> 原文：https://doc.iocoder.cn/server-monitor/
-
 系统使用 Spring Boot Admin 和 SkyWalking 实现后端服务的监控。
 
 ## 1. Spring Boot Admin

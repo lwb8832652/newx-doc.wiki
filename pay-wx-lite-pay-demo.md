@@ -1,7 +1,5 @@
 # 微信小程序支付接入
 
-> 原文：https://doc.iocoder.cn/pay/wx-lite-pay-demo/
-
 前置阅读：
 
 ① 阅读 [《支付功能开启》](pay-build) 和 [《支付宝支付接入》](pay-alipay-pay-demo) 文档，一定要先跑通支付宝支付流程！！！不跑通支付宝，微信小程序支付更跑不通。

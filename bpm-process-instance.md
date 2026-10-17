@@ -1,7 +1,5 @@
 # 流程发起、取消、重新发起
 
-> 原文：https://doc.iocoder.cn/bpm/process-instance/
-
 相关视频：
 
 - [11、如何实现流程的发起？](https://t.zsxq.com/04jyvNfqj)

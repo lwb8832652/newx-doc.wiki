@@ -1,7 +1,5 @@
 # 【仓库】外协发料、外协入库
 
-> 原文：https://doc.iocoder.cn/mes/wm/outsource/
-
 外协收发料模块，由 `yudao-module-mes` 后端模块的 `wm.outsourceissue`、`wm.outsourcereceipt` 包实现，覆盖外协（代工）场景中原材料从仓库发往外协供应商、以及外协成品从供应商入库的**完整外协物料流转链路**。
 
 本文涉及两个子模块：
@@ -212,7 +210,7 @@ CREATE TABLE `mes_wm_outsource_receipt` (
 | 状态值 | 枚举 | 说明 | 可执行操作 |
 | --- | --- | --- | --- |
 | 0 | `PREPARE` | 草稿 | 编辑、提交、删除 |
-| 1 | `CONFIRMED` | 待检验 | —（需前往待检任务处理） |
+| 1 | `CONFIRMED` | 待检验 | —（需前往待检任务处理）|
 | 2 | `APPROVING` | 待上架 | 执行上架、取消 |
 | 3 | `APPROVED` | 待执行入库 | 完成入库、取消 |
 | 4 | `FINISHED` | 已完成 | — |

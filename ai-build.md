@@ -1,7 +1,5 @@
 # 功能开启
 
-> 原文：https://doc.iocoder.cn/ai/build/
-
 进度说明：
 
 - 管理后台，请使用 <https://gitee.com/yudaocode/yudao-ui-admin-vue3> 仓库的 `master` 分支
@@ -125,7 +123,7 @@ CREATE TABLE `ai_model` (
   `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '模型名字',
   `sort` int NOT NULL COMMENT '排序',
   `status` tinyint NOT NULL COMMENT '状态',
-  
+
   `key_id` bigint NOT NULL COMMENT 'API 秘钥编号',
   `platform` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '模型平台',
 

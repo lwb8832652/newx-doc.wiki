@@ -1,7 +1,5 @@
 # 【绩效】绩效模板、绩效计划
 
-> 原文：https://doc.iocoder.cn/hrm/performance/template-plan/
-
 绩效模板与计划模块，由 `yudao-module-hrm` 后端模块的 `performance.config`、`performance.plan` 包实现，前端实现在 `@/views/hrm/performance/config` 和 `@/views/hrm/performance/plan` 目录。
 
 本文解决的是「**考什么、谁来评分、如何确认结果**」：管理端先维护考核指标模板和结果模板，再通过四步表单创建绩效计划并确定参评范围。计划启动后的员工任务与绩效档案，详见 [《【绩效】绩效考核、绩效档案》](hrm-performance-assessment)。
@@ -351,7 +349,7 @@ appeal\_stages JSON 字段结构
 
 | 状态值 | 枚举 | 说明 | 可执行操作 |
 | --- | --- | --- | --- |
-| 1 | `DRAFT` | 草稿 | —（当前创建接口不产生草稿） |
+| 1 | `DRAFT` | 草稿 | —（当前创建接口不产生草稿）|
 | 2 | `NOT_STARTED` | 未开始 | 编辑、增减参评员工、启动、删除 |
 | 3 | `RUNNING` | 进行中 | 开启评分、发起绩效面谈、归档、终止 |
 | 4 | `ARCHIVED` | 已归档 | 查看考核设置、删除 |

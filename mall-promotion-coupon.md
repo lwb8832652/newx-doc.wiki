@@ -1,7 +1,5 @@
 # 【营销】优惠劵
 
-> 原文：https://doc.iocoder.cn/mall/promotion-coupon/
-
 优惠劵功能，主要由 `yudao-module-promotion` 后端模块的 `coupon` 实现，包括两部分：优惠劵模版、优惠劵。如下图所示：
 
 ![表关系](images/0e9cdecdffd0.png)
@@ -18,25 +16,25 @@
 CREATE TABLE `promotion_coupon_template` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '模板编号，自增唯一。',
   `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '优惠劵名',
-  
+
   `status` tinyint NOT NULL COMMENT '状态',
 
-  `take_type` tinyint NOT NULL COMMENT '领取方式',  
+  `take_type` tinyint NOT NULL COMMENT '领取方式',
   `total_count` int NOT NULL COMMENT '发放数量, -1 - 则表示不限制',
   `take_limit_count` tinyint NOT NULL COMMENT '每人限领个数, -1 - 则表示不限制',
   `take_count` int NOT NULL DEFAULT '0' COMMENT '领取优惠券的数量',
   `use_count` int NOT NULL DEFAULT '0' COMMENT '使用优惠券的次数',
-  
+
   `use_price` int NOT NULL COMMENT '是否设置满多少金额可用，单位：分',
   `product_scope` tinyint NOT NULL COMMENT '商品范围',
   `product_scope_values` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '商品范围编号的数组',
-  
+
   `validity_type` tinyint NOT NULL COMMENT '生效日期类型',
   `valid_start_time` datetime DEFAULT NULL COMMENT '固定日期-生效开始时间',
   `valid_end_time` datetime DEFAULT NULL COMMENT '固定日期-生效结束时间',
   `fixed_start_term` int DEFAULT NULL COMMENT '领取日期-开始天数',
   `fixed_end_term` int DEFAULT NULL COMMENT '领取日期-结束天数',
-  
+
   `discount_type` int NOT NULL COMMENT '优惠类型：1-代金劵；2-折扣劵\n',
   `discount_percent` tinyint DEFAULT NULL COMMENT '折扣百分比',
   `discount_price` int DEFAULT NULL COMMENT '优惠金额，单位：分',
@@ -98,7 +96,7 @@ CREATE TABLE `promotion_coupon_template` (
 ```SQL
 CREATE TABLE `promotion_coupon` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '优惠劵编号',
-  
+
   `template_id` bigint NOT NULL COMMENT '优惠劵模板编号',
   `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '优惠劵名',
   `use_price` int NOT NULL COMMENT '是否设置满多少金额可用，单位：分',
@@ -111,7 +109,7 @@ CREATE TABLE `promotion_coupon` (
   `discount_percent` tinyint DEFAULT NULL COMMENT '折扣百分比',
   `discount_price` int DEFAULT NULL COMMENT '优惠金额，单位：分',
   `discount_limit_price` int DEFAULT NULL COMMENT '折扣上限',
-  
+
   `user_id` bigint NOT NULL COMMENT '用户编号',
 
   `status` tinyint NOT NULL COMMENT '优惠码状态；1-未使用；2-已使用；3-已失效',

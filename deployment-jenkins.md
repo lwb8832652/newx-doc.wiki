@@ -1,7 +1,5 @@
 # Jenkins 部署
 
-> 原文：https://doc.iocoder.cn/deployment-jenkins/
-
 本小节，讲解如何将前端 + 后端项目，**使用 Jenkins 工具**，部署到 dev 开发环境下的一台 Linux 服务器上。如下图所示：
 
 ![Jenkins 部署](images/122cd0449485.png)

@@ -1,7 +1,5 @@
 # 【组织】工作台、组织架构
 
-> 原文：https://doc.iocoder.cn/hrm/organization/
-
 工作台与组织架构模块，由 `yudao-module-hrm` 后端模块的 `home`、`employee`、`portal.home` 包实现，前端实现在 `@/views/hrm/home`、`@/views/hrm/dept` 和 `@/views/hrm/portal/home` 目录。
 
 它是 HRM 的**入口页面**，把分散在各业务域的数据聚合成三类工作台，并复用 System 部门树呈现组织关系：

@@ -1,7 +1,5 @@
 # 功能开启
 
-> 原文：https://doc.iocoder.cn/iot/build/
-
 进度说明：
 
 - 管理后台，请使用 <https://gitee.com/yudaocode/yudao-ui-admin-vue3> 仓库的 `master` 分支
@@ -68,7 +66,7 @@ docker exec -it tdengine /bin/bash
 taos
 
 ## 进入 TDengine CLI 后，执行以下 SQL 命令创建数据库：
-CREATE DATABASE ruoyi_vue_pro; 
+CREATE DATABASE ruoyi_vue_pro;
 ```
 
 默认的账号是 `root`，密码是 `taosdata`。

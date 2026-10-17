@@ -1,7 +1,5 @@
 # 【办公】企业邮箱
 
-> 原文：https://doc.iocoder.cn/oa/mail/
-
 企业邮箱，由 `yudao-module-oa` 后端模块的 `mail` 包实现，前端实现在 `@/views/oa/mail/provider`、`@/views/oa/mail/account`、`@/views/oa/mail/inbox` 目录。
 
 企业邮箱通过 IMAP 读取邮件，通过 SMTP 发送邮件。管理员维护邮件服务配置，用户绑定自己的邮箱账号；文件夹、邮件索引和已读取正文分别保存，附件文件仍从远端邮件服务器读取。
@@ -276,7 +274,7 @@ recipients / ccs / reply\_tos（地址列表）与 attachments（附件目录）
 | 场景 | 关键能力 | 说明 | 可执行操作 |
 | --- | --- | --- | --- |
 | 同步索引 | 账号行锁 | `lockMailAccount` 串行化同一账号的同步与写操作 | 同步、查看、已读、删除、草稿、发送 |
-| 非回收站删除 | IMAP `MOVE` | 移到远端 `TRASH` | 删除（软删远端） |
+| 非回收站删除 | IMAP `MOVE` | 移到远端 `TRASH` | 删除（软删远端）|
 | 回收站删除 | IMAP `UIDPLUS` | 按 UID `expunge` 指定邮件 | 彻底删除 |
 | 草稿 / 发送 | IMAP `UIDPLUS` | 草稿替换、发送后清理依赖 UIDPLUS | 保存草稿、发送 |
 

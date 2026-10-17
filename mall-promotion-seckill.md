@@ -1,7 +1,5 @@
 # 【营销】秒杀活动
 
-> 原文：https://doc.iocoder.cn/mall/promotion-seckill/
-
 秒杀功能，主要由 `yudao-module-promotion` 后端模块的 `seckill` 实现，包括两部分：秒杀配置（场次）、秒杀活动。如下图所示：
 
 ![表关系](images/e98aa194cbf4.png)
@@ -50,19 +48,19 @@ CREATE TABLE `promotion_seckill_activity` (
   `remark` varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '备注',
 
   `config_ids` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '0' COMMENT '秒杀时段 id 数组',
-  
+
   `spu_id` bigint NOT NULL DEFAULT '0' COMMENT '秒杀活动商品',
-  
+
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '活动状态',
-  
-  `total_limit_count` int DEFAULT '0' COMMENT '总限购数量',  
+
+  `total_limit_count` int DEFAULT '0' COMMENT '总限购数量',
   `single_limit_count` int DEFAULT '0' COMMENT '单次限够数量',
   `start_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '活动开始时间',
   `end_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '活动结束时间',
-  
+
   `stock` int DEFAULT '0' COMMENT '秒杀库存',
-  `total_stock` int DEFAULT '0' COMMENT '秒杀总库存',  
-  
+  `total_stock` int DEFAULT '0' COMMENT '秒杀总库存',
+
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=42 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='秒杀活动';
 ```
@@ -82,19 +80,19 @@ CREATE TABLE `promotion_seckill_activity` (
 ```SQL
 CREATE TABLE `promotion_seckill_product` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '秒杀参与商品编号',
-  
+
   `activity_id` bigint NOT NULL DEFAULT '0' COMMENT '秒杀活动 id',
   `config_ids` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '0' COMMENT '秒杀时段 id 数组',
   `activity_status` tinyint NOT NULL DEFAULT '0' COMMENT '秒杀商品状态',
   `activity_start_time` datetime NOT NULL COMMENT '活动开始时间点',
   `activity_end_time` datetime NOT NULL COMMENT '活动结束时间点',
   `spu_id` bigint NOT NULL DEFAULT '0' COMMENT '商品 spu_id',
-  
+
   `sku_id` bigint NOT NULL DEFAULT '0' COMMENT '商品 sku_id',
-  
+
   `seckill_price` int NOT NULL DEFAULT '0' COMMENT '秒杀金额，单位：分',
   `stock` int NOT NULL DEFAULT '0' COMMENT '秒杀库存',
-  
+
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=81 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='秒杀参与商品';
 ```

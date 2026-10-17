@@ -1,7 +1,5 @@
 # 【营销】限时折扣
 
-> 原文：https://doc.iocoder.cn/mall/promotion-discount/
-
 限时折扣，指的是在指定时间段内，对指定商品进行折扣。主要由 `yudao-module-promotion` 后端模块的 `discount` 实现。
 
 ## 1. 表结构
@@ -16,9 +14,9 @@
 CREATE TABLE `promotion_discount_activity` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '活动编号',
   `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '' COMMENT '活动标题',
-  
+
   `status` tinyint NOT NULL DEFAULT '-1' COMMENT '活动状态',
-  
+
   `start_time` datetime NOT NULL COMMENT '开始时间',
   `end_time` datetime NOT NULL COMMENT '结束时间',
   `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '备注',
@@ -33,15 +31,15 @@ CREATE TABLE `promotion_discount_activity` (
 ```SQL
 CREATE TABLE `promotion_discount_product` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号，主键自增',
-  
+
   `activity_id` bigint NOT NULL COMMENT '活动编号',
   `activity_status` tinyint NOT NULL DEFAULT '0' COMMENT '秒杀商品状态',
   `activity_start_time` datetime NOT NULL COMMENT '活动开始时间点',
   `activity_end_time` datetime NOT NULL COMMENT '活动结束时间点',
-  
+
   `spu_id` bigint NOT NULL DEFAULT '-1' COMMENT '商品 SPU 编号',
   `sku_id` bigint NOT NULL COMMENT '商品 SKU 编号',
-  
+
   `discount_type` int NOT NULL COMMENT '优惠类型；1-代金劵；2-折扣劵',
   `discount_percent` tinyint DEFAULT NULL COMMENT '折扣百分比',
   `discount_price` int DEFAULT NULL COMMENT '优惠金额，单位：分',

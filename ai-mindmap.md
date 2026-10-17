@@ -1,7 +1,5 @@
 # AI 思维导图
 
-> 原文：https://doc.iocoder.cn/ai/mindmap/
-
 AI 思维导图，基于 LLM 大模型，实现智能思维导图的功能。
 
 它的实现原理，是根据 prompt 提示词生成 markdown 内容，之后再通过 markdown 转换成思维导图。
@@ -50,13 +48,13 @@ AI 生成思维导图时，使用什么模型和 system prompt 呢？它分成�
 CREATE TABLE `ai_mind_map` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `user_id` bigint NOT NULL COMMENT '用户编号',
-  
+
   `platform` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '平台',
   `model` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '模型',
-  
+
   `prompt` text COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '生成内容提示',
   `generated_content` text COLLATE utf8mb4_unicode_ci COMMENT '生成的思维导图内容',
-   
+
    `error_message` varchar(1024) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '错误信息',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='AI 思维导图表';

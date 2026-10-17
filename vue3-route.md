@@ -1,7 +1,5 @@
 # 菜单路由
 
-> 原文：https://doc.iocoder.cn/vue3/route/
-
 前端项目基于 vue-element-plus-admin 实现，它的 [路由和侧边栏](https://element-plus-admin-doc.cn/guide/router.html)  是组织起一个后台应用的关键骨架。
 
 侧边栏和路由是绑定在一起的，所以你只有在 [@/router/index.js](https://github.com/yudaocode/yudao-ui-admin-vue3/blob/master/src/router/index.ts)  下面配置对应的路由，侧边栏就能动态的生成了，大大减轻了手动重复编辑侧边栏的工作量。

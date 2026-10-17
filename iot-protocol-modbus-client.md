@@ -1,7 +1,5 @@
 # 设备接入（Modbus Client 模式）
 
-> 原文：https://doc.iocoder.cn/iot/protocol-modbus-client/
-
 推荐阅读：
 
 - [《设备接入（概述）》](iot-protocol-overview) — 建议先阅读，了解整体架构和消息格式
@@ -22,8 +20,8 @@ Modbus Client 协议接入，由 `yudao-module-iot-gateway` 模块的 `protocol.
 
 | 方向 | method | 说明 |
 | --- | --- | --- |
-| 上行（设备 → 平台） | `thing.property.post` | 网关轮询读取设备寄存器，经点位转换后上报属性 |
-| 下行（平台 → 设备） | `thing.property.set` | 平台下发属性值，网关反向转换后写入设备寄存器 |
+| 上行（设备 → 平台）| `thing.property.post` | 网关轮询读取设备寄存器，经点位转换后上报属性 |
+| 下行（平台 → 设备）| `thing.property.set` | 平台下发属性值，网关反向转换后写入设备寄存器 |
 
 不支持：`thing.event.post`（事件上报）、`thing.service.invoke`（服务调用）等。
 
@@ -97,12 +95,12 @@ CREATE TABLE `iot_device_modbus_config` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
   `device_id` bigint NOT NULL COMMENT '设备编号',
   `product_id` bigint DEFAULT NULL COMMENT '产品编号',
-    
+
   `ip` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT 'Modbus 服务器 IP 地址',
   `port` int NOT NULL DEFAULT '502' COMMENT 'Modbus 服务器端口',
-    
+
   `slave_id` int NOT NULL DEFAULT '1' COMMENT '从站地址',
-    
+
   `timeout` int NOT NULL DEFAULT '3000' COMMENT '连接超时时间，单位：毫秒',
   `retry_interval` int NOT NULL DEFAULT '1000' COMMENT '重试间隔，单位：毫秒',
 
@@ -137,20 +135,20 @@ CREATE TABLE `iot_device_modbus_config` (
 ```SQL
 CREATE TABLE `iot_device_modbus_point` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
-    
+
   `device_id` bigint NOT NULL COMMENT '设备编号',
   `thing_model_id` bigint NOT NULL COMMENT '物模型属性编号',
   `identifier` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '属性标识符',
   `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '属性名称',
-    
+
   `function_code` tinyint NOT NULL DEFAULT '3' COMMENT 'Modbus 功能码（1-读线圈 2-读离散输入 3-读保持寄存器 4-读输入寄存器）',
   `register_address` int NOT NULL DEFAULT '0' COMMENT '寄存器起始地址',
   `register_count` int NOT NULL DEFAULT '1' COMMENT '寄存器数量',
-  
+
   `byte_order` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'AB' COMMENT '字节序（AB/BA/ABCD/CDAB/DCBA/BADC）',
   `raw_data_type` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'INT16' COMMENT '原始数据类型（INT16/UINT16/INT32/UINT32/FLOAT/DOUBLE/BOOLEAN/STRING）',
   `scale` decimal(20,6) NOT NULL DEFAULT '1.000000' COMMENT '缩放因子',
-    
+
   `poll_interval` int NOT NULL DEFAULT '5000' COMMENT '轮询间隔，单位：毫秒',
 
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '状态（0-开启 1-禁用）',
@@ -233,10 +231,10 @@ Modbus 定义了 4 种寄存器类型，每种对应不同的读/写功能码。
 
 | 寄存器类型 | 读功能码 | 写功能码 | 数据类型 | 说明 |
 | --- | --- | --- | --- | --- |
-| 线圈（Coil） | FC01 | FC05 / FC15 | 布尔 | 可读写，控制开关量 |
-| 离散输入（Discrete Input） | FC02 | 只读 | 布尔 | 只读，读取开关量状态 |
-| 保持寄存器（Holding Register） | FC03 | FC06 / FC16 | 16 位整数 | 可读写，存储配置和数据 |
-| 输入寄存器（Input Register） | FC04 | 只读 | 16 位整数 | 只读，读取测量数据 |
+| 线圈（Coil）| FC01 | FC05 / FC15 | 布尔 | 可读写，控制开关量 |
+| 离散输入（Discrete Input）| FC02 | 只读 | 布尔 | 只读，读取开关量状态 |
+| 保持寄存器（Holding Register）| FC03 | FC06 / FC16 | 16 位整数 | 可读写，存储配置和数据 |
+| 输入寄存器（Input Register）| FC04 | 只读 | 16 位整数 | 只读，读取测量数据 |
 
 > 每个寄存器为 16 位（2 字节）。对于 32 位或 64 位数据类型（如 FLOAT、DOUBLE），需要占用多个连续寄存器。
 
@@ -252,7 +250,7 @@ Modbus 定义了 4 种寄存器类型，每种对应不同的读/写功能码。
 | `UINT32` | 无符号 32 位整数 | 2 |
 | `FLOAT` | 32 位浮点数 | 2 |
 | `DOUBLE` | 64 位浮点数 | 4 |
-| `BOOLEAN` | 布尔值（用于线圈） | 1 |
+| `BOOLEAN` | 布尔值（用于线圈）| 1 |
 | `STRING` | 字符串 | 可变 |
 
 ### C. 字节序（byteOrder）

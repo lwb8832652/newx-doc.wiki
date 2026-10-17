@@ -1,7 +1,5 @@
 # 图标、主题、国际化
 
-> 原文：https://doc.iocoder.cn/vben5/icon-theme/
-
 ## 图标
 
 - [《Vben 官方文档 —— 图标》](https://doc.vben.pro/guide/essentials/icons.html)

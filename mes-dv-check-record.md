@@ -1,7 +1,5 @@
 # 【设备】点检记录、保养记录、维修单
 
-> 原文：https://doc.iocoder.cn/mes/dv/check-record/
-
 设备执行记录模块，由 `yudao-module-mes` 后端模块的 `dv.checkrecord`、`dv.maintenrecord`、`dv.repair` 包实现。基于点检保养方案，记录每次设备点检、保养的执行结果；同时提供独立的维修工单管理。
 
 本文涉及三个子模块：
@@ -83,9 +81,9 @@ CREATE TABLE `mes_dv_check_record_line` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
 
   `record_id` bigint NOT NULL COMMENT '记录ID',
-  
+
   `subject_id` bigint NOT NULL COMMENT '项目ID',
-    
+
   `check_status` tinyint NOT NULL DEFAULT '1' COMMENT '检查结果',
   `check_result` varchar(500) DEFAULT NULL COMMENT '异常描述',
 
@@ -117,14 +115,14 @@ CREATE TABLE `mes_dv_mainten_record` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
 
   `plan_id` bigint DEFAULT NULL COMMENT '方案ID',
-    
+
   `machinery_id` bigint NOT NULL COMMENT '设备ID',
 
   `mainten_time` datetime NOT NULL COMMENT '保养时间',
   `user_id` bigint DEFAULT NULL COMMENT '保养人',
 
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '状态',
-    
+
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 保养记录';
@@ -180,7 +178,7 @@ CREATE TABLE `mes_dv_mainten_record_line` (
 
   `record_id` bigint NOT NULL COMMENT '记录ID',
   `subject_id` bigint NOT NULL COMMENT '项目ID',
-    
+
   `status` tinyint NOT NULL COMMENT '保养结果',
   `result` varchar(500) DEFAULT NULL COMMENT '异常描述',
 
@@ -298,9 +296,9 @@ CREATE TABLE `mes_dv_repair_line` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
 
   `repair_id` bigint NOT NULL COMMENT '维修单ID',
-  
+
   `subject_id` bigint DEFAULT NULL COMMENT '项目ID',
-    
+
   `malfunction` varchar(500) NOT NULL COMMENT '故障描述',
   `malfunction_url` varchar(1000) DEFAULT NULL COMMENT '故障图片URL',
   `description` varchar(500) DEFAULT NULL COMMENT '维修说明',

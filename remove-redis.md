@@ -1,7 +1,5 @@
 # 如何去除 Redis 缓存
 
-> 原文：https://doc.iocoder.cn/remove-redis/
-
 在一些场景下，不希望有 Redis 依赖，也有很多用户提出类似的诉求：
 
 - [有大佬实现了不带 Redis 的版本了吗？](https://github.com/YunaiV/ruoyi-vue-pro/issues/645)

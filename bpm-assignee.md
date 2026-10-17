@@ -1,7 +1,5 @@
 # 选择审批人、发起人自选
 
-> 原文：https://doc.iocoder.cn/bpm/assignee/
-
 相关视频：
 
 - [08、如何实现流程模型的分配规则？](https://t.zsxq.com/04uburRvZ)

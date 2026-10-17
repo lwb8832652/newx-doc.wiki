@@ -1,7 +1,5 @@
 # 【模型接入】百川智能
 
-> 原文：https://doc.iocoder.cn/ai/baichuan/
-
 项目基于 Spring AI + 自己实现的 `models/baichuan`，实现 [百川智能](https://www.baichuan-ai.com/)  的接入，底层复用兼容 OpenAI 协议的客户端：
 
 | 功能 | 模型 | Spring AI 客户端 |

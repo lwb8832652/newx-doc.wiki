@@ -1,7 +1,5 @@
 # 【模型接入】MiniMax
 
-> 原文：https://doc.iocoder.cn/ai/minimax/
-
 项目基于 Spring AI + 自己实现的 `models/minimax`，实现 [MiniMax](https://minimaxi.com/)  的接入，底层复用兼容 OpenAI 协议的客户端：
 
 | 功能 | 模型 | Spring AI 客户端 |

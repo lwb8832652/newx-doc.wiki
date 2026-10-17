@@ -1,7 +1,5 @@
 # 【频道】频道、频道素材
 
-> 原文：https://doc.iocoder.cn/im/channel/
-
 频道是运营向用户**单向推送图文内容**的能力，形态类似「公众号」：运营建好频道、维护图文素材，再把素材推送给订阅用户，用户在频道会话里看到图文卡片。频道模块由 `yudao-module-im` 后端模块的 `channel` 包实现，运营侧前端在 `@/views/im/manager/channel` 目录。
 
 本文涉及频道表 `im_channel`、频道素材表 `im_channel_material`、频道消息表 `im_channel_message` 三张表：一个频道（`im_channel`）下有多条素材（`im_channel_material`）；运营推送某条素材时，生成一条频道消息（`im_channel_message`）发给订阅者。

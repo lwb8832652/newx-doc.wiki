@@ -1,7 +1,5 @@
 # 公众号粉丝
 
-> 原文：https://doc.iocoder.cn/mp/user/
-
 本章节，讲解公众号粉丝的相关内容，包括关注、取消关注等等，对应 [《微信公众号官方文档 —— 获取用户列表》](https://developers.weixin.qq.com/doc/offiaccount/User_Management/Getting_a_User_List.html)  文档。
 
 ![粉丝管理](images/0b57e38f8f94.png)

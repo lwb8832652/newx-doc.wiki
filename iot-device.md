@@ -1,7 +1,5 @@
 # 设备管理
 
-> 原文：https://doc.iocoder.cn/iot/device/
-
 推荐阅读：
 
 - [《阿里云物联网平台 —— 创建产品与设备》](https://help.aliyun.com/zh/iot/getting-started/create-a-product-and-add-a-device)
@@ -50,13 +48,13 @@ CREATE TABLE `iot_device` (
   `nickname` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '设备备注名称，供用户自定义备注',
   `serial_number` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '设备序列号',
   `pic_url` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '设备图片',
-    
+
   `product_id` bigint unsigned NOT NULL COMMENT '产品 ID',
   `product_key` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '产品 Key',
   `device_type` tinyint unsigned NOT NULL DEFAULT '0' COMMENT '设备类型，参见 IotProductDeviceTypeEnum 枚举',
 
   `device_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '设备名称，在产品内唯一，用于标识设备',
-    
+
   `device_secret` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '设备密钥，用于设备认证，需安全存储',
 
   `gateway_id` bigint unsigned DEFAULT NULL COMMENT '网关设备 ID，子设备需要关联的网关设备 ID',
@@ -70,9 +68,9 @@ CREATE TABLE `iot_device` (
 
   `latitude` decimal(10,6) DEFAULT NULL COMMENT '设备位置的纬度',
   `longitude` decimal(10,6) DEFAULT NULL COMMENT '设备位置的经度',
-  
+
   `firmware_id` bigint DEFAULT NULL COMMENT 'OTA 固件编号',
-  
+
   `config` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '设备配置，JSON 格式',
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE KEY `uniq_device_name_product_id` (`device_name`,`product_id`) USING BTREE,

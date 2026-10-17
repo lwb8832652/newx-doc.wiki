@@ -1,7 +1,5 @@
 # 会员等级、积分、签到
 
-> 原文：https://doc.iocoder.cn/member/level/
-
 本小节，我们主要看看会员等级、积分、签到相关的表。
 
 ## 1. 会员等级
@@ -54,7 +52,7 @@ CREATE TABLE `member_level_record` (
   `experience` int NOT NULL DEFAULT '0' COMMENT '升级经验',
   `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '备注',
   `description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '描述',
-  
+
   `user_experience` int NOT NULL DEFAULT '0' COMMENT '会员此时的经验',
   PRIMARY KEY (`id`) USING BTREE,
   KEY `idx_user_id` (`user_id`) USING BTREE COMMENT '会员等级记录-用户编号'
@@ -118,14 +116,14 @@ CREATE TABLE `member_experience_record` (
 ```SQL
 CREATE TABLE `member_point_record` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '自增主键',
-  
+
   `user_id` bigint NOT NULL COMMENT '用户编号',
-  
+
   `biz_id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '业务编码',
   `biz_type` tinyint NOT NULL COMMENT '业务类型',
   `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '积分标题',
   `description` varchar(5000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '积分描述',
-  
+
   `point` int NOT NULL COMMENT '积分',
   `total_point` int NOT NULL COMMENT '变动后的积分',
   PRIMARY KEY (`id`) USING BTREE,
@@ -194,11 +192,11 @@ CREATE TABLE `member_sign_in_config` (
 ```SQL
 CREATE TABLE `member_sign_in_record` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '签到自增id',
-  
+
   `user_id` int DEFAULT NULL COMMENT '签到用户',
-  
+
   `day` int DEFAULT NULL COMMENT '第几天签到',
-  
+
   `point` int NOT NULL DEFAULT '0' COMMENT '签到的分数',
   `experience` int NOT NULL DEFAULT '0' COMMENT '奖励经验',
   PRIMARY KEY (`id`) USING BTREE

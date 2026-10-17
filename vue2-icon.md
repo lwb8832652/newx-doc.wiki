@@ -1,7 +1,5 @@
 # Icon 图标
 
-> 原文：https://doc.iocoder.cn/vue2/icon/
-
 Element UI 内置多种 Icon 图标，可参考 [Element Icon 图标](https://element.eleme.cn/#/zh-CN/component/icon)  的文档。
 
 在项目的 [`/src/assets/icons/svg`](https://github.com/yudaocode/yudao-ui-admin-vue2/tree/master/src/assets/icons/svg)  目录下，自定义了 Icon 图标，默认注册到全局中，可以在项目中任意地方使用。如下图所示：

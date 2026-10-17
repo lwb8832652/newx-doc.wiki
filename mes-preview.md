@@ -1,7 +1,5 @@
 # MES 演示
 
-> 原文：https://doc.iocoder.cn/mes-preview/
-
 ## 1. 演示地址
 
 MES（Manufacturing Execution System，制造执行系统）用于连接生产计划与车间执行，围绕物料、工艺、生产工单和排产，串联领料、报工、入库、质量检验、设备维护与生产排班等制造现场业务。
@@ -18,8 +16,8 @@ MES（Manufacturing Execution System，制造执行系统）用于连接生产�
 
 支持 Spring Boot 单体、Spring Cloud 微服务架构
 
-- 单体仓库： <https://github.com/YunaiV/ruoyi-vue-pro> 的 `yudao-module-mes` 模块
-- 微服务仓库： <https://github.com/YunaiV/yudao-cloud> 的 `yudao-module-mes` 服务
+- 单体仓库：<https://github.com/YunaiV/ruoyi-vue-pro> 的 `yudao-module-mes` 模块
+- 微服务仓库：<https://github.com/YunaiV/yudao-cloud> 的 `yudao-module-mes` 服务
 
 ### 1.3 MES 移动端
 

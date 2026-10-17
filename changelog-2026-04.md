@@ -1,7 +1,5 @@
 # 【v2026-04】
 
-> 原文：https://doc.iocoder.cn/changelog/2026-04/
-
 ## 新增代码生成器 Excel 导入，增强 IoT 场景联动与数据流转
 
 ### 📈 Statistic

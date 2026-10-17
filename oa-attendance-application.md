@@ -1,7 +1,5 @@
 # 【流程】考勤、请假、加班、转正与离职
 
-> 原文：https://doc.iocoder.cn/oa/attendance-application/
-
 考勤、请假、加班、转正与离职，由 `yudao-module-oa` 后端模块的 `attendance`、`leave`、`overtime`、`regular`、`resign` 包实现，前端实现在 `@/views/oa/attendance/list`、`@/views/oa/leave`、`@/views/oa/overtime`、`@/views/oa/regular`、`@/views/oa/resign` 目录。
 
 OA 考勤记录后台用户的上下班打卡，并提供团队查询和周报、月报，**不走 BPM**。请假、加班、转正、离职分别保存申请并通过 BPM 审批；请假/出差审批通过后写入考勤记录。这里使用 System 用户和部门，不以 HRM 员工档案作为主档。请假、加班、转正、离职在**驳回后不能再编辑**（与用品领用、出差申请不同）。
@@ -45,8 +43,8 @@ CREATE TABLE `oa_attendance` (
 | --- | --- | --- |
 | `1` | `CLOCK_IN` | 上班打卡 |
 | `2` | `CLOCK_OUT` | 下班打卡 |
-| `3` | `LEAVE` | 请假（审批写入） |
-| `4` | `TRAVEL` | 出差（审批写入） |
+| `3` | `LEAVE` | 请假（审批写入）|
+| `4` | `TRAVEL` | 出差（审批写入）|
 
 ③ 枚举 `status` 考勤状态（`OaAttendanceStatusEnum`）：
 
@@ -153,10 +151,10 @@ file\_urls（附件）
 
 | 状态值 | 枚举 | 说明 | 可执行操作 |
 | --- | --- | --- | --- |
-| `-1` | `NOT_START` | 未开始（草稿） | 编辑、提交 |
+| `-1` | `NOT_START` | 未开始（草稿）| 编辑、提交 |
 | `1` | `RUNNING` | 审批中 | — |
-| `2` | `APPROVE` | 审批通过 | —（已写请假考勤） |
-| `3` | `REJECT` | 审批不通过 | —（不可再编辑） |
+| `2` | `APPROVE` | 审批通过 | —（已写请假考勤）|
+| `3` | `REJECT` | 审批不通过 | —（不可再编辑）|
 | `4` | `CANCEL` | 已取消 | — |
 
 流程定义 Key 为 `oa_leave_apply`。**仅草稿可修改和提交**；驳回后不能再编辑（与用品/出差不同）。
@@ -241,10 +239,10 @@ CREATE TABLE `oa_overtime_apply` (
 
 | 状态值 | 枚举 | 说明 | 可执行操作 |
 | --- | --- | --- | --- |
-| `-1` | `NOT_START` | 未开始（草稿） | 编辑、提交 |
+| `-1` | `NOT_START` | 未开始（草稿）| 编辑、提交 |
 | `1` | `RUNNING` | 审批中 | — |
-| `2` | `APPROVE` | 审批通过 | —（不写考勤） |
-| `3` | `REJECT` | 审批不通过 | —（不可再编辑） |
+| `2` | `APPROVE` | 审批通过 | —（不写考勤）|
+| `3` | `REJECT` | 审批不通过 | —（不可再编辑）|
 | `4` | `CANCEL` | 已取消 | — |
 
 状态流转说明
@@ -322,10 +320,10 @@ CREATE TABLE `oa_regular_apply` (
 
 | 状态值 | 枚举 | 说明 | 可执行操作 |
 | --- | --- | --- | --- |
-| `-1` | `NOT_START` | 未开始（草稿） | 编辑、提交 |
+| `-1` | `NOT_START` | 未开始（草稿）| 编辑、提交 |
 | `1` | `RUNNING` | 审批中 | — |
 | `2` | `APPROVE` | 审批通过 | — |
-| `3` | `REJECT` | 审批不通过 | —（不可再编辑） |
+| `3` | `REJECT` | 审批不通过 | —（不可再编辑）|
 | `4` | `CANCEL` | 已取消 | — |
 
 状态流转说明
@@ -398,10 +396,10 @@ CREATE TABLE `oa_resign_apply` (
 
 | 状态值 | 枚举 | 说明 | 可执行操作 |
 | --- | --- | --- | --- |
-| `-1` | `NOT_START` | 未开始（草稿） | 编辑、提交 |
+| `-1` | `NOT_START` | 未开始（草稿）| 编辑、提交 |
 | `1` | `RUNNING` | 审批中 | — |
 | `2` | `APPROVE` | 审批通过 | — |
-| `3` | `REJECT` | 审批不通过 | —（不可再编辑） |
+| `3` | `REJECT` | 审批不通过 | —（不可再编辑）|
 | `4` | `CANCEL` | 已取消 | — |
 
 状态流转说明

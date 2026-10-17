@@ -1,7 +1,5 @@
 # 物模型配置
 
-> 原文：https://doc.iocoder.cn/iot/thing-model/
-
 推荐阅读：
 
 - [《阿里云物联网平台 —— 为产品定义物模型》](https://help.aliyun.com/zh/iot/getting-started/define-a-tsl-model-for-a-product)
@@ -22,7 +20,7 @@ CREATE TABLE `iot_thing_model` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT '物模型功能编号',
   `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '功能名称',
   `description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '功能描述',
-    
+
   `product_id` bigint unsigned NOT NULL COMMENT '产品ID（关联 IotProductDO 的 id）',
   `product_key` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '产品Key（关联 IotProductDO 的 productKey）',
 

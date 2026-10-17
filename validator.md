@@ -1,7 +1,5 @@
 # 参数校验、时间传参
 
-> 原文：https://doc.iocoder.cn/validator/
-
 项目使用 [Hibernate Validator](https://hibernate.org/validator/)  框架，对 RESTful API 接口进行参数的校验，以保证最终数据入库的正确性。例如说，用户注册时，会校验手机格式的正确性，密码非弱密码。
 
 如果参数校验不通过，会抛出 ConstraintViolationException 异常，被全局的[异常处理](exception)捕获，返回“请求参数不正确”的响应。示例如下：
@@ -30,7 +28,7 @@ Validator 内置了 20+ 个参数校验注解，整理成常用与不常用的�
 | `@Min(value)` | 该字段的值只能大于或等于该值 |
 | `@Range(min=, max=)` | 检被注释的元素必须在合适的范围内 |
 | `@Size(max, min)` | 检查该字段的 `size` 是否在 `min` 和 `max` 之间，可以是字符串、数组、集合、Map 等 |
-| `@Length(max, min)` | 被注释的字符串的大小必须在指定的范围内。 |
+| `@Length(max, min)` | 被注释的字符串的大小必须在指定的范围内。|
 | `@AssertFalse` | 被注释的元素必须为 `false` |
 | `@AssertTrue` | 被注释的元素必须为 `true` |
 | `@Email` | 被注释的元素必须是电子邮箱地址 |
@@ -90,11 +88,11 @@ public class AuthController {
 
     @PostMapping("/login")
     public CommonResult<AuthLoginRespVO> login(@RequestBody @Valid AuthLoginReqVO reqVO) {}
-    
+
 }
 // Service 示例，一般放在接口上
 public interface AdminAuthService {
-    
+
     String login(@Valid AuthLoginReqVO reqVO, String userIp, String userAgent);
 }
 
@@ -109,7 +107,7 @@ public class AuthLoginReqVO {
     @NotEmpty(message = "密码不能为空")
     @Length(min = 4, max = 16, message = "密码长度为 4-16 位")
     private String password;
-    
+
 }
 ```
 
@@ -122,14 +120,14 @@ public class DictDataController {
 
     @GetMapping(value = "/get")
     public CommonResult<DictDataRespVO> getDictData(@RequestParam("id") @NotNull(message = "编号不能为空") Long id) {}
-    
+
 }
 
 // Service 示例，一般放在接口上
 public interface DictDataService {
 
     DictDataDO getDictData(@NotNull(message = "编号不能为空") Long id);
-    
+
 }
 ```
 
@@ -267,7 +265,7 @@ JSON 返回的时间，使用 LocalDateTime 定义属性，会被序列化为 Lo
 
 每个项目希望展示的时间格式可能不同，有希望 `yyyy-MM-dd HH:mm:ss`，也有希望 `yyyy/MM/dd HH:mm:ss`，又或者是其它。
 
-而 Long 时间戳是比较标准的，没有任何“产品需求”的味道，所以使用它。 至于业务希望展示成什么样子，可以通过前端封装统一的 format 方法去实现，更加规范。
+而 Long 时间戳是比较标准的，没有任何“产品需求”的味道，所以使用它。至于业务希望展示成什么样子，可以通过前端封装统一的 format 方法去实现，更加规范。
 
 它是通过 LocalDateTime 自定义的 TimestampLocalDateTimeSerializer 和 TimestampLocalDateTimeDeserializer 实现，之后进行如下配置：
 

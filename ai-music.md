@@ -1,7 +1,5 @@
 # AI 音乐创作
 
-> 原文：https://doc.iocoder.cn/ai/music/
-
 AI 音乐，基于 LLM 大模型，实现使用文本生成音乐的功能。目前接入的是：
 
 - Suno AI 的 Suno 模型

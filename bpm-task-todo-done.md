@@ -1,7 +1,5 @@
 # 审批通过、不通过、驳回
 
-> 原文：https://doc.iocoder.cn/bpm/task-todo-done/
-
 相关视频：
 
 - [16、如何实现我的待办任务列表？](https://t.zsxq.com/04QZzjAme)
@@ -147,7 +145,7 @@
 | PARENT\_TASK\_ID\_ | NVARCHAR2(64) | N | 父任务 ID |  |
 | NAME\_ | NVARCHAR2(255) | N | 名称 |  |
 | DESCRIPTION\_ | NVARCHAR2(2000) | N | 说明 |  |
-| OWNER\_ | NVARCHAR2(255) | N | 实际签收人 任务的拥有者 | 签收人（默认为空，只有在委托时才有值） |
+| OWNER\_ | NVARCHAR2(255) | N | 实际签收人 任务的拥有者 | 签收人（默认为空，只有在委托时才有值）|
 | ASSIGNEE\_ | NVARCHAR2(255) | N | 被指派执行该任务的人 |  |
 | START\_TIME\_ | TIMESTAMP(6) | N | 开始时间 |  |
 | CLAIM\_TIME\_ | TIMESTAMP(6) | N | 提醒时间 |  |

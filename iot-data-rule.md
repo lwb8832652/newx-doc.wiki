@@ -1,7 +1,5 @@
 # 数据流转
 
-> 原文：https://doc.iocoder.cn/iot/data-rule/
-
 推荐阅读：
 
 - [《阿里云物联网平台 —— 云产品流转》](https://help.aliyun.com/zh/iot/user-guide/data-forwarding-v2-overview)
@@ -30,10 +28,10 @@ CREATE TABLE `iot_data_sink` (
   `name` varchar(255) NOT NULL DEFAULT '' COMMENT '数据目的名称',
   `description` varchar(500) DEFAULT NULL COMMENT '数据目的描述',
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '数据目的状态',
-    
+
   `type` int NOT NULL COMMENT '数据目的类型',
   `config` text COMMENT '数据目的配置（JSON 格式）',
-    
+
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='IoT 数据流转目的表';
 ```
@@ -73,11 +71,11 @@ CREATE TABLE `iot_data_rule` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '规则编号',
   `name` varchar(255) NOT NULL DEFAULT '' COMMENT '规则名称',
   `description` varchar(500) DEFAULT NULL COMMENT '规则描述',
-    
+
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '规则状态',
-    
+
   `source_configs` text COMMENT '数据源配置数组（JSON 格式）',
-    
+
   `sink_ids` varchar(500) DEFAULT NULL COMMENT '数据目的编号数组',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='IoT 数据流转规则表';

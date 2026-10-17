@@ -1,7 +1,5 @@
 # 【模型接入】Stable Diffusion
 
-> 原文：https://doc.iocoder.cn/ai/stable-diffusion/
-
 项目基于 Spring AI 提供的 [`spring-ai-stability-ai`](https://github.com/spring-projects/spring-ai/tree/main/models/spring-ai-stability-ai) ，实现 Stable Diffusion 的接入，提供 AI 作图的功能。
 
 对应的 Spring AI 客户端为 [StabilityAiImageClient](https://docs.spring.io/spring-ai/reference/api/image/stabilityai-image.html) 。

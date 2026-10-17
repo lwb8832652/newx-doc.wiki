@@ -1,7 +1,5 @@
 # 【仓库】批次管理、库存现有量、库存事务
 
-> 原文：https://doc.iocoder.cn/mes/wm/stock/
-
 库存核心模块，由 `yudao-module-mes` 后端模块的 `wm.batch`、`wm.materialstock`、`wm.transaction` 包实现，构成仓储管理的**数据引擎层**，为所有出入库单据提供批次追溯、库存增减和事务流水记录能力。
 
 本文涉及三个子模块：
@@ -27,25 +25,25 @@ CREATE TABLE `mes_wm_batch` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '批次ID',
   `code` varchar(64) NOT NULL COMMENT '批次编码',
   `item_id` bigint NOT NULL COMMENT '物料ID',
-  
+
   `produce_date` datetime DEFAULT NULL COMMENT '生产日期',
   `expire_date` datetime DEFAULT NULL COMMENT '有效期',
   `receipt_date` datetime DEFAULT NULL COMMENT '入库日期',
-  
+
   `vendor_id` bigint DEFAULT NULL COMMENT '供应商ID',
   `client_id` bigint DEFAULT NULL COMMENT '客户ID',
   `sales_order_code` varchar(64) DEFAULT NULL COMMENT '销售订单编号',
   `purchase_order_code` varchar(64) DEFAULT NULL COMMENT '采购订单编号',
-  
+
   `work_order_id` bigint DEFAULT NULL COMMENT '生产工单ID',
   `task_id` bigint DEFAULT NULL COMMENT '生产任务ID',
   `workstation_id` bigint DEFAULT NULL COMMENT '工作站ID',
   `tool_id` bigint DEFAULT NULL COMMENT '工具ID',
   `mold_id` bigint DEFAULT NULL COMMENT '模具ID',
-  
+
   `lot_number` varchar(128) DEFAULT NULL COMMENT '生产批号',
   `quality_status` int DEFAULT NULL COMMENT '质量状态',
-    
+
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 批次管理';
@@ -107,21 +105,21 @@ CREATE TABLE `mes_wm_batch` (
 ```SQL
 CREATE TABLE `mes_wm_material_stock` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `quantity` decimal(14,4) NOT NULL DEFAULT '0.0000' COMMENT '在库数量',
   `receipt_time` datetime DEFAULT NULL COMMENT '入库时间',
   `vendor_id` bigint DEFAULT NULL COMMENT '供应商编号',
-  
+
   `item_type_id` bigint DEFAULT NULL COMMENT '物料分类编号',
   `item_id` bigint NOT NULL COMMENT '物料编号',
-    
+
   `batch_id` bigint DEFAULT NULL COMMENT '批次编号',
   `batch_code` varchar(64) DEFAULT NULL COMMENT '批次号',
-  
+
   `warehouse_id` bigint NOT NULL COMMENT '仓库编号',
   `location_id` bigint DEFAULT NULL COMMENT '库区编号',
   `area_id` bigint DEFAULT NULL COMMENT '库位编号',
-  
+
   `frozen` bit(1) DEFAULT b'0' COMMENT '是否冻结',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 库存台账';
@@ -198,26 +196,26 @@ MesWmTransactionServiceImpl 是整个 WMS 模块的**核心引擎**。所有出�
 ```SQL
 CREATE TABLE `mes_wm_transaction` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `type` int NOT NULL COMMENT '事务类型',
   `quantity` decimal(14,4) NOT NULL COMMENT '本次变动数量',
-  
+
   `biz_type` int DEFAULT NULL COMMENT '业务类型',
   `biz_id` bigint DEFAULT NULL COMMENT '来源业务主单ID',
   `biz_code` varchar(64) DEFAULT NULL COMMENT '来源业务单号',
   `biz_line_id` bigint DEFAULT NULL COMMENT '来源业务行ID',
-  
+
   `material_stock_id` bigint DEFAULT NULL COMMENT '库存记录ID',
   `related_transaction_id` bigint DEFAULT NULL COMMENT '关联事务ID',
-  
+
   `item_id` bigint NOT NULL COMMENT '物料ID',
   `batch_id` bigint DEFAULT NULL COMMENT '批次ID',
   `batch_code` varchar(64) DEFAULT NULL COMMENT '批次号',
-  
+
   `warehouse_id` bigint NOT NULL COMMENT '仓库ID',
   `location_id` bigint DEFAULT NULL COMMENT '库区 ID',
   `area_id` bigint DEFAULT NULL COMMENT '库位 ID',
-  
+
   `transaction_time` datetime DEFAULT NULL COMMENT '事务发生时间',
   `erp_time` datetime DEFAULT NULL COMMENT 'ERP 账期',
   `receipt_time` datetime DEFAULT NULL COMMENT '入库时间',
@@ -258,7 +256,7 @@ MesWmTransactionServiceImpl 的 `createTransaction` 方法是库存变更的核�
 1. 基础校验
    1.1 数量正负号与事务类型方向一致性
    1.2 入库时：库位混放规则校验
-   
+
 2. 批次校验（入库时）
    2.1 batchId / batchCode 互补
    2.2 启用批次管理的物料，必须传递批次号
@@ -270,7 +268,6 @@ MesWmTransactionServiceImpl 的 `createTransaction` 方法是库存变更的核�
    4.2 库区（mes_wm_warehouse_location）冻结
    4.3 库位（mes_wm_warehouse_area）冻结
    4.4 库存记录（mes_wm_material_stock）冻结
-
 
 5. 更新库存数量（mes_wm_material_stock，CAS 防并发）
 

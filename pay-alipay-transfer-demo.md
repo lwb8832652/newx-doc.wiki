@@ -1,7 +1,5 @@
 # 支付宝转账接入
 
-> 原文：https://doc.iocoder.cn/pay/alipay-transfer-demo/
-
 ## 0. 概述
 
 在 `yudao-module-pay` 模块的 [`demo`](https://github.com/YunaiV/ruoyi-vue-pro/tree/master/yudao-module-pay/src/main/java/cn/iocoder/yudao/module/pay/controller/admin/demo)  模块，我们提供了一个 **转账** 接入的示例（PayDemoWithdrawController）。

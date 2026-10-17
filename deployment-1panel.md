@@ -1,7 +1,5 @@
 # 1Panel 部署
 
-> 原文：https://doc.iocoder.cn/deployment-1panel/
-
 本小节，讲解如何将前端 + 后端项目，**使用 [1Panel](https://1panel.cn/)** ，部署到 dev 开发环境下的一台 Linux 服务器上。如下图所示：
 
 ![Docker 部署](images/1bda04ba2ff3.png)
@@ -125,7 +123,7 @@ bash -c "$(curl -sSL https://resource.fit2cloud.com/1panel/package/v2/quick_star
 
 #### 第三步，上传 Jar 包
 
-在 1Panel 首页，点击左侧的 [系统 -> 文件] 菜单， 在 `/home/` 目录下，创建一个名字为 `yudao-server` 的目录。
+在 1Panel 首页，点击左侧的 [系统 -> 文件] 菜单，在 `/home/` 目录下，创建一个名字为 `yudao-server` 的目录。
 
 之后，将 `yudao-server.jar` 上传到该目录下。如下图所示：
 
@@ -320,7 +318,7 @@ npm run build:stage ## 打包 stage 预发布环境
 ![后端转发](images/16c861f9df09.png)
 
 ```Bash
-location / { 
+location / {
   try_files $uri $uri/ /index.html; ## 重要！！！解决前端刷新 404 问题
 }
 
@@ -390,7 +388,7 @@ location /app-api/ { ## 后端项目 - 用户 App
 友情提示：
 
 ```Nginx
-location / { 
+location / {
   try_files $uri $uri/ /index.html; ## 重要！！！解决前端刷新 404 问题
 }
 ```

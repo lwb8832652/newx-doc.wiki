@@ -1,7 +1,5 @@
 # HTTP 接口签名（防篡改）
 
-> 原文：https://doc.iocoder.cn/http-sign/
-
 [`yudao-spring-boot-starter-protection`](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-framework/yudao-spring-boot-starter-protection/)  技术组件，由它的 [`signature`](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-framework/yudao-spring-boot-starter-protection/src/main/java/cn/iocoder/yudao/framework/signature/)  包，提供 HTTP 接口签名特性，提高安全性。
 
 例如说：项目给第三方提供 HTTP 接口时，为了提高对接中数据传输的安全性（防止请求参数被篡改），同时校验调用方的有效性，通常都需要增加签名 sign。

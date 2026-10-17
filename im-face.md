@@ -1,7 +1,5 @@
 # 【内容】表情、敏感词
 
-> 原文：https://doc.iocoder.cn/im/face/
-
 本篇讲两块内容能力：聊天用的**表情**，以及发消息时的**敏感词**过滤。分别由 `yudao-module-im` 后端模块的 `face`、`sensitiveword` 包实现。
 
 - **表情**：运营配置的系统表情包，加上用户自己收藏的个人表情，涉及 `im_face_pack`、`im_face_pack_item`、`im_face_user_item` 三张表。

@@ -1,7 +1,5 @@
 # 【交易】售后退款
 
-> 原文：https://doc.iocoder.cn/mall/trade-aftersale/
-
 ## 1. 表结构
 
 售后退款，由 `yudao-module-trade` 后端模块的 `aftersale` 包实现，分成二个表：
@@ -20,38 +18,38 @@ CREATE TABLE `trade_after_sale` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '售后编号',
   `no` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL COMMENT '售后单号',
   `user_id` bigint unsigned NOT NULL COMMENT '用户编号',
-  
+
   `type` tinyint DEFAULT NULL COMMENT '售后类型',
 
   `status` int NOT NULL DEFAULT '0' COMMENT '售后状态',
   `way` tinyint NOT NULL COMMENT '售后方式',
-  
+
   `refund_price` int NOT NULL DEFAULT '0' COMMENT '退款金额，单位：分',
   `apply_reason` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL COMMENT '申请原因',
   `apply_description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL COMMENT '补充描述',
   `apply_pic_urls` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL COMMENT '补充凭证图片',
-  
+
   `order_id` bigint unsigned NOT NULL COMMENT '订单编号',
   `order_no` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL COMMENT '订单流水号',
   `order_item_Id` bigint unsigned NOT NULL COMMENT '订单项编号',
-  
+
   `spu_id` bigint unsigned NOT NULL COMMENT '商品 SPU 编号',
   `spu_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL COMMENT '商品 SPU 名称',
   `sku_id` bigint unsigned NOT NULL COMMENT '商品 SKU 编号',
   `properties` json DEFAULT NULL COMMENT '商品属性数组，JSON 格式',
   `pic_url` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL COMMENT '商品图片',
   `count` int NOT NULL COMMENT '购买数量',
-  
+
   `audit_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '审批时间',
   `audit_user_id` bigint unsigned DEFAULT NULL COMMENT '审批人',
   `audit_reason` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL COMMENT '审批备注',
-  
+
   `logistics_id` bigint DEFAULT NULL COMMENT '退货物流公司编号',
   `logistics_no` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL COMMENT '退货物流单号',
   `delivery_time` datetime DEFAULT NULL COMMENT '退货时间',
   `receive_time` datetime DEFAULT NULL COMMENT '收货时间',
   `receive_reason` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL COMMENT '收货备注',
-  
+
   `pay_refund_id` bigint unsigned DEFAULT NULL COMMENT '支付退款编号',
   `refund_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '退款时间',
 
@@ -90,7 +88,7 @@ CREATE TABLE `trade_after_sale` (
 
 `receive_time`、`receive_reason` 字段：卖家收货的信息。
 
-⑨ 【退款】`pay_refund_id`、`refund_time` 字段：退款的信息。 其中，`pay_refund_id` 关联的支付中心的退款单号。对支付中心还不了解的同学，可以阅读下 [《支付手册》](pay-build) 文档。
+⑨ 【退款】`pay_refund_id`、`refund_time` 字段：退款的信息。其中，`pay_refund_id` 关联的支付中心的退款单号。对支付中心还不了解的同学，可以阅读下 [《支付手册》](pay-build) 文档。
 
 ### 1.2 售后订单日志表
 

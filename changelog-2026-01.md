@@ -1,7 +1,5 @@
 # 【v2026-01】
 
-> 原文：https://doc.iocoder.cn/changelog/2026-01/
-
 ## 大大大大完善 vben5 的 antd、vben 版本的功能，新增 IoT 各种接入协议
 
 ### 📈 Statistic

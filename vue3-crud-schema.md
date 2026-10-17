@@ -1,7 +1,5 @@
 # CRUD 组件
 
-> 原文：https://doc.iocoder.cn/vue3/crud-schema/
-
 友情提示：
 
 CRUD 组件，比较适合开发简单的 CRUD 功能。如果是复杂的功能，使用起来会比较困难。所以一般情况下，我们还是建议使用 Element Plus 的原生组件。

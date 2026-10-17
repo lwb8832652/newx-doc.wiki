@@ -1,7 +1,5 @@
 # 【行政】办公用品、用印管理
 
-> 原文：https://doc.iocoder.cn/oa/administration/supply-seal/
-
 办公用品、用印管理，由 `yudao-module-oa` 后端模块的 `supply`、`seal` 包实现，前端实现在 `@/views/oa/supply/item`、`@/views/oa/supply/apply`、`@/views/oa/supply/issue`、`@/views/oa/seal`、`@/views/oa/seal/apply` 目录。
 
 办公用品按「资料维护 → 领用申请 → 审批 → 发放 → 归还」处理；用印按「印章资料 → 用印申请 → 审批」处理。**审批通过并不直接扣减库存**，库存只在实际发放、归还和入库时变更。
@@ -212,7 +210,7 @@ CREATE TABLE `oa_supply_apply_item` (
 
 | 状态值 | 枚举 | 说明 | 可执行操作 |
 | --- | --- | --- | --- |
-| `-1` | `NOT_START` | 未开始（草稿） | 编辑、删除、提交 |
+| `-1` | `NOT_START` | 未开始（草稿）| 编辑、删除、提交 |
 | `1` | `RUNNING` | 审批中 | 取消、查看进度 |
 | `2` | `APPROVE` | 审批通过 | 发放明细 |
 | `3` | `REJECT` | 审批不通过 | 编辑后重新提交 |
@@ -222,10 +220,10 @@ CREATE TABLE `oa_supply_apply_item` (
 
 | 状态值 | 枚举 | 说明 | 可执行操作 |
 | --- | --- | --- | --- |
-| `-1` | `APPLYING` | 申请中 | —（随主表审批） |
+| `-1` | `APPLYING` | 申请中 | —（随主表审批）|
 | `0` | `PENDING` | 待发放 | 发放 |
 | `1` | `RECEIVED` | 已领用 | — |
-| `2` | `RETURN_PENDING` | 待归还 | 归还（可分次） |
+| `2` | `RETURN_PENDING` | 待归还 | 归还（可分次）|
 | `3` | `RETURNED` | 已归还 | — |
 
 状态流转说明
@@ -443,9 +441,9 @@ CREATE TABLE `oa_seal_apply` (
 
 | 状态值 | 枚举 | 说明 | 可执行操作 |
 | --- | --- | --- | --- |
-| `-1` | `NOT_START` | 未开始（草稿） | 编辑、删除、提交 |
+| `-1` | `NOT_START` | 未开始（草稿）| 编辑、删除、提交 |
 | `1` | `RUNNING` | 审批中 | 撤销、查看进度 |
-| `2` | `APPROVE` | 审批通过 | —（表示允许用印） |
+| `2` | `APPROVE` | 审批通过 | —（表示允许用印）|
 | `3` | `REJECT` | 审批不通过 | — |
 | `4` | `CANCEL` | 已取消 | — |
 

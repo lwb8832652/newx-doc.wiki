@@ -1,7 +1,5 @@
 # 设备接入（TCP 协议）
 
-> 原文：https://doc.iocoder.cn/iot/protocol-tcp/
-
 推荐阅读：
 
 - [《设备接入（概述）》](iot-protocol-overview) — 建议先阅读，了解整体架构和消息格式
@@ -26,9 +24,9 @@ TCP 是流式协议，不保证消息边界。因此需要配置**帧编解码�
 
 | 类型 | 说明 | 适用场景 |
 | --- | --- | --- |
-| `delimiter` | 分隔符拆包（如 `\n`、`\r\n`） | 文本协议，JSON 消息 |
-| `length_field` | 长度字段拆包（二进制头部标记消息长度） | 二进制协议 |
-| `fixed_length` | 固定长度拆包（每条消息长度固定） | 定长消息 |
+| `delimiter` | 分隔符拆包（如 `\n`、`\r\n`）| 文本协议，JSON 消息 |
+| `length_field` | 长度字段拆包（二进制头部标记消息长度）| 二进制协议 |
+| `fixed_length` | 固定长度拆包（每条消息长度固定）| 定长消息 |
 
 编解码器由 IotTcpFrameCodecFactory 创建，具体实现见 `protocol.tcp.codec` 包。
 

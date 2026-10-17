@@ -1,7 +1,5 @@
 # 【交易】分销返佣
 
-> 原文：https://doc.iocoder.cn/mall/trade-brokerage/
-
 分销返佣，是指商城中，用户通过分享商品链接，或者通过分享二维码，帮助商家推广商品，当有用户通过分享的链接或者二维码购买商品时，分享者可以获得一定的佣金。
 
 它可以分成三部分：分销用户、分销记录、分销提现。最终存储表结构如下：
@@ -21,10 +19,10 @@ CREATE TABLE `trade_brokerage_user` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '用户编号',
   `brokerage_enabled` bit(1) NOT NULL DEFAULT b'1' COMMENT '是否成为推广员',
   `brokerage_time` datetime DEFAULT NULL COMMENT '成为分销员时间',
-  
+
   `bind_user_id` bigint DEFAULT NULL COMMENT '推广员编号',
   `bind_user_time` datetime DEFAULT NULL COMMENT '推广员绑定时间',
-  
+
   `brokerage_price` int NOT NULL DEFAULT '0' COMMENT '可用佣金',
   `frozen_price` int NOT NULL DEFAULT '0' COMMENT '冻结佣金',
   PRIMARY KEY (`id`) USING BTREE
@@ -98,16 +96,16 @@ CREATE TABLE `trade_brokerage_user` (
 ```SQL
 CREATE TABLE `trade_brokerage_record` (
   `id` int NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `user_id` bigint NOT NULL COMMENT '用户编号',
   `source_user_id` bigint NOT NULL DEFAULT '0' COMMENT '来源用户编号',
   `source_user_level` int NOT NULL DEFAULT '0' COMMENT '来源用户等级',
-  
+
   `biz_id` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '业务编号',
   `biz_type` tinyint NOT NULL DEFAULT '0' COMMENT '业务类型：1-订单，2-提现',
   `title` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '标题',
   `description` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '说明',
-  
+
   `price` int NOT NULL DEFAULT '0' COMMENT '金额',
   `total_price` int NOT NULL DEFAULT '0' COMMENT '当前总佣金',
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '状态：0-待结算，1-已结算，2-已取消',
@@ -173,9 +171,9 @@ CREATE TABLE `trade_brokerage_record` (
 ```SQL
 CREATE TABLE `trade_brokerage_withdraw` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `user_id` bigint NOT NULL COMMENT '用户编号',
-  
+
   `price` int NOT NULL DEFAULT '0' COMMENT '提现金额',
   `fee_price` int NOT NULL DEFAULT '0' COMMENT '提现手续费',
   `total_price` int NOT NULL DEFAULT '0' COMMENT '当前总佣金',

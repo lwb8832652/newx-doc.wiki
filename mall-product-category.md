@@ -1,7 +1,5 @@
 # 【商品】商品分类
 
-> 原文：https://doc.iocoder.cn/mall/product-category/
-
 ## 1. 表结构
 
 商品分类，由 `yudao-module-product` 后端模块的 `category` 包实现。表结构如下：

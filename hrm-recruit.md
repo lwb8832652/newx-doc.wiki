@@ -1,7 +1,5 @@
 # 【招聘】招聘管理
 
-> 原文：https://doc.iocoder.cn/hrm/recruit/
-
 招聘管理模块，由 `yudao-module-hrm` 后端模块的 `recruit` 包实现，前端实现在 `@/views/hrm/recruit` 目录。
 
 招聘流程全部在管理端完成，围绕「**招聘职位 → 候选人 → 面试 → Offer → 待入职员工 → 确认入职**」展开，录用后再衔接员工档案。

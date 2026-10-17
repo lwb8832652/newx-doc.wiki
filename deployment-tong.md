@@ -1,7 +1,5 @@
 # 东方通服务器部署（TongWeb、TongHttpServer）
 
-> 原文：https://doc.iocoder.cn/deployment-tong/
-
 本小节，讲解东方通相关组件的部署方式。
 
 | 原组件 | 东方通组件 | 作用 |

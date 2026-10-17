@@ -1,7 +1,5 @@
 # 系统组件
 
-> 原文：https://doc.iocoder.cn/vue2/components/
-
 ## 1. 引入三方组件
 
 除了 Element UI 组件以及项目内置的系统组件，有时还需要引入其它[三方组件](https://www.npmjs.com/) 。
@@ -199,7 +197,7 @@ Vue.component('countTo', countTo)
 
 ```HTML
 <el-link :underline="false" icon="el-icon-document-copy" style="float:right"
-         v-clipboard:copy="item.code" 
+         v-clipboard:copy="item.code"
          v-clipboard:success="clipboardSuccess">
     复制
 </el-link>

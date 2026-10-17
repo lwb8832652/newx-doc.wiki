@@ -1,7 +1,5 @@
 # 【生产】安灯配置、安灯呼叫
 
-> 原文：https://doc.iocoder.cn/mes/pro/andon/
-
 安灯（Andon）模块，由 `yudao-module-mes` 后端模块的 `pro.andon` 包实现，是精益生产中用于**异常快速响应**的车间可视化管理工具。
 
 当生产现场发生设备故障、物料短缺、质量异常等问题时，操作人员可通过安灯呼叫功能快速发起报警请求，系统按预设的呼叫原因自动带出**级别**信息，使管理人员能够及时响应并处理异常，减少生产停滞时间。
@@ -28,10 +26,10 @@ CREATE TABLE `mes_pro_andon_config` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `reason` varchar(500) NOT NULL COMMENT '呼叫原因',
   `level` tinyint NOT NULL DEFAULT 3 COMMENT '级别',
-    
+
   `handler_role_id` bigint DEFAULT NULL COMMENT '处置人角色编号',
   `handler_user_id` bigint DEFAULT NULL COMMENT '处置人编号',
-    
+
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 安灯呼叫配置';
@@ -66,23 +64,23 @@ CREATE TABLE `mes_pro_andon_config` (
 ```SQL
 CREATE TABLE `mes_pro_andon_record` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `config_id` bigint NOT NULL COMMENT '安灯配置编号',
-    
+
   `workstation_id` bigint NOT NULL COMMENT '工作站编号',
-  
+
   `user_id` bigint NOT NULL COMMENT '发起用户编号',
-  
+
   `work_order_id` bigint DEFAULT NULL COMMENT '生产工单编号',
   `process_id` bigint DEFAULT NULL COMMENT '工序编号',
-  
+
   `reason` varchar(500) NOT NULL COMMENT '呼叫原因',
   `level` tinyint NOT NULL DEFAULT 3 COMMENT '级别',
-  
+
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '处置状态',
   `handle_time` datetime DEFAULT NULL COMMENT '处置时间',
   `handler_user_id` bigint DEFAULT NULL COMMENT '处置人编号',
-  
+
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 安灯呼叫记录';

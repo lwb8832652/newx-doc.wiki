@@ -1,7 +1,5 @@
 # 开发规范
 
-> 原文：https://doc.iocoder.cn/admin-uniapp/dev-spec/
-
 本项目基于 [unibest](https://unibest.tech/)  作为模版，采用 uniapp + Vue 3 + TypeScript + Vite 技术栈，使用 [Wot UI](https://wot-ui.cn/)  库。
 
 ## 0. 实战案例
@@ -36,7 +34,7 @@
 
 | 目录 | 说明 |
 | --- | --- |
-| `pages/` | 主包页面，包含 Tabbar 页面（首页、工作流、通讯录、消息、我的） |
+| `pages/` | 主包页面，包含 Tabbar 页面（首页、工作流、通讯录、消息、我的）|
 | `pages-core/` | 核心分包，包含登录、注册、错误页等 |
 | `pages-system/` | 系统管理分包 |
 | `pages-infra/` | 基础设施分包 |

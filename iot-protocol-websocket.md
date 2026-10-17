@@ -1,7 +1,5 @@
 # 设备接入（WebSocket 协议）
 
-> 原文：https://doc.iocoder.cn/iot/protocol-websocket/
-
 推荐阅读：
 
 - [《设备接入（概述）》](iot-protocol-overview) — 建议先阅读，了解整体架构和消息格式

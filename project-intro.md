@@ -1,7 +1,5 @@
 # 项目结构
 
-> 原文：https://doc.iocoder.cn/project-intro/
-
 ![项目结构](images/23c90aed35b9.png)
 
 ## 👍 相关视频教程
@@ -133,9 +131,9 @@
 
 | 所在包 | 类 | 作用 | 示例 |
 | --- | --- | --- | --- |
-| `controller.admin` | Controller 类 | 提供给管理后台的 RESTful API，默认以 `admin-api/` 作为前缀。  例如 `admin-api/system/auth/login` 登录接口 | AuthController |
+| `controller.admin` | Controller 类 | 提供给管理后台的 RESTful API，默认以 `admin-api/` 作为前缀。例如 `admin-api/system/auth/login` 登录接口 | AuthController |
 | `controller.admin` | VO 类 | Admin Controller 接口的入参 ReqVO、出参 RespVO | AuthLoginReqVO、AuthLoginRespVO |
-| `controller.app` | Controller 类，**以 App 为前缀** | 提供给用户 App 的 RESTful API，默认以 `app-api/` 作为前缀。  例如 `app-api/member/auth/login` 登录接口 | AppAuthController |
+| `controller.app` | Controller 类，**以 App 为前缀** | 提供给用户 App 的 RESTful API，默认以 `app-api/` 作为前缀。例如 `app-api/member/auth/login` 登录接口 | AppAuthController |
 | `controller.app` | VO 类，**以 App 为前缀** | App Controller 接口的入参 ReqVO、出参 RespVO | AppAuthLoginReqVO、AppAuthLoginRespVO |
 | `controller` | `.http` 文件 | [IDEA Http Client 插件](https://www.iocoder.cn/Spring-Boot/IDEA-HTTP-Client/?yudao) ，模拟请求 RESTful 接口 | AuthController.http |
 
@@ -405,7 +403,7 @@ Service 直接使用 RedisTemplate 操作 Redis，导致大量 Redis 的操作�
 
 ```
 ├── bin                        // 执行脚本
-├── build                      // 构建相关  
+├── build                      // 构建相关
 ├── public                     // 公共文件
 │   ├── favicon.ico            // favicon 图标
 │   └── index.html             // html 模板

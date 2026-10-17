@@ -1,7 +1,5 @@
 # 【模型接入】Claude
 
-> 原文：https://doc.iocoder.cn/ai/claude/
-
 项目基于 Spring AI 提供的 [`spring-ai-anthropic`](https://github.com/spring-projects/spring-ai/tree/main/models/spring-ai-anthropic) ，实现 Claude 的接入：
 
 | 功能 | 模型 | Spring AI 客户端 |

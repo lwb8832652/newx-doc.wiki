@@ -1,7 +1,5 @@
 # 消息队列（Kafka）
 
-> 原文：https://doc.iocoder.cn/message-queue/kafka/
-
 ## Kafka-Spring
 
 [`yudao-spring-boot-starter-mq`](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-framework/yudao-spring-boot-starter-mq/)  技术组件，基于 Kafka 实现分布式消息队列。
@@ -156,7 +154,7 @@ public class SmsSendConsumer {
     private SmsSendService smsSendService;
 
     @KafkaListener(topics = SmsSendMessage.TOPIC, // 重点：添加 @KafkaListener 注解，实现消息的消费
-        groupId = SmsSendMessage.TOPIC + "_CONSUMER") 
+        groupId = SmsSendMessage.TOPIC + "_CONSUMER")
     public void onMessage(SmsSendMessage message) {
         log.info("[onMessage][消息内容({})]", message);
         smsSendService.doSendSms(message);

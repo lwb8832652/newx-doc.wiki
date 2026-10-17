@@ -1,7 +1,5 @@
 # 设备接入（Modbus Server 模式）
 
-> 原文：https://doc.iocoder.cn/iot/protocol-modbus-server/
-
 推荐阅读：
 
 - [《设备接入（概述）》](iot-protocol-overview) — 建议先阅读，了解整体架构和消息格式
@@ -21,15 +19,15 @@ Modbus Server 协议接入，由 `yudao-module-iot-gateway` 模块的 `protocol.
 
 | 特性 | Modbus Client | Modbus Server |
 | --- | --- | --- |
-| 设备角色 | TCP Server（从站） | TCP Client（主动连网关） |
-| 网关角色 | TCP Client（主动连设备） | TCP Server（监听端口） |
-| Modbus 主站 | 网关（两种模式都是） | 网关（两种模式都是） |
+| 设备角色 | TCP Server（从站）| TCP Client（主动连网关）|
+| 网关角色 | TCP Client（主动连设备）| TCP Server（监听端口）|
+| Modbus 主站 | 网关（两种模式都是）| 网关（两种模式都是）|
 | 连接方向 | 网关 → 设备 | 设备 → 网关 |
-| 端口 | 无监听端口（连接设备的 ip:port 在数据库配置，port 默认 502） | 503（网关监听端口） |
-| 设备认证 | 无需（数据库配置 IP + 端口识别） | 自定义 FC65 |
-| 帧格式 | 仅 MODBUS\_TCP | MODBUS\_TCP + MODBUS\_RTU（自动检测） |
+| 端口 | 无监听端口（连接设备的 ip:port 在数据库配置，port 默认 502）| 503（网关监听端口）|
+| 设备认证 | 无需（数据库配置 IP + 端口识别）| 自定义 FC65 |
+| 帧格式 | 仅 MODBUS\_TCP | MODBUS\_TCP + MODBUS\_RTU（自动检测）|
 | 底层实现 | j2mod 库 | Vert.x + 自定义编解码 |
-| 适用场景 | 设备有固定 IP（PLC / 传感器） | 设备无固定 IP（4G / 5G 设备） |
+| 适用场景 | 设备有固定 IP（PLC / 传感器）| 设备无固定 IP（4G / 5G 设备）|
 
 ### 1.2 支持的方法
 
@@ -37,8 +35,8 @@ Modbus Server 协议接入，由 `yudao-module-iot-gateway` 模块的 `protocol.
 
 | 方向 | method | 说明 |
 | --- | --- | --- |
-| 上行（设备 → 平台） | `thing.property.post` | 网关轮询读取寄存器，经点位转换后上报属性 |
-| 下行（平台 → 设备） | `thing.property.set` | 平台下发属性值，网关反向转换后写入寄存器 |
+| 上行（设备 → 平台）| `thing.property.post` | 网关轮询读取寄存器，经点位转换后上报属性 |
+| 下行（平台 → 设备）| `thing.property.set` | 平台下发属性值，网关反向转换后写入寄存器 |
 
 ### 1.3 为什么需要自定义功能码（FC65）
 

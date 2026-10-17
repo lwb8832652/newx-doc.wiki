@@ -1,7 +1,5 @@
 # 迁移模块（适合新项目）
 
-> 原文：https://doc.iocoder.cn/migrate-module/
-
 系统内置多种多种业务功能，可以用于快速你的业务系统：
 
 ![功能分层](images/4c74d7e0ff68.png)

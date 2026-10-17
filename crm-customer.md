@@ -1,7 +1,5 @@
 # 【客户】客户管理、公海客户
 
-> 原文：https://doc.iocoder.cn/crm/customer/
-
 本文接 [《【线索】线索管理》](crm-clue)，主要讲解四部分：客户信息、客户公海配置、客户限制配置、联系人。它们的表关系如下图所示：
 
 ![表关系](images/0ca7ea5e060f.png)
@@ -18,17 +16,17 @@
 CREATE TABLE `crm_customer` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号，主键自增',
   `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '客户名称',
-  
+
   `owner_user_id` bigint DEFAULT NULL COMMENT '负责人的用户编号',
   `owner_time` datetime NOT NULL COMMENT '成为负责人的时间',
   `lock_status` bit(1) NOT NULL DEFAULT b'0' COMMENT '锁定状态',
   `deal_status` bit(1) NOT NULL DEFAULT b'0' COMMENT '成交状态',
-  
+
   `follow_up_status` tinyint(1) NOT NULL DEFAULT '0' COMMENT '跟进状态',
   `contact_last_time` datetime DEFAULT NULL COMMENT '最后跟进时间',
   `contact_last_content` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '最后跟进内容',
   `contact_next_time` datetime DEFAULT NULL COMMENT '下次联系时间',
-  
+
   `mobile` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '手机',
   `telephone` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '电话',
   `qq` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'QQ',
@@ -108,15 +106,15 @@ CREATE TABLE `crm_customer` (
 ```SQL
 CREATE TABLE `crm_customer_limit_config` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `type` int NOT NULL COMMENT '规则类型 1: 拥有客户数限制，2:锁定客户数限制',
-  
+
   `user_ids` varchar(2048) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '规则适用人群',
   `dept_ids` varchar(2048) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '规则适用部门',
-  
+
   `max_count` int NOT NULL COMMENT '数量上限',
   `deal_count_enabled` tinyint DEFAULT NULL COMMENT '成交客户是否占有拥有客户数(当 type = 1 时)',
-  
+
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='CRM 客户限制配置表';
 ```
@@ -148,11 +146,11 @@ CREATE TABLE `crm_customer_limit_config` (
 ```SQL
 CREATE TABLE `crm_customer_pool_config` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `enabled` tinyint(1) NOT NULL COMMENT '是否启用客户公海',
   `contact_expire_days` int DEFAULT NULL COMMENT '未跟进放入公海天数',
   `deal_expire_days` int DEFAULT NULL COMMENT '未成交放入公海天数',
-  
+
   `notify_enabled` tinyint(1) DEFAULT NULL COMMENT '是否开启提前提醒',
   `notify_days` int DEFAULT NULL COMMENT '提前提醒天数',
   PRIMARY KEY (`id`) USING BTREE
@@ -188,11 +186,11 @@ CREATE TABLE `crm_contact` (
   `customer_id` bigint DEFAULT NULL COMMENT '客户编号',
 
   `owner_user_id` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '负责人用户编号',
-  
+
   `contact_last_time` datetime DEFAULT NULL COMMENT '最后跟进时间',
   `contact_last_content` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '最后跟进内容',
   `contact_next_time` datetime DEFAULT NULL COMMENT '下次联系时间',
-  
+
   `mobile` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '手机号',
   `telephone` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '电话',
   `email` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '电子邮箱',
@@ -200,7 +198,7 @@ CREATE TABLE `crm_contact` (
   `wechat` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `area_id` bigint DEFAULT NULL COMMENT '地区',
   `detail_address` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '地址',
-  
+
   `sex` int DEFAULT NULL COMMENT '性别',
   `master` bit(1) DEFAULT NULL COMMENT '是否关键决策人',
   `parent_id` bigint DEFAULT NULL COMMENT '直系上属',

@@ -1,7 +1,5 @@
 # 【回款】回款管理、回款计划
 
-> 原文：https://doc.iocoder.cn/crm/receivable/
-
 CRM 回款，主要指的是在销售过程中，企业与客户签订销售【合同】后，从客户那里实际收到的款项的记录。
 
 回款模块，由 `yudao-module-crm` 后端模块的 `receivable` 包实现，已经和 [BPM 工作流](bpm) 打通审批。
@@ -25,19 +23,19 @@ CRM 回款，主要指的是在销售过程中，企业与客户签订销售【�
 CREATE TABLE `crm_receivable` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `no` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '回款编号',
-  
+
   `customer_id` bigint NOT NULL COMMENT '客户ID',
   `contract_id` bigint NOT NULL COMMENT '合同ID',
-  
+
   `plan_id` bigint DEFAULT NULL COMMENT '回款计划ID',
-  
+
   `owner_user_id` bigint DEFAULT NULL COMMENT '负责人的用户编号',
-  
+
   `audit_status` tinyint NOT NULL COMMENT '审批状态',
   `process_instance_id` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '工作流编号',
 
   `price` decimal(24,6) NOT NULL COMMENT '回款金额',
-  
+
   `return_time` datetime DEFAULT NULL COMMENT '回款日期',
   `return_type` int DEFAULT NULL COMMENT '回款方式',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '备注',
@@ -116,16 +114,16 @@ CREATE TABLE `crm_receivable` (
 ```SQL
 CREATE TABLE `crm_receivable_plan` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  
+
   `period` bigint NOT NULL COMMENT '期数',
-  
+
   `customer_id` bigint NOT NULL COMMENT '客户编号',
   `contract_id` bigint NOT NULL COMMENT '合同编号',
-  
+
   `owner_user_id` bigint DEFAULT NULL COMMENT '负责人编号',
-  
+
   `receivable_id` bigint DEFAULT NULL COMMENT '回款编号',
-  
+
   `return_time` datetime DEFAULT NULL COMMENT '计划回款日期',
   `return_type` tinyint DEFAULT NULL COMMENT '计划还款方式',
   `price` decimal(24,6) NOT NULL COMMENT '计划回款金额',

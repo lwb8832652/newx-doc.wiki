@@ -1,7 +1,5 @@
 # 审批接入（业务表单）
 
-> 原文：https://doc.iocoder.cn/bpm/use-business-form/
-
 相关视频：
 
 - [23、如何实现 OA 请假的发起？](https://t.zsxq.com/04rFUjIei)
@@ -185,7 +183,7 @@ BpmProcessInstanceStatusEventListener 是我们框架自己封装的一个监听
 
 ![设计流程](images/49fb81e3f3d6.png)
 
-可以点击 [`oa_leave_bpmn.XML`](https://doc.iocoder.cn/img/%E5%B7%A5%E4%BD%9C%E6%B5%81%E6%89%8B%E5%86%8C/%E5%A4%8D%E6%9D%82%E4%B8%9A%E5%8A%A1%E6%8E%A5%E5%85%A5/oa_leave_bpmn.XML) 进行下载，然后点击「打开文件」按钮，进行导入。
+可以点击 `oa_leave_bpmn.XML` 进行下载，然后点击「打开文件」按钮，进行导入。
 
 ② 点击图中的“部门领导审批”，规则类型为“发起人部门负责人”。如下图所示：
 

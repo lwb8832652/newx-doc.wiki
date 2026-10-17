@@ -1,7 +1,5 @@
 # 【设置】账套管理、财务参数、财务指标
 
-> 原文：https://doc.iocoder.cn/fms/config/account-set/
-
 账套管理、财务参数和财务指标属于设置管理，由 `yudao-module-fms` 后端模块的 `config`、`home` 包实现，前端实现在 `@/views/fms/config` 和 `@/views/fms/home` 目录。
 
 账套是 FMS 的**业务数据边界**。同一个后台账号可以加入多个账套；凭证、科目、账簿、报表、结账等数据都归属于一个账套，用户进入 FMS 后先通过页面顶部的账套切换器选择当前账套，再在该账套下开展财务工作。

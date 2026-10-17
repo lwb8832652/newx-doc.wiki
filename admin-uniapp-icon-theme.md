@@ -1,7 +1,5 @@
 # 图标、主题、国际化
 
-> 原文：https://doc.iocoder.cn/admin-uniapp/icon-theme/
-
 ## 图标
 
 - [《Wot UI 官方文档 —— 图标》](https://wot-ui.cn/component/icon.html)

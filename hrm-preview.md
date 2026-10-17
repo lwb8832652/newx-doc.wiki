@@ -1,7 +1,5 @@
 # HRM 演示
 
-> 原文：https://doc.iocoder.cn/hrm-preview/
-
 ## 1. 演示地址
 
 HRM（Human Resource Management，人力资源管理系统）用于维护企业从招聘、入职到考勤、社保、薪资、绩效的完整人事链路，以员工主档为中心，串联组织、招聘、考勤、社保、薪资、绩效六大业务域。
@@ -29,8 +27,8 @@ Portal 接口通过当前登录账号反查员工主档，只返回本人数据�
 
 支持 Spring Boot 单体、Spring Cloud 微服务架构
 
-- 单体仓库： <https://github.com/YunaiV/ruoyi-vue-pro> 的 `yudao-module-hrm` 模块
-- 微服务仓库： <https://github.com/YunaiV/yudao-cloud> 的 `yudao-module-hrm` 服务
+- 单体仓库：<https://github.com/YunaiV/ruoyi-vue-pro> 的 `yudao-module-hrm` 模块
+- 微服务仓库：<https://github.com/YunaiV/yudao-cloud> 的 `yudao-module-hrm` 服务
 
 ### 1.4 HRM 移动端
 

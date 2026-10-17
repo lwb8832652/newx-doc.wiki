@@ -1,7 +1,5 @@
 # 【员工】员工管理
 
-> 原文：https://doc.iocoder.cn/hrm/employee/
-
 员工管理模块，由 `yudao-module-hrm` 后端模块的 `employee` 包实现，前端实现在 `@/views/hrm/employee` 目录，员工自助页面实现在 `@/views/hrm/portal/employee` 目录。
 
 员工主档 `hrm_employee` 是**整个 HRM 的业务主键**：招聘的候选人转员工后落在这里，考勤、社保、薪资、绩效也都通过 `employee_id` 关联到这里。员工档案通过**可空**的 `user_id` 关联后台账号，因此待入职、已离职或暂未开通账号的员工也可以正常保留档案。
@@ -408,7 +406,7 @@ CREATE TABLE `hrm_employee_change_record` (
 | 6 | `PROMOTION` | 晋升 | `promoteEmployee` |
 | 7 | `DEMOTION` | 降级 | `demoteEmployee` |
 | 8 | `FULL_TIME` | 转为全职 | `convertEmployeeToFullTime` |
-| 9 | `REHIRE` | 再入职 | `rehireEmployee`（仅立即生效，不支持预约） |
+| 9 | `REHIRE` | 再入职 | `rehireEmployee`（仅立即生效，不支持预约）|
 
 ② 枚举 `reason` 异动原因（`HrmEmployeeChangeReasonEnum`）：1 组织架构调整、2 个人申请、3 工作安排、4 违规违纪、5 绩效不达标、6 个人身体原因、7 不适应当前岗位。其中调岗、晋升只能选 1~3（`TRANSFER_AND_PROMOTION_REASONS`），降级只能选 4~7（`DEMOTION_REASONS`）。
 

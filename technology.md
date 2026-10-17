@@ -1,7 +1,5 @@
 # 技术选型
 
-> 原文：https://doc.iocoder.cn/technology/
-
 ## 技术架构图
 
 ![架构图](images/0b539a47a9c9.png)

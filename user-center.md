@@ -1,7 +1,5 @@
 # 用户体系
 
-> 原文：https://doc.iocoder.cn/user-center/
-
 系统提供了 2 种类型的用户，分别满足对应的管理后台、用户 App 场景。
 
 ![用户体系](images/8f0c8b660690.png)

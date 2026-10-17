@@ -1,7 +1,5 @@
 # 【设备】设备类型、设备台账
 
-> 原文：https://doc.iocoder.cn/mes/dv/device/
-
 设备是工厂重要的生产要素，保证设备安全、稳定、高效持续运行是工厂运营的必要条件。设备管理模块由 `yudao-module-mes` 后端模块的 `dv` 包实现，从设备台账、设备保养、设备点检、设备维修几方面实现设备管理的信息化。其中，本文涉及的设备类型和设备台账位于 `dv.machinery` 子包。
 
 本文涉及两个子模块：
@@ -69,9 +67,9 @@ CREATE TABLE `mes_dv_machinery` (
   `name` varchar(255) NOT NULL COMMENT '设备名称',
   `brand` varchar(255) DEFAULT NULL COMMENT '品牌',
   `specification` varchar(255) DEFAULT NULL COMMENT '规格型号',
-    
+
   `machinery_type_id` bigint NOT NULL COMMENT '设备类型ID',
-    
+
   `workshop_id` bigint NOT NULL COMMENT '所属车间ID',
 
   `status` tinyint NOT NULL DEFAULT '1' COMMENT '设备状态',

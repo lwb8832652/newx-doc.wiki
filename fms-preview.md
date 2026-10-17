@@ -1,7 +1,5 @@
 # FMS 演示
 
-> 原文：https://doc.iocoder.cn/fms-preview/
-
 ## 1. 演示地址
 
 FMS（Financial Management System，财务管理系统）用于维护企业从建账、凭证到账簿、报表、结账的完整财务链路，以账套为核算主体，串联设置管理、凭证管理、账簿管理、报表管理、结账管理五大业务域。
@@ -20,8 +18,8 @@ FMS（Financial Management System，财务管理系统）用于维护企业从�
 
 支持 Spring Boot 单体、Spring Cloud 微服务架构
 
-- 单体仓库： <https://github.com/YunaiV/ruoyi-vue-pro> 的 `yudao-module-fms` 模块
-- 微服务仓库： <https://github.com/YunaiV/yudao-cloud> 的 `yudao-module-fms` 服务
+- 单体仓库：<https://github.com/YunaiV/ruoyi-vue-pro> 的 `yudao-module-fms` 模块
+- 微服务仓库：<https://github.com/YunaiV/yudao-cloud> 的 `yudao-module-fms` 服务
 
 ### 1.3 FMS 移动端
 

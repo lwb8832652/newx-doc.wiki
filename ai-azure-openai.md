@@ -1,7 +1,5 @@
 # 【模型接入】微软 OpenAI
 
-> 原文：https://doc.iocoder.cn/ai/azure-openai/
-
 项目基于 Spring AI 2.x 的 [`spring-ai-openai`](https://github.com/spring-projects/spring-ai/tree/main/models/spring-ai-openai) ，通过 Azure 模式实现微软 Azure 上部署的 OpenAI 的接入：
 
 | 功能 | 模型 | Spring AI 客户端 |

@@ -1,7 +1,5 @@
 # IM 演示
 
-> 原文：https://doc.iocoder.cn/im-preview/
-
 ## 1. 演示地址
 
 ### 1.1 IM 管理后台
@@ -18,8 +16,8 @@
 
 支持 Spring Boot 单体、Spring Cloud 微服务架构。
 
-- 单体仓库： <https://github.com/YunaiV/ruoyi-vue-pro> 的 `yudao-module-im` 模块
-- 微服务仓库： <https://github.com/YunaiV/yudao-cloud> 的 `yudao-module-im` 服务
+- 单体仓库：<https://github.com/YunaiV/ruoyi-vue-pro> 的 `yudao-module-im` 模块
+- 微服务仓库：<https://github.com/YunaiV/yudao-cloud> 的 `yudao-module-im` 服务
 
 ### 1.3 IM 移动端
 

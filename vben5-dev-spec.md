@@ -1,7 +1,5 @@
 # 开发规范
 
-> 原文：https://doc.iocoder.cn/vben5/dev-spec/
-
 本项目基于 [Vben Admin 5.x](https://github.com/vbenjs/vue-vben-admin)  进行二次开发，采用 Vue 3 + TypeScript + Vite 技术栈，支持 Ant Design Vue（antd）、Element Plus（ele）、Naive 等主流 UI 库。
 
 官方文档

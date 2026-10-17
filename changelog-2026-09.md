@@ -1,7 +1,5 @@
 # 【v2026-09】
 
-> 原文：https://doc.iocoder.cn/changelog/2026-09/
-
 ## 新增 OA 协同办公、PMS 项目管理，支持独立手机端操作
 
 本月概要：

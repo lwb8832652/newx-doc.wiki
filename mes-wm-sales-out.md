@@ -1,7 +1,5 @@
 # 【仓库】发货通知、销售出库、销售退货
 
-> 原文：https://doc.iocoder.cn/mes/wm/sales-out/
-
 销售出库模块，由 `yudao-module-mes` 后端模块的 `wm.salesnotice`、`wm.productsales`、`wm.returnsales` 包实现，覆盖产品从发货通知、出厂质检、拣货出库到销售退货入库的**完整销售出库链路**。
 
 本文涉及三个子模块：
@@ -49,7 +47,7 @@ CREATE TABLE `mes_wm_sales_notice` (
 | 状态值 | 枚举 | 说明 | 可执行操作 |
 | --- | --- | --- | --- |
 | 0 | `PREPARE` | 草稿 | 编辑、提交、删除 |
-| 3 | `APPROVED` | 待出库 | —（等待销售出库单关联） |
+| 3 | `APPROVED` | 待出库 | —（等待销售出库单关联）|
 
 状态流转说明
 
@@ -95,17 +93,17 @@ mes\_wm\_sales\_notice\_line 表结构
 ```SQL
 CREATE TABLE `mes_wm_sales_notice_line` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `notice_id` bigint NOT NULL COMMENT '发货通知单编号',
-  
+
   `item_id` bigint NOT NULL COMMENT '物料编号',
   `quantity` decimal(12,2) NOT NULL COMMENT '发货数量',
-  
+
   `batch_id` bigint DEFAULT NULL COMMENT '批次编号',
   `batch_code` varchar(64) DEFAULT NULL COMMENT '批次号',
-  
+
   `oqc_check_flag` bit(1) NOT NULL DEFAULT b'1' COMMENT '是否需要出货检验',
-  
+
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 发货通知单行';
@@ -145,7 +143,7 @@ CREATE TABLE `mes_wm_product_sales` (
   `contact_name` varchar(50) DEFAULT NULL COMMENT '联系人',
   `contact_telephone` varchar(20) DEFAULT NULL COMMENT '联系电话',
   `contact_address` varchar(500) DEFAULT NULL COMMENT '收货地址',
-  
+
   `carrier` varchar(100) DEFAULT NULL COMMENT '承运商',
   `shipping_number` varchar(50) DEFAULT NULL COMMENT '运输单号',
 
@@ -237,22 +235,22 @@ mes\_wm\_product\_sales\_line 表结构
 ```SQL
 CREATE TABLE `mes_wm_product_sales_line` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `sales_id` bigint NOT NULL COMMENT '出库单ID',
-    
+
   `notice_line_id` bigint DEFAULT NULL COMMENT '发货通知单行ID',
-  
+
   `item_id` bigint NOT NULL COMMENT '物料ID',
   `quantity` decimal(20,6) NOT NULL COMMENT '出库数量',
-  
+
   `batch_id` bigint DEFAULT NULL COMMENT '批次ID',
   `batch_code` varchar(64) DEFAULT NULL COMMENT '批次号',
   `material_stock_id` bigint DEFAULT NULL COMMENT '库存记录ID',
-  
+
   `oqc_check_flag` tinyint(1) DEFAULT NULL COMMENT '是否需要出货检验',
   `oqc_id` bigint DEFAULT NULL COMMENT '出货检验单ID',
   `quality_status` int DEFAULT NULL COMMENT '质量状态',
-  
+
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 销售出库单行';
@@ -292,22 +290,22 @@ mes\_wm\_product\_sales\_detail 表结构
 ```SQL
 CREATE TABLE `mes_wm_product_sales_detail` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `line_id` bigint NOT NULL COMMENT '出库单行ID',
-    
+
   `sales_id` bigint NOT NULL COMMENT '出库单ID',
-  
+
   `material_stock_id` bigint DEFAULT NULL COMMENT '库存记录ID',
-  
+
   `item_id` bigint NOT NULL COMMENT '物料ID',
   `quantity` decimal(20,6) NOT NULL COMMENT '拣货数量',
   `batch_id` bigint DEFAULT NULL COMMENT '批次ID',
   `batch_code` varchar(64) DEFAULT NULL COMMENT '批次号',
-  
+
   `warehouse_id` bigint NOT NULL COMMENT '仓库ID',
   `location_id` bigint DEFAULT NULL COMMENT '库区ID',
   `area_id` bigint DEFAULT NULL COMMENT '库位ID',
-  
+
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 销售出库明细';
@@ -428,19 +426,19 @@ mes\_wm\_return\_sales\_line 表结构
 ```SQL
 CREATE TABLE `mes_wm_return_sales_line` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `return_id` bigint NOT NULL COMMENT '退货单ID',
-  
+
   `item_id` bigint NOT NULL COMMENT '物料ID',
   `quantity` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '退货数量',
-  
+
   `batch_id` bigint DEFAULT NULL COMMENT '批次ID',
   `batch_code` varchar(255) DEFAULT NULL COMMENT '批次号',
-  
+
   `rqc_check_flag` bit(1) DEFAULT b'0' COMMENT '是否需要退料检验',
   `rqc_id` bigint DEFAULT NULL COMMENT '退料检验单ID',
   `quality_status` int DEFAULT NULL COMMENT '质量状态',
-  
+
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 销售退货单行';
@@ -492,20 +490,20 @@ mes\_wm\_return\_sales\_detail 表结构
 ```SQL
 CREATE TABLE `mes_wm_return_sales_detail` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `line_id` bigint NOT NULL COMMENT '行ID',
-    
+
   `return_id` bigint NOT NULL COMMENT '退货单ID',
-  
+
   `item_id` bigint NOT NULL COMMENT '物料ID',
   `quantity` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '上架数量',
   `batch_id` bigint DEFAULT NULL COMMENT '批次ID',
   `batch_code` varchar(255) DEFAULT NULL COMMENT '批次号',
-  
+
   `warehouse_id` bigint DEFAULT NULL COMMENT '仓库ID',
   `location_id` bigint DEFAULT NULL COMMENT '库区ID',
   `area_id` bigint DEFAULT NULL COMMENT '库位ID',
-  
+
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 销售退货明细';

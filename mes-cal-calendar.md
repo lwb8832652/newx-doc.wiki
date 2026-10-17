@@ -1,7 +1,5 @@
 # 【排班】排班计划、排班日历
 
-> 原文：https://doc.iocoder.cn/mes/cal/calendar/
-
 排班执行模块由 `yudao-module-mes` 后端模块的 `cal.plan`、`cal.calendar` 包实现。基于班组和节假日配置，编排具体的排班计划和工厂日历。
 
 本文涉及两个子模块：
@@ -26,7 +24,7 @@ CREATE TABLE `mes_cal_plan` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `code` varchar(64) NOT NULL COMMENT '计划编码',
   `name` varchar(255) DEFAULT NULL COMMENT '计划名称',
-    
+
   `calendar_type` tinyint DEFAULT NULL COMMENT '日历类型',
 
   `start_date` datetime DEFAULT NULL COMMENT '开始日期',
@@ -98,7 +96,7 @@ CREATE TABLE `mes_cal_plan_shift` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
 
   `plan_id` bigint NOT NULL COMMENT '计划ID',
-    
+
   `sort` int DEFAULT NULL COMMENT '排序',
   `name` varchar(64) DEFAULT NULL COMMENT '班次名称',
   `start_time` varchar(10) DEFAULT NULL COMMENT '开始时间',
@@ -152,7 +150,7 @@ CREATE TABLE `mes_cal_team_shift` (
   `plan_id` bigint NOT NULL COMMENT '计划ID',
   `team_id` bigint NOT NULL COMMENT '班组ID',
   `shift_id` bigint NOT NULL COMMENT '班次ID',
-    
+
   `day` datetime NOT NULL COMMENT '日期',
   `sort` int DEFAULT NULL COMMENT '排序',
 

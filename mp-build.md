@@ -1,7 +1,5 @@
 # 功能开启
 
-> 原文：https://doc.iocoder.cn/mp/build/
-
 [微信公众号](https://developers.weixin.qq.com/doc/offiaccount/Getting_Started/Overview.html) 的功能，由 [`yudao-module-mp`](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-module-mp/)  模块实现，对应前端代码为 [`@/views/mp`](https://github.com/yudaocode/yudao-ui-admin-vue3/tree/master/src/views/mp)  目录。
 
 主要包括如下 10 个功能（菜单）：
@@ -44,7 +42,7 @@
 
 ## 2. 第二步，导入 SQL
 
-点击 [`mp-2024-01-05.sql.zip`](https://t.zsxq.com/15fQYbLxU)  下载附件，解压出 SQL 文件，然后导入到数据库中。 如下图所示：
+点击 [`mp-2024-01-05.sql.zip`](https://t.zsxq.com/15fQYbLxU)  下载附件，解压出 SQL 文件，然后导入到数据库中。如下图所示：
 
 友情提示：↑↑↑ mp.sql 是可以点击下载的！ ↑↑↑
 

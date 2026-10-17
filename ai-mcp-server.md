@@ -1,7 +1,5 @@
 # MCP Server 服务端
 
-> 原文：https://doc.iocoder.cn/ai/mcp-server/
-
 前置阅读：
 
 - [《一文看懂：MCP(大模型上下文协议)》](https://zhuanlan.zhihu.com/p/27327515233)

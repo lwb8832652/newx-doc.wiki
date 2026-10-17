@@ -1,7 +1,5 @@
 # MyBatis 联表&分页查询
 
-> 原文：https://doc.iocoder.cn/mybatis-pro/
-
 本文，分享 MyBatis 各种常用操作，不限于链表查询、分页查询等等。
 
 ## 1. 分页查询
@@ -208,11 +206,11 @@ public interface AdminUserMapper extends BaseMapperX<AdminUserDO> {
                 .selectAll(AdminUserDO.class) // 查询 system_users 表的 all 所有字段
                 .selectAs(DeptDO::getName, AdminUserDetailDO::getDeptName) // 查询 system_dept 表的 name 字段，使用 deptName 字段“部分”返回
                 .eq(AdminUserDO::getStatus, status) // WHERE system_users.status = ? 【部门名为 `芋道源码`】
-                .leftJoin(DeptDO.class, DeptDO::getId, AdminUserDO::getDeptId) // 联表 WHERE system_users.dept_id = system_dept.id 
+                .leftJoin(DeptDO.class, DeptDO::getId, AdminUserDO::getDeptId) // 联表 WHERE system_users.dept_id = system_dept.id
                 .eq(DeptDO::getName, deptName) // WHERE system_dept.name = ? 【用户状态为开启】
         );
     }
-    
+
 }
 ```
 

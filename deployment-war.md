@@ -1,7 +1,5 @@
 # Tomcat WAR 部署
 
-> 原文：https://doc.iocoder.cn/deployment-war/
-
 友情提示：
 
 参考 [《Spring Boot 打包为 war 包，部署 tomcat》](https://blog.csdn.net/qq_37559701/article/details/138492755) ，已验证可行。

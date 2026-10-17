@@ -1,7 +1,5 @@
 # 公众号标签
 
-> 原文：https://doc.iocoder.cn/mp/tag/
-
 本章节，讲解公众号标签的相关内容，支持对标签进行创建、查询、修改、删除等操作，也可以对用户进行打标签、取消标签等操作，对应 [《微信公众号官方文档 —— 用户标签管理》](https://developers.weixin.qq.com/doc/offiaccount/User_Management/User_Tag_Management.html)  文档。
 
 ![标签管理](images/6b7b97550163.png)

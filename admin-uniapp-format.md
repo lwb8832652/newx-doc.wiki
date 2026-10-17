@@ -1,7 +1,5 @@
 # 代码格式化
 
-> 原文：https://doc.iocoder.cn/admin-uniapp/format/
-
 项目的 ESLint 配置文件位于根目录的 [eslint.config.mjs](https://github.com/yudaocode/yudao-ui-admin-uniapp/blob/master/eslint.config.mjs) ，基于 [@uni-helper/eslint-config](https://github.com/uni-helper/eslint-config)  进行配置。
 
 项目内集成了以下几种代码校验工具：

@@ -1,7 +1,5 @@
 # AI 聊天对话
 
-> 原文：https://doc.iocoder.cn/ai/chat/
-
 AI 对话，基于 LLM 大模型，实现智能聊天的功能。
 
 说白了，就是和机器人聊天。高级点，就是智能问答！
@@ -49,15 +47,15 @@ CREATE TABLE `ai_chat_role` (
   `description` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '角色描述',
   `status` tinyint DEFAULT NULL COMMENT '状态',
   `sort` int NOT NULL DEFAULT '0' COMMENT '角色排序',
-  
+
   `user_id` bigint DEFAULT NULL COMMENT '用户编号',
   `public_status` bit(1) NOT NULL COMMENT '是否公开',
   `category` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '角色类别',
-  
+
   `model_id` bigint DEFAULT NULL COMMENT '模型编号',
 
   `system_message` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '角色上下文',
-  
+
   `knowledge_ids` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '关联的知识库编号数组',
   `tool_ids` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '关联的工具编号数组',
   `mcp_client_names` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '引用的 MCP Client 名字列表',
@@ -122,14 +120,14 @@ CREATE TABLE `ai_chat_conversation` (
   `title` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '对话标题',
   `pinned` bit(1) NOT NULL COMMENT '是否置顶',
   `pinned_time` datetime DEFAULT NULL COMMENT '置顶时间',
-  
+
   `user_id` bigint NOT NULL COMMENT '用户编号',
-  
+
   `role_id` bigint DEFAULT NULL COMMENT '聊天角色',
 
   `model_id` bigint NOT NULL COMMENT '模型编号',
   `model` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '模型标识',
-  
+
   `system_message` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '角色设定',
   `temperature` double NOT NULL COMMENT '温度参数',
   `max_tokens` int NOT NULL COMMENT '单条回复的最大 Token 数量',
@@ -163,9 +161,9 @@ CREATE TABLE `ai_chat_message` (
   `role_id` bigint DEFAULT NULL COMMENT '角色编号',
 
   `model` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '模型标识',
-  `model_id` bigint NOT NULL COMMENT '模型编号',  
+  `model_id` bigint NOT NULL COMMENT '模型编号',
 
-  `type` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '消息类型',  
+  `type` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '消息类型',
   `reply_id` bigint DEFAULT NULL COMMENT '回复编号',
 
   `content` varchar(2048) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '消息内容',
@@ -174,7 +172,7 @@ CREATE TABLE `ai_chat_message` (
 
   `segment_ids` varchar(2048) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '段落编号数组',
   `web_search_pages` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT '联网搜索的网页内容数组',
-  
+
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=2147 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='AI 聊天消息表';
 ```

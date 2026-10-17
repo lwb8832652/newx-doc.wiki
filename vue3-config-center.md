@@ -1,7 +1,5 @@
 # 配置读取
 
-> 原文：https://doc.iocoder.cn/vue3/config-center/
-
 在 [基础设施 -> 配置管理] 菜单，可以动态修改配置，无需重启服务器即可生效。
 
 ![配置管理](images/0d3b76fd1f0c.png)

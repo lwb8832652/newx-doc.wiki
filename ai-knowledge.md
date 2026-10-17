@@ -1,7 +1,5 @@
 # AI 知识库（RAG）
 
-> 原文：https://doc.iocoder.cn/ai/knowledge/
-
 AI 知识库，基于 RAG 方式，实现 LLM 打通内部知识库。
 
 疑问：什么是 RAG？
@@ -37,10 +35,10 @@ CREATE TABLE `ai_knowledge` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '知识库名称',
   `description` longtext COLLATE utf8mb4_unicode_ci COMMENT '知识库描述',
-  
+
   `embedding_model_id` bigint NOT NULL COMMENT '向量模型编号',
   `embedding_model` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '向量模型标识',
-  
+
   `top_k` int NOT NULL COMMENT 'topK',
   `similarity_threshold` double NOT NULL COMMENT '相似度阈值',
 
@@ -83,16 +81,16 @@ CREATE TABLE `ai_knowledge_document` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `knowledge_id` bigint NOT NULL COMMENT '知识库编号',
   `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '文档名称',
-  
+
   `url` varchar(1024) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '文件 URL',
   `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '内容',
   `content_length` int NOT NULL COMMENT '字符数',
   `tokens` int NOT NULL COMMENT 'token 数量',
-  
+
   `segment_max_tokens` int NOT NULL COMMENT '分片最大 Token 数',
-  
+
   `retrieval_count` int NOT NULL DEFAULT '0' COMMENT '召回次数',
-  
+
   `status` tinyint NOT NULL COMMENT '是否启用',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='AI 知识库文档表';
@@ -144,7 +142,7 @@ CREATE TABLE `ai_knowledge_segment` (
 
   `knowledge_id` bigint NOT NULL COMMENT '知识库编号',
   `document_id` bigint NOT NULL COMMENT '文档编号',
-  
+
   `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '分段内容',
   `content_length` int NOT NULL COMMENT '字符数',
   `tokens` int NOT NULL COMMENT 'token 数量',
@@ -152,7 +150,7 @@ CREATE TABLE `ai_knowledge_segment` (
   `vector_id` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '向量库的编号',
 
   `retrieval_count` int NOT NULL DEFAULT '0' COMMENT '召回次数',
-  
+
   `status` tinyint NOT NULL COMMENT '是否启用',
 
   PRIMARY KEY (`id`)

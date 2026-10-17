@@ -1,7 +1,5 @@
 # AI 工具（function calling）
 
-> 原文：https://doc.iocoder.cn/ai/tool/
-
 AI 工具，基于 LLM 模型的 function calling 机制，实现模型对我们系统内部的功能调用。
 
 疑问：什么是 function calling？
@@ -30,11 +28,11 @@ AI 工具，基于 LLM 模型的 function calling 机制，实现模型对我们
 ```SQL
 CREATE TABLE `ai_tool` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '工具编号',
-  
+
   `name` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '工具名称',
-  
+
   `description` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '工具描述',
-  
+
   `status` tinyint NOT NULL COMMENT '状态',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='AI 工具表';

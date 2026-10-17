@@ -1,7 +1,5 @@
 # 【模型接入】讯飞星火
 
-> 原文：https://doc.iocoder.cn/ai/xinghuo/
-
 项目基于 Spring AI + 自己实现的 `models/xinghu`，实现 [讯飞星火大模型](https://xinghuo.xfyun.cn/sparkapi)  的接入：
 
 | 功能 | 模型 | Spring AI 客户端 |

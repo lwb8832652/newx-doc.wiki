@@ -1,7 +1,5 @@
 # 【营销】积分商城
 
-> 原文：https://doc.iocoder.cn/mall/point-activity/
-
 积分商城，主要由 `yudao-module-promotion` 后端模块的 `point` 实现，支持纯积分兑换商品、或者积分 + 金额兑换商品。
 
 ![表关系](images/e8c6a01715c7.png)
@@ -17,11 +15,11 @@ CREATE TABLE `promotion_point_activity` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '积分商城活动编号',
   `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '备注',
   `sort` int NOT NULL COMMENT '排序',
-  
+
   `spu_id` bigint NOT NULL COMMENT '商品 SPU ID',
-  
+
   `status` int NOT NULL COMMENT '活动状态',
-  
+
   `stock` int NOT NULL COMMENT '积分商城活动库存(剩余库存积分兑换时扣减)',
   `total_stock` int NOT NULL COMMENT '积分商城活动总库存',
   PRIMARY KEY (`id`) USING BTREE
@@ -42,12 +40,12 @@ CREATE TABLE `promotion_point_activity` (
 CREATE TABLE `promotion_point_product` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '积分商城商品编号',
 
-  `activity_id` bigint NOT NULL COMMENT '积分商城活动 id',  
+  `activity_id` bigint NOT NULL COMMENT '积分商城活动 id',
   `activity_status` int NOT NULL COMMENT '积分商城商品状态',
-  
+
   `spu_id` bigint NOT NULL COMMENT '商品 SPU 编号',
   `sku_id` bigint NOT NULL COMMENT '商品 SKU 编号',
-  
+
   `count` int NOT NULL COMMENT '可兑换次数',
   `stock` int NOT NULL COMMENT '积分商城商品库存',
 

@@ -1,7 +1,5 @@
 # 【工具】工具类型、工装夹具台账
 
-> 原文：https://doc.iocoder.cn/mes/tm/tool/
-
 工具管理模块，由 `yudao-module-mes` 后端模块的 `tm.tool` 包实现。管理生产过程中使用的工装夹具（如模具、治具、刀具等），跟踪工具的使用数量、可用数量和保养周期。
 
 本文涉及两个子模块：
@@ -26,9 +24,9 @@ CREATE TABLE `mes_tm_tool_type` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `code` varchar(64) NOT NULL COMMENT '类型编码',
   `name` varchar(255) NOT NULL COMMENT '类型名称',
-    
+
   `code_flag` bit(1) NOT NULL DEFAULT b'1' COMMENT '是否编码管理',
-    
+
   `mainten_type` tinyint DEFAULT NULL COMMENT '保养方式',
   `mainten_period` int DEFAULT NULL COMMENT '保养周期',
 
@@ -66,7 +64,7 @@ CREATE TABLE `mes_tm_tool` (
   `name` varchar(255) NOT NULL COMMENT '工具名称',
   `brand` varchar(255) DEFAULT NULL COMMENT '品牌',
   `specification` varchar(255) DEFAULT NULL COMMENT '规格型号',
-    
+
   `tool_type_id` bigint NOT NULL COMMENT '工具类型编号',
 
   `quantity` int NOT NULL DEFAULT '1' COMMENT '数量',

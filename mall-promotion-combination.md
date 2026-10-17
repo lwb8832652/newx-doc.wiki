@@ -1,7 +1,5 @@
 # 【营销】拼团活动
 
-> 原文：https://doc.iocoder.cn/mall/promotion-combination/
-
 拼团，主要由 `yudao-module-promotion` 后端模块的 `promotion` 实现，包括两部分：拼团活动、拼团记录。如下图所示：
 
 ![表关系](images/793adbdb426c.png)
@@ -20,16 +18,16 @@
 CREATE TABLE `promotion_combination_activity` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '活动编号',
   `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '' COMMENT '拼团名称',
-  
+
   `spu_id` bigint NOT NULL COMMENT '商品 SPU ID',
-  
+
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '活动状态：0开启 1关闭',
 
   `total_limit_count` int NOT NULL COMMENT '总限购数量',
   `single_limit_count` int NOT NULL COMMENT '单次限购数量',
   `start_time` datetime NOT NULL COMMENT '开始时间',
   `end_time` datetime NOT NULL COMMENT '结束时间',
-  
+
   `user_size` int DEFAULT NULL COMMENT '购买人数',
   `virtual_group` int NOT NULL COMMENT '虚拟成团',
   `limit_duration` int NOT NULL COMMENT '限制时长（小时）',
@@ -52,12 +50,12 @@ CREATE TABLE `promotion_combination_activity` (
 ```SQL
 CREATE TABLE `promotion_combination_product` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `activity_id` bigint DEFAULT NULL COMMENT '拼团活动编号',
   `activity_status` tinyint NOT NULL DEFAULT '0' COMMENT '拼团商品状态',
   `activity_start_time` datetime NOT NULL COMMENT '活动开始时间点',
   `activity_end_time` datetime NOT NULL COMMENT '活动结束时间点',
-  
+
   `spu_id` bigint DEFAULT NULL COMMENT '商品 SPU 编号',
   `sku_id` bigint DEFAULT NULL COMMENT '商品 SKU 编号',
 
@@ -97,7 +95,7 @@ CREATE TABLE `promotion_combination_product` (
 ```SQL
 CREATE TABLE `promotion_combination_record` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `activity_id` bigint DEFAULT NULL COMMENT '拼团活动编号',
   `spu_id` bigint DEFAULT NULL COMMENT '商品 SPU 编号',
   `pic_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '商品图片',
@@ -106,19 +104,19 @@ CREATE TABLE `promotion_combination_record` (
   `count` int DEFAULT NULL COMMENT '购买的商品数量',
   `combination_price` int NOT NULL COMMENT '拼团商品单价，单位分',
   `user_size` int NOT NULL COMMENT '可参团人数',
-  
+
   `user_id` bigint DEFAULT NULL COMMENT '用户编号',
   `nickname` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '用户昵称',
   `avatar` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '用户头像',
 
-  `status` tinyint NOT NULL DEFAULT '0' COMMENT '参与状态：1进行中 2已完成 3未完成',  
+  `status` tinyint NOT NULL DEFAULT '0' COMMENT '参与状态：1进行中 2已完成 3未完成',
   `head_id` bigint DEFAULT NULL COMMENT '团长编号',
   `user_count` int NOT NULL COMMENT '已参团人数',
   `virtual_group` bit(1) DEFAULT NULL COMMENT '是否虚拟拼团',
   `expire_time` datetime NOT NULL COMMENT '过期时间',
   `start_time` datetime DEFAULT NULL COMMENT '开始时间 (订单付款后开始的时间)',
   `end_time` datetime DEFAULT NULL COMMENT '结束时间（成团时间/失败时间）',
-  
+
   `order_id` bigint DEFAULT NULL COMMENT '订单编号',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='拼团记录';

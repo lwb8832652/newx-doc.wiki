@@ -1,7 +1,5 @@
 # PMS 演示
 
-> 原文：https://doc.iocoder.cn/pms-preview/
-
 ## 1. 演示地址
 
 PMS（Project Management System，项目管理系统）用于维护企业从项目立项、迭代规划到工作项执行与知识沉淀的完整协作链路，以项目和知识库为两个业务边界，串联项目中心、知识中心两大业务域。

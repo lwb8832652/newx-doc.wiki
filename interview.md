@@ -1,7 +1,5 @@
 # 面试题、简历模版、简历优化
 
-> 原文：https://doc.iocoder.cn/interview/
-
 扫码下方二维码，加入知识星球，可获得面试题、简历模版、简历优化等资料。
 
 ![知识星球](images/3db9af9a937d.png)

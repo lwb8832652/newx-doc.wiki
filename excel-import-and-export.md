@@ -1,7 +1,5 @@
 # Excel 导入导出
 
-> 原文：https://doc.iocoder.cn/excel-import-and-export/
-
 项目的 [`yudao-spring-boot-starter-excel`](https://github.com/YunaiV/ruoyi-vue-pro/tree/master/yudao-framework/yudao-spring-boot-starter-excel)  技术组件，基于 FastExcel 实现 Excel 的读写操作，可用于实现最常见的 Excel 导入导出等功能。
 
 FastExcel 的介绍？
@@ -173,7 +171,7 @@ EasyExcel 定义了 [Converter](https://github.com/alibaba/easyexcel/blob/master
 
 ```Java
 public class ImeiEncrypt {
-    
+
     @ExcelProperty(value = "imei")
     private String imei;
 }
@@ -187,7 +185,7 @@ public class ImeiEncrypt {
 
 ```Java
 public class ImeiEncrypt {
-    
+
     @ColumnWidth(value = 18)
     private String imei;
 }

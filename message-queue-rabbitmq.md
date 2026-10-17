@@ -1,7 +1,5 @@
 # 消息队列（RabbitMQ）
 
-> 原文：https://doc.iocoder.cn/message-queue/rabbitmq/
-
 ## RabbitMQ-Spring
 
 [`yudao-spring-boot-starter-mq`](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-framework/yudao-spring-boot-starter-mq/)  技术组件，基于 RabbitMQ 实现分布式消息队列。
@@ -59,7 +57,7 @@ ps：默认已经添加，无需操作。
 
 ```Java
 @Data
-public class SmsSendMessage implements Serializable { // 重点：需要添加 Serializable 接口 
+public class SmsSendMessage implements Serializable { // 重点：需要添加 Serializable 接口
 
     public static final String QUEUE = "SEND_MESSAGE_QUEUE"; // 重点：需要增加消息对应的 Queue
 

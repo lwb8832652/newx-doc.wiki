@@ -1,7 +1,5 @@
 # 自动回复
 
-> 原文：https://doc.iocoder.cn/mp/auto-reply/
-
 本章节，讲解自动回复的相关内容，对应 [公众号管理 -> 自动回复] 菜单。如下图所示：
 
 ![自动回复](images/e03781a941f5.png)

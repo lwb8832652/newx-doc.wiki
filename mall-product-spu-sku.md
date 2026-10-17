@@ -1,7 +1,5 @@
 # 【商品】商品 SPU 与 SKU
 
-> 原文：https://doc.iocoder.cn/mall/product-spu-sku/
-
 > 参考 [《产品 SKU 是什么意思？与之相关的还有哪些？》](https://www.zhihu.com/question/19841574)  整理
 
 ## 1. 表结构
@@ -34,23 +32,23 @@
 ```SQL
 CREATE TABLE `product_sku` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
-  
+
   `spu_id` bigint NOT NULL COMMENT 'spu编号',
-  
+
   `properties` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '属性数组，JSON 格式 [{propertId: , valueId: }, {propertId: , valueId: }]',
-  
+
   `price` int NOT NULL DEFAULT '-1' COMMENT '商品价格，单位：分',
   `market_price` int DEFAULT NULL COMMENT '市场价，单位：分',
-  `cost_price` int NOT NULL DEFAULT '-1' COMMENT '成本价，单位： 分',
+  `cost_price` int NOT NULL DEFAULT '-1' COMMENT '成本价，单位：分',
   `bar_code` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'SKU 的条形码',
   `pic_url` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '图片地址',
   `stock` int DEFAULT NULL COMMENT '库存',
   `weight` double DEFAULT NULL COMMENT '商品重量，单位：kg 千克',
   `volume` double DEFAULT NULL COMMENT '商品体积，单位：m^3 平米',
-  
+
   `first_brokerage_price` int DEFAULT NULL COMMENT '一级分销的佣金，单位：分',
   `second_brokerage_price` int DEFAULT NULL COMMENT '二级分销的佣金，单位：分',
-  
+
   `sales_count` int DEFAULT NULL COMMENT '商品销量',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=30 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='商品sku';
@@ -114,18 +112,18 @@ CREATE TABLE `product_spu` (
   `brand_id` int DEFAULT NULL COMMENT '商品品牌编号',
   `pic_url` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '商品封面图',
   `slider_pic_urls` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '商品轮播图地址\n 数组，以逗号分隔\n 最多上传15张',
-  
-  `status` tinyint NOT NULL COMMENT '商品状态: 0 上架（开启） 1 下架（禁用）-1 回收',
-  
+
+  `status` tinyint NOT NULL COMMENT '商品状态: 0 上架（开启）1 下架（禁用）-1 回收',
+
   `spec_type` bit(1) DEFAULT NULL COMMENT '规格类型：0 单规格 1 多规格',
   `price` int NOT NULL DEFAULT '-1' COMMENT '商品价格，单位使用：分',
   `market_price` int DEFAULT NULL COMMENT '市场价，单位使用：分',
-  `cost_price` int NOT NULL DEFAULT '-1' COMMENT '成本价，单位： 分',
+  `cost_price` int NOT NULL DEFAULT '-1' COMMENT '成本价，单位：分',
   `stock` int NOT NULL DEFAULT '0' COMMENT '库存',
-  
+
   `delivery_types` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '配送方式数组',
   `delivery_template_id` bigint DEFAULT NULL COMMENT '物流配置模板编号',
-  
+
   `give_integral` int NOT NULL DEFAULT '0' COMMENT '赠送积分',
   `sales_count` int DEFAULT '0' COMMENT '商品销量',
   `virtual_sales_count` int DEFAULT '0' COMMENT '虚拟销量',

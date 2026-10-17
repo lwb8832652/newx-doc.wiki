@@ -1,7 +1,5 @@
 # 开发环境
 
-> 原文：https://doc.iocoder.cn/dev-env/
-
 在系统开发的经典模型，一般会分成 2 类 5 种环境：
 
 - 【线下】本地环境(local)、开发环境(dev)、测试环境(test)

@@ -1,7 +1,5 @@
 # 【财务】采购付款、销售收款
 
-> 原文：https://doc.iocoder.cn/sale/finance-payment-receipt/
-
 财务管理，由 `yudao-module-erp` 后端模块的 `finance` 包实现，主要包括如下菜单：
 
 ![财务管理](images/760a073221a7.png)
@@ -54,20 +52,20 @@ CREATE TABLE `erp_account` (
 ```SQL
 CREATE TABLE `erp_finance_payment` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `no` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '付款单号',
-  
+
   `status` tinyint NOT NULL COMMENT '状态',
   `payment_time` datetime NOT NULL COMMENT '付款时间',
-  
+
   `supplier_id` bigint NOT NULL COMMENT '供应商编号',
   `finance_user_id` bigint DEFAULT NULL COMMENT '财务人员编号',
   `account_id` bigint NOT NULL COMMENT '付款账户编号',
-  
+
   `total_price` decimal(24,6) NOT NULL COMMENT '合计价格，单位：元',
   `discount_price` decimal(24,6) NOT NULL COMMENT '优惠金额，单位：元',
   `payment_price` decimal(24,6) NOT NULL COMMENT '实付金额，单位：分',
-  
+
   `remark` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='ERP 付款单表';
@@ -90,17 +88,17 @@ CREATE TABLE `erp_finance_payment` (
 ```SQL
 CREATE TABLE `erp_finance_payment_item` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `payment_id` bigint NOT NULL COMMENT '付款单编号',
-  
+
   `biz_type` tinyint NOT NULL COMMENT '业务类型',
   `biz_id` bigint NOT NULL COMMENT '业务编号',
   `biz_no` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '业务单号',
-  
+
   `total_price` decimal(24,6) NOT NULL COMMENT '应付欠款，单位：分',
   `paid_price` decimal(24,6) NOT NULL COMMENT '已付欠款，单位：分',
   `payment_price` decimal(24,6) NOT NULL COMMENT '本次付款，单位：分',
-  
+
   `remark` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='ERP 付款项表';
@@ -145,20 +143,20 @@ CREATE TABLE `erp_finance_payment_item` (
 ```SQL
 CREATE TABLE `erp_finance_receipt` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `no` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '收款单号',
-  
+
   `status` tinyint NOT NULL COMMENT '状态',
   `receipt_time` datetime NOT NULL COMMENT '收款时间',
-  
+
   `customer_id` bigint NOT NULL COMMENT '客户编号',
   `account_id` bigint NOT NULL COMMENT '收款账户编号',
   `finance_user_id` bigint DEFAULT NULL COMMENT '财务人员编号',
-  
+
   `total_price` decimal(24,6) NOT NULL COMMENT '合计价格，单位：元',
   `discount_price` decimal(24,6) NOT NULL COMMENT '优惠金额，单位：元',
   `receipt_price` decimal(24,6) NOT NULL COMMENT '实收金额，单位：分',
-  
+
   `remark` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='ERP 收款单表';
@@ -181,17 +179,17 @@ CREATE TABLE `erp_finance_receipt` (
 ```SQL
 CREATE TABLE `erp_finance_receipt_item` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `receipt_id` bigint NOT NULL COMMENT '收款单编号',
-  
+
   `biz_type` tinyint NOT NULL COMMENT '业务类型',
   `biz_id` bigint NOT NULL COMMENT '业务编号',
   `biz_no` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '业务单号',
-  
+
   `total_price` decimal(24,6) NOT NULL COMMENT '应收金额，单位：分',
   `receipted_price` decimal(24,6) NOT NULL COMMENT '已收金额，单位：分',
   `receipt_price` decimal(24,6) NOT NULL COMMENT '本次收款，单位：分',
-  
+
   `remark` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='ERP 收款项表';

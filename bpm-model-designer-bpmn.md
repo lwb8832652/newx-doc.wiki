@@ -1,7 +1,5 @@
 # 流程设计器（BPMN）
 
-> 原文：https://doc.iocoder.cn/bpm/model-designer-bpmn/
-
 相关视频：
 
 - [05、如何实现流程模型的新建？](https://t.zsxq.com/04iynUF6e)

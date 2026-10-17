@@ -1,7 +1,5 @@
 # 【v2025-10】
 
-> 原文：https://doc.iocoder.cn/changelog/2025-10/
-
 ## 新增工作流的工单打印、优化物联网的场景联动、完善 vben5 的 antd、vben 版本的功能
 
 ### 📈 Statistic
@@ -21,7 +19,7 @@ Vben5.0 + antd 管理后台专区：
 
 - 【优化】前端实现的代码质量，由 [@xingyuv](https://gitee.com/xingyuv)  贡献
 - 【优化】CRM 迁移完成、优化相关代码，由 [@xingyuv](https://gitee.com/xingyuv) 、[@芋道源码](https://gitee.com/zhijiantianya)  贡献 [#219](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/219)
-- 【新增】ERP 迁移完成、优化相关代码，由 [@XuZhiqiang](https://gitee.com/xzq0723) 、[@芋道源码](https://gitee.com/zhijiantianya)  贡献 [#205](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/205/) 、 [#220](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/220)
+- 【新增】ERP 迁移完成、优化相关代码，由 [@XuZhiqiang](https://gitee.com/xzq0723) 、[@芋道源码](https://gitee.com/zhijiantianya)  贡献 [#205](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/205/) 、[#220](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/220)
 - 【新增】PAY 迁移完成、优化相关代码，由 [@芋道源码](https://gitee.com/zhijiantianya)  贡献 [#220](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/220)
 - 【新增】MEMBER 迁移完成、优化相关代码，由 [@芋道源码](https://gitee.com/zhijiantianya)  贡献 [#223](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/223)
 - 【新增】工作流支持 BPMN 设计器，由 [@puhui999](https://gitee.com/puhui999)  贡献 [#212](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/212) 、[#213](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/213) 、[#217](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/217/)

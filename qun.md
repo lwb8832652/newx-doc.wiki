@@ -1,7 +1,5 @@
 # 交流群
 
-> 原文：https://doc.iocoder.cn/qun/
-
 ## 🐱 反馈交流
 
 如果有问题，可以通过 [Gitee Issue](https://gitee.com/zhijiantianya/ruoyi-vue-pro)  或者 [Github Issue](https://github.com/YunaiV/ruoyi-vue-pro)  进行反馈。

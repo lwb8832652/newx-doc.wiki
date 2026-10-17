@@ -1,7 +1,5 @@
 # 【v2025-12】
 
-> 原文：https://doc.iocoder.cn/changelog/2025-12/
-
 ## 极大极大完善 vben5 的 antd、vben 版本的功能，新增 admin uniapp vue3 版本
 
 ### 📈 Statistic
@@ -23,7 +21,7 @@ Vben5.0 + antd 管理后台专区：
 - 【新增】Mall 商品等部分迁移与代码优化，由 [@puhui999](https://gitee.com/puhui999)  贡献 [#288](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/288/) 、[#300](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/300/) 、[#307](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/307)
 - 【优化】BPM 部分迁移与代码优化，由 [@Jason](https://gitee.com/jason-zhou)  贡献 [#289](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/289/) 、[#291](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/291) 、[#295](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/295) 、[#296](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/296) 、[#298](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/298/) 、[#297](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/297/)
 - 【新增】IoT 物联网部分迁移与代码优化，由 [@haohaoMT](https://gitee.com/anhaohao)  贡献 [#290](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/290/) 、[#294](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/294) 、[#301](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/301/) 、[#301](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/301) 、[#308](https://gitee.com/yudaocode/yudao-ui-admin-vben/pulls/308/)
-- 【修复】BPM 设计器用户任务， 点击查不到数据问题，由 [@happy](https://github.com/solante1012)  贡献 [#187](https://github.com/yudaocode/yudao-ui-admin-vben/pull/187)
+- 【修复】BPM 设计器用户任务，点击查不到数据问题，由 [@happy](https://github.com/solante1012)  贡献 [#187](https://github.com/yudaocode/yudao-ui-admin-vben/pull/187)
 
 Vben5.0 + element-plus 管理后台专区：
 

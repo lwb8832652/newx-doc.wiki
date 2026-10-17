@@ -1,7 +1,5 @@
 # VO 对象转换、数据翻译
 
-> 原文：https://doc.iocoder.cn/vo/
-
 本小节，我们来讲解 VO 的对象转换、数据翻译的功能。注意，这里的 VO 是泛指 Java POJO 对象，也可以是 DTO、BO 等等。
 
 ## 1. 对象转换
@@ -101,7 +99,7 @@ public class OperateLogController {
         PageResult<OperateLogDO> pageResult = operateLogService.getOperateLogPage(pageReqVO);
         return success(BeanUtils.toBean(pageResult, OperateLogRespVO.class));
     }
-    
+
 }
 ```
 

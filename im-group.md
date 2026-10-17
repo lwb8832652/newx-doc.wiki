@@ -1,7 +1,5 @@
 # 【群聊】群组、群成员、入群申请
 
-> 原文：https://doc.iocoder.cn/im/group/
-
 群聊是 IM 的多人会话。群聊模块由 `yudao-module-im` 后端模块的 `group` 包实现，用户侧前端在 `@/views/im/home` 的「通讯录 / 聊天」里。
 
 本文涉及群组表 `im_group`、群成员表 `im_group_member`、入群申请表 `im_group_request` 三张表，都通过 `group_id` 关联：一个群（`im_group`）有多条成员记录（`im_group_member`）；开启审批后，加群会先落一条申请记录（`im_group_request`），同意后才成为成员。
@@ -163,7 +161,7 @@ CREATE TABLE `im_group_request` (
 
 | 处理结果 | 含义 | 可执行操作 |
 | --- | --- | --- |
-| 0 未处理 | 等待群主 / 管理员处理 | 同意（`agreeGroupRequest`）、拒绝（`refuseGroupRequest`） |
+| 0 未处理 | 等待群主 / 管理员处理 | 同意（`agreeGroupRequest`）、拒绝（`refuseGroupRequest`）|
 | 1 同意 | 已入群 | — |
 | 2 拒绝 | 已拒绝 | — |
 

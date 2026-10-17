@@ -1,7 +1,5 @@
 # 项目外包
 
-> 原文：https://doc.iocoder.cn/waibao/
-
 我们也是接外包滴，如果你有项目想要外包，可以微信联系。
 
 ![项目外包](images/d361ffb281db.jpg)

@@ -1,7 +1,5 @@
 # 字典数据
 
-> 原文：https://doc.iocoder.cn/vue3/dict/
-
 本小节，讲解前端如何使用 [系统管理 -> 字典管理] 菜单的字典数据，例如说字典数据的下拉框、单选 / 多选按钮、高亮展示等等。
 
 ![字典管理](images/a97f38474cd9.png)
@@ -68,20 +66,20 @@ export const getDictObj = (dictType: string, value: any) => { /** 省略代码 *
 ```HTML
 <template>
   <!-- radio 单选框 -->
-  <el-radio 
+  <el-radio
     v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
-    :key="dict.value" 
+    :key="dict.value"
     :label="parseInt(dict.value)"
   >
     {{dict.label}}
   </el-radio>
-    
+
   <!-- select 下拉框 -->
   <el-select v-model="form.code" placeholder="请选择渠道编码" clearable>
-    <el-option 
+    <el-option
       v-for="dict in getStrDictOptions(DICT_TYPE.SYSTEM_SMS_CHANNEL_CODE)"
-      :key="dict.value" 
-      :label="dict.label" 
+      :key="dict.value"
+      :label="dict.label"
       :value="dict.value"
     />
   </el-select>

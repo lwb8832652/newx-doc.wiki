@@ -1,7 +1,5 @@
 # 【商机】商机管理、商机状态
 
-> 原文：https://doc.iocoder.cn/crm/business/
-
 CRM 商机，是指 CRM 系统中可能转化为实际销售的潜在业务机会【商机】，这些机会有可能转化为实际的销售【合同】。
 
 ![商机转换](images/143b58b114b6.png)
@@ -26,7 +24,7 @@ CRM 商机，是指 CRM 系统中可能转化为实际销售的潜在业务机�
 CREATE TABLE `crm_business_status_type` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
   `name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '状态组名',
-  
+
   `dept_ids` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '使用的部门编号',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='CRM 商机状态组表';
@@ -87,15 +85,15 @@ CREATE TABLE `crm_business` (
   `customer_id` bigint NOT NULL COMMENT '客户编号',
 
   `owner_user_id` bigint DEFAULT NULL COMMENT '负责人的用户编号',
-  
+
   `follow_up_status` bit(1) DEFAULT b'0' COMMENT '跟进状态',
   `contact_last_time` datetime DEFAULT NULL COMMENT '最后跟进时间',
   `contact_next_time` datetime DEFAULT NULL COMMENT '下次联系时间',
-  
+
   `status_type_id` bigint DEFAULT NULL COMMENT '商机状态类型编号',
   `status_id` bigint DEFAULT NULL COMMENT '商机状态编号',
   `end_status` tinyint DEFAULT NULL COMMENT '结束状态：1-赢单 2-输单3-无效',
-  
+
   `deal_time` datetime DEFAULT NULL COMMENT '预计成交日期',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
 
@@ -126,15 +124,15 @@ CREATE TABLE `crm_business` (
 ```SQL
 CREATE TABLE `crm_business_product` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
-  
+
   `business_id` bigint NOT NULL COMMENT '商机编号',
   `product_id` bigint NOT NULL COMMENT '产品编号',
-  
+
   `product_price` decimal(24,6) NOT NULL COMMENT '产品单价',
   `business_price` decimal(24,6) NOT NULL COMMENT '商机价格',
   `count` decimal(24,6) NOT NULL COMMENT '数量',
   `total_price` decimal(24,6) NOT NULL COMMENT '总计价格',
-  
+
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=33 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC COMMENT='CRM 商机产品关联表';
 ```

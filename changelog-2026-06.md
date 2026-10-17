@@ -1,7 +1,5 @@
 # 【v2026-06】
 
-> 原文：https://doc.iocoder.cn/changelog/2026-06/
-
 ## 新增 IM 即时通讯，正式发布 Spring Boot 4.X 支持单体、微服务两种
 
 本月概要：

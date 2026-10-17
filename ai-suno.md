@@ -1,7 +1,5 @@
 # 【模型接入】Suno
 
-> 原文：https://doc.iocoder.cn/ai/suno/
-
 Suno AI，简称 Suno，是一款生成式人工智能音乐创作程序，旨在产生人声与乐器相结合的逼真歌曲。2023 年 12 月 20 日，Suno AI 在推出网络应用程序并与微软建立合作关系后，开始广泛使用。
 
 由于 Suno 没有直接提供 API 接口，所以大家一般通过 <https://github.com/gcui-art/suno-api> 项目，模拟用户操作，实现 API 形式调用 AI 生成音乐。

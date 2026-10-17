@@ -1,7 +1,5 @@
 # 消息队列（Redis）
 
-> 原文：https://doc.iocoder.cn/message-queue/redis/
-
 [`yudao-spring-boot-starter-mq`](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-framework/yudao-spring-boot-starter-mq/)  技术组件，基于 Redis 实现分布式消息队列：
 
 - 使用 [Stream](http://www.redis.cn/topics/streams-intro.html)  特性，提供【集群】消费的能力。

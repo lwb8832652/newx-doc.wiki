@@ -1,7 +1,5 @@
 # 功能开启
 
-> 原文：https://doc.iocoder.cn/erp/build/
-
 进度说明：
 
 - 管理后台，请使用 <https://gitee.com/yudaocode/yudao-ui-admin-vue3> 仓库的 `master` 分支
@@ -31,7 +29,7 @@ ERP 系统，后端由 `yudao-module-erp` 模块实现，前端由 `yudao-ui-adm
 
 ## 2. 第二步，导入 SQL
 
-点击 [`erp-2024-05-03.sql.zip`](https://t.zsxq.com/17iEOp1oE)  下载附件，解压出 SQL 文件，然后导入到数据库中。 如下图所示：
+点击 [`erp-2024-05-03.sql.zip`](https://t.zsxq.com/17iEOp1oE)  下载附件，解压出 SQL 文件，然后导入到数据库中。如下图所示：
 
 友情提示：↑↑↑ erp.sql 是可以点击下载的！ ↑↑↑
 

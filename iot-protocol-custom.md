@@ -1,7 +1,5 @@
 # 设备接入（自定义协议）
 
-> 原文：https://doc.iocoder.cn/iot/protocol-custom/
-
 推荐阅读：
 
 - [《设备接入（概述）》](iot-protocol-overview) — 建议先阅读，了解整体架构和消息格式
@@ -206,7 +204,7 @@ public class IotXxxProtocol implements IotProtocol {
 | 连接类型 | 认证方式 | 参考实现 | 说明 |
 | --- | --- | --- | --- |
 | 短连接 | JWT Token | IotHttpAuthHandler | 认证成功返回 Token，后续请求携带 Token |
-| 长连接 | 连接时认证 | IotTcpUpstreamHandler（`handleAuth()` 方法） | 认证成功后在 ConnectionManager 中记录设备信息，连接期间无需重复认证 |
+| 长连接 | 连接时认证 | IotTcpUpstreamHandler（`handleAuth()` 方法）| 认证成功后在 ConnectionManager 中记录设备信息，连接期间无需重复认证 |
 
 两种方式都通过 IotDeviceCommonApi 的 `#authDevice(...)` 方法完成认证校验。认证成功后，需调用 IotDeviceMessageService 的 `#sendDeviceMessage(...)` 发送上线消息：
 
@@ -363,24 +361,24 @@ yudao:
 
 | 服务 | 说明 |
 | --- | --- |
-| IotDeviceMessageService | 消息发送、序列化/反序列化（按设备配置） |
-| IotDeviceTokenService | JWT Token 创建/校验（短连接认证） |
+| IotDeviceMessageService | 消息发送、序列化/反序列化（按设备配置）|
+| IotDeviceTokenService | JWT Token 创建/校验（短连接认证）|
 | IotDeviceCommonApi | 设备认证 `#authDevice(...)`、动态注册 `#registerDevice(...)` 等 RPC 接口 |
 | IotDeviceService | 设备缓存查询 `#getDeviceFromCache(...)` |
 | IotMessageBus | 消息总线，注册/取消订阅者 |
-| IotMessageSerializerManager | 获取指定类型的消息序列化器（JSON / Binary） |
+| IotMessageSerializerManager | 获取指定类型的消息序列化器（JSON / Binary）|
 
 ### B. 短连接 vs 长连接
 
 根据协议的连接特性，实现方式有所不同：
 
-| 特性 | 短连接（HTTP、CoAP） | 长连接（MQTT、TCP、UDP、WebSocket） |
+| 特性 | 短连接（HTTP、CoAP）| 长连接（MQTT、TCP、UDP、WebSocket）|
 | --- | --- | --- |
-| 认证方式 | Token（JWT 无状态） | 连接时认证，ConnectionManager 记录 |
-| 下行推送 | 不支持（DownstreamSubscriber 忽略） | 支持（通过 ConnectionManager 查找连接并推送） |
-| 序列化 | 固定 JSON（请求体即 JSON） | 通过 `serialize` 配置 或 设备 `serializeType` 字段 |
+| 认证方式 | Token（JWT 无状态）| 连接时认证，ConnectionManager 记录 |
+| 下行推送 | 不支持（DownstreamSubscriber 忽略）| 支持（通过 ConnectionManager 查找连接并推送）|
+| 序列化 | 固定 JSON（请求体即 JSON）| 通过 `serialize` 配置 或 设备 `serializeType` 字段 |
 | 连接管理 | 不需要 | 需要 ConnectionManager 管理连接和设备映射 |
-| 离线检测 | 不涉及（Token 过期即视为离线） | 连接断开时发送离线消息 |
+| 离线检测 | 不涉及（Token 过期即视为离线）| 连接断开时发送离线消息 |
 | 参考实现 | IotHttpProtocol | IotTcpProtocol、IotMqttProtocol |
 
 ### C. 自定义序列化

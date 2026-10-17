@@ -1,7 +1,5 @@
 # AI 写作助手
 
-> 原文：https://doc.iocoder.cn/ai/write/
-
 AI 写作，基于 LLM 大模型，实现文章的撰写、回复的功能。
 
 ![AI 写作](images/689ccef96579.png)
@@ -51,21 +49,21 @@ AI 写作时，使用什么模型和 system prompt 呢？它分成两种情况�
 CREATE TABLE `ai_write` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `user_id` bigint NOT NULL COMMENT '用户编号',
-  
+
   `type` int DEFAULT NULL COMMENT '写作类型',
   `original_content` varchar(5120) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin DEFAULT NULL COMMENT '原文',
-  
+
   `platform` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL COMMENT '平台',
   `model` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL COMMENT '模型',
-  
+
   `prompt` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL COMMENT '生成内容提示',
   `generated_content` varchar(5120) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin DEFAULT NULL COMMENT '生成的内容',
-  
+
   `length` tinyint DEFAULT NULL COMMENT '长度提示词',
   `format` tinyint DEFAULT NULL COMMENT '格式提示词',
   `tone` tinyint DEFAULT NULL COMMENT '语气提示词',
   `language` tinyint DEFAULT NULL COMMENT '语言提示词',
-  
+
   `error_message` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin DEFAULT NULL COMMENT '错误信息',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=225 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin COMMENT='AI 写作表';

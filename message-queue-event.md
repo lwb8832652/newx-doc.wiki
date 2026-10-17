@@ -1,7 +1,5 @@
 # 消息队列（内存）
 
-> 原文：https://doc.iocoder.cn/message-queue/event/
-
 ## 1. Spring Event
 
 [`yudao-spring-boot-starter-mq`](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-framework/yudao-spring-boot-starter-mq/)  技术组件，提供了 Redis、RocketMQ、RabbitMQ、Kafka 分布式消息队列的封装。

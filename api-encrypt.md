@@ -1,12 +1,10 @@
 # HTTP 接口加解密
 
-> 原文：https://doc.iocoder.cn/api-encrypt/
-
 `yudao-spring-boot-starter-web` 技术组件，由它的 `encrypt` 包，提供 HTTP 接口加解密特性，提高安全性。
 
 它主要由 ApiEncryptFilter 过滤器实现，主要有 2 个功能：
 
-- 请求解密：「前端」请求时，将“请求体”进行加密，然后「后端」 ApiEncryptFilter 负责解密该请求体。
+- 请求解密：「前端」请求时，将“请求体”进行加密，然后「后端」ApiEncryptFilter 负责解密该请求体。
 - 响应加密：「后端」响应时，「后端」ApiEncryptFilter 将“响应体”进行加密，然后「前端」进行解密。
 
 疑问：为什么不使用 SpringMVC 的 RequestBodyAdvice 或 ResponseBodyAdvice 机制呢？

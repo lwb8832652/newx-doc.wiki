@@ -1,7 +1,5 @@
 # 会签、或签、依次审批
 
-> 原文：https://doc.iocoder.cn/bpm/multi-instance/
-
 相关视频：
 
 - [15、如何实现会签、或签任务？](https://t.zsxq.com/04yFUVZvF)

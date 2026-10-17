@@ -1,7 +1,5 @@
 # 【设置】币别、科目、辅助核算、初始余额
 
-> 原文：https://doc.iocoder.cn/fms/config/accounting/
-
 币别、科目、辅助核算和财务初始余额模块，由 `yudao-module-fms` 后端模块的 `config` 包实现，前端实现在 `@/views/fms/config/currency`、`@/views/fms/config/auxiliary`、`@/views/fms/config/subject` 和 `@/views/fms/config/initial-balance` 目录。
 
 这四类资料属于设置管理中的**核算基础**，需要按「**币别 → 辅助核算 → 会计科目 → 财务初始余额**」的顺序配置，后一步依赖前一步的结果。凭证字、常用摘要和凭证模板不参与建账，只服务于录凭证，见 [《【设置】凭证字、常用摘要、凭证模板》](fms-config-voucher)。
@@ -279,8 +277,6 @@ auxiliary\_type\_ids 与 currency\_ids JSON 字段结构
 ② `currencyIds` 中的编号指向 `fms_currency`。删除币别前会通过 `getSubjectCountByCurrencyId` 检查这里是否仍有引用。
 
 ③ 修改科目时如果去掉了某个辅助核算类别，页面会清理已不存在的项目映射；历史凭证分录中的项目快照不受影响。
-
- 
 
 ---
 

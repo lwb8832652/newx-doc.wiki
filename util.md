@@ -1,7 +1,5 @@
 # 工具类 Util
 
-> 原文：https://doc.iocoder.cn/util/
-
 本小节，介绍项目中使用到的工具类，避免大家重复造轮子。
 
 ## 1. Hutool

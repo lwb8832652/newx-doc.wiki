@@ -1,7 +1,5 @@
 # 【模型接入】通义千问
 
-> 原文：https://doc.iocoder.cn/ai/tongyi/
-
 项目基于 Spring Alibaba AI 的 [`spring-cloud-alibaba-starters`](https://github.com/alibaba/spring-ai-alibaba) ，实现 [通义千问](https://tongyi.aliyun.com/)  的接入：
 
 | 功能 | 模型 | Spring AI 客户端 |

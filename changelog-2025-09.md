@@ -1,7 +1,5 @@
 # 【v2025-09】
 
-> 原文：https://doc.iocoder.cn/changelog/2025-09/
-
 ## 新增 AI 支持联网搜索、推理、文件/图片、MCP 等功能，完善 IoT 场景联动
 
 ### 📈 Statistic

@@ -1,7 +1,5 @@
 # 【交易】门店自提
 
-> 原文：https://doc.iocoder.cn/mall/trade-delivery-pickup/
-
 门店自提，是指用户在下单时，选择自提，然后到指定的门店进行自提（核销）。
 
 ## 1. 门店信息
@@ -26,7 +24,7 @@ CREATE TABLE `trade_delivery_pick_up_store` (
   `latitude` double NOT NULL COMMENT '纬度',
   `longitude` double NOT NULL COMMENT '经度',
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '门店状态',
-  
+
   `verify_user_ids` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '核销用户编号数组',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='自提门店';

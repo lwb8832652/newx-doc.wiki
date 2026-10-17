@@ -1,7 +1,5 @@
 # 视频教程
 
-> 原文：https://doc.iocoder.cn/video/
-
 ## 大纲
 
 ![大纲](images/d1ab84e0c609.png)

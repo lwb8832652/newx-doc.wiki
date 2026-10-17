@@ -1,7 +1,5 @@
 # 设备接入（CoAP 协议）
 
-> 原文：https://doc.iocoder.cn/iot/protocol-coap/
-
 推荐阅读：
 
 - [《设备接入（概述）》](iot-protocol-overview) — 建议先阅读，了解整体架构和消息格式
@@ -30,7 +28,7 @@ CoAP 使用 **JWT Token** 进行无状态认证（与 HTTP 类似）：
 | `POST /auth` | 设备认证，获取 Token | IotCoapAuthHandler | 无 |
 | `POST /auth/register/device` | [设备动态注册（一型一密）](iot-device-register) | IotCoapRegisterHandler | 无 |
 | `POST /auth/register/sub-device/:productKey/:deviceName` | [子设备动态注册](iot-device-register) | IotCoapRegisterSubHandler | Token |
-| `POST /topic/sys/:productKey/:deviceName/*` | 上行消息（属性 / 事件等） | IotCoapUpstreamHandler | Token |
+| `POST /topic/sys/:productKey/:deviceName/*` | 上行消息（属性 / 事件等）| IotCoapUpstreamHandler | Token |
 
 上行消息的资源路径中，`*` 通配符部分会被转换为 IotDeviceMessageMethodEnum 消息方法（斜杠转点号），例如：
 

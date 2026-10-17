@@ -1,7 +1,5 @@
 # AI 绘画创作
 
-> 原文：https://doc.iocoder.cn/ai/image/
-
 AI 绘画，基于 LLM 大模型，实现使用文本生成图片的功能。目前接入的是：
 
 - OpenAI 的 DALL 模型
@@ -54,16 +52,16 @@ CREATE TABLE `ai_image` (
 
   `platform` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '平台',
   `model` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '模型',
-  
+
   `prompt` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '提示词',
   `width` int NOT NULL COMMENT '图片宽度',
   `height` int NOT NULL COMMENT '图片高度',
   `options` json DEFAULT NULL COMMENT '绘制参数',
-  
+
   `status` tinyint NOT NULL COMMENT '绘画状态',
   `pic_url` varchar(2048) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '图片地址',
   `error_message` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '错误信息',
-  
+
   `task_id` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin DEFAULT NULL COMMENT '任务编号',
   `buttons` varchar(2048) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin DEFAULT NULL COMMENT 'mj buttons 按钮',
   PRIMARY KEY (`id`)

@@ -1,8 +1,6 @@
 # 【v2026-10】
 
-> 原文：https://doc.iocoder.cn/changelog/2026-10/
-
-## 
+##
 
 本月概要：
 

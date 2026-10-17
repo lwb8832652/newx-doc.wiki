@@ -1,7 +1,5 @@
 # 请求限流（RateLimiter）
 
-> 原文：https://doc.iocoder.cn/rate-limiter/
-
 [`yudao-spring-boot-starter-protection`](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-framework/yudao-spring-boot-starter-protection/)  技术组件，由它的 [`ratelimiter`](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-framework/yudao-spring-boot-starter-protection/src/main/java/cn/iocoder/yudao/framework/ratelimiter/)  包，提供声明式的限流特性，可防止请求过多。例如说，用户疯狂的点击了某个按钮，导致发送了大量的请求。
 
 ```Java

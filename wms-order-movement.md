@@ -1,7 +1,5 @@
 # 【单据】移库
 
-> 原文：https://doc.iocoder.cn/wms/order/movement/
-
 移库单用于将物料从**源仓库**转移到**目标仓库**，由主表 + 明细子表两张表实现。与入库 / 出库的关键差异：
 
 - **双仓库**：主表同时记录 `source_warehouse_id`（源）和 `target_warehouse_id`（目标），源 ≠ 目标由后端 `validateMovementOrderSaveData` 校验（抛 `MOVEMENT_ORDER_WAREHOUSE_SAME`）。

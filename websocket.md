@@ -1,7 +1,5 @@
 # WebSocket 实时通信
 
-> 原文：https://doc.iocoder.cn/websocket/
-
 ## 1. 功能简介
 
 项目的 [`yudao-spring-boot-starter-websocket`](https://github.com/YunaiV/ruoyi-vue-pro/tree/master/yudao-framework/yudao-spring-boot-starter-websocket)  组件，基于 [Spring WebSocket](https://docs.spring.io/spring-framework/docs/current/reference/html/web.html#websocket)  进行二次封装，实现了更加简单的使用方式。例如说，WebSocket 的认证、Session 的管理、WebSocket 集群的消息广播等等。

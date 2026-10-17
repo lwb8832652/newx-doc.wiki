@@ -1,7 +1,5 @@
 # 移动端 PMS
 
-> 原文：https://doc.iocoder.cn/pms/mobile/
-
 友情提示
 
 本文讲解 yudao 移动端（uni-app 版）的 PMS 系统，重点说清楚两件事：PMS 已经提供手机端、当前支持的主要功能。

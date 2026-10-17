@@ -1,7 +1,5 @@
 # 【设备】点检保养项目、点检保养方案
 
-> 原文：https://doc.iocoder.cn/mes/dv/check-plan/
-
 设备点检及保养一般都是周期性的任务，区别在于点检的项目内容和保养的项目内容不同。点检保养配置模块由 `yudao-module-mes` 后端模块的 `dv.subject`、`dv.checkplan` 包实现，通过「项目 → 方案 → 记录」三层结构，实现设备点检和保养任务的标准化管理。
 
 本文涉及两个子模块：
@@ -33,7 +31,7 @@ CREATE TABLE `mes_dv_subject` (
   `standard` varchar(255) DEFAULT NULL COMMENT '标准',
 
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '状态',
-    
+
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 点检保养项目';
@@ -68,7 +66,7 @@ CREATE TABLE `mes_dv_check_plan` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `code` varchar(64) NOT NULL COMMENT '方案编码',
   `name` varchar(255) NOT NULL COMMENT '方案名称',
-    
+
   `type` tinyint NOT NULL COMMENT '方案类型',
 
   `start_date` datetime DEFAULT NULL COMMENT '开始日期',
@@ -128,7 +126,7 @@ CREATE TABLE `mes_dv_check_plan_machinery` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
 
   `plan_id` bigint NOT NULL COMMENT '方案ID',
-    
+
   `machinery_id` bigint NOT NULL COMMENT '设备ID',
 
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
@@ -151,7 +149,7 @@ CREATE TABLE `mes_dv_check_plan_subject` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
 
   `plan_id` bigint NOT NULL COMMENT '方案ID',
-    
+
   `subject_id` bigint NOT NULL COMMENT '项目ID',
 
   `remark` varchar(500) DEFAULT '' COMMENT '备注',

@@ -1,7 +1,5 @@
 # 消息队列（RocketMQ）
 
-> 原文：https://doc.iocoder.cn/message-queue/rocketmq/
-
 ## RocketMQ-Spring
 
 [`yudao-spring-boot-starter-mq`](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-framework/yudao-spring-boot-starter-mq/)  技术组件，基于 RocketMQ 实现分布式消息队列。

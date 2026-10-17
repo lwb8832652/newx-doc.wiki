@@ -1,7 +1,5 @@
 # 设备接入（EMQX 协议）
 
-> 原文：https://doc.iocoder.cn/iot/protocol-emqx/
-
 推荐阅读：
 
 - [《设备接入（概述）》](iot-protocol-overview) — 建议先阅读，了解整体架构和消息格式
@@ -24,9 +22,9 @@ HTTP Hook 端点：
 
 | 路径 | 说明 | 处理类 |
 | --- | --- | --- |
-| `POST /mqtt/auth` | 设备认证（EMQX HTTP 认证插件回调） | IotEmqxAuthEventHandler |
-| `POST /mqtt/acl` | ACL 鉴权（发布/订阅权限校验） | IotEmqxAuthEventHandler |
-| `POST /mqtt/event` | 事件通知（设备上线 `client.connected` / 离线 `client.disconnected`） | IotEmqxAuthEventHandler |
+| `POST /mqtt/auth` | 设备认证（EMQX HTTP 认证插件回调）| IotEmqxAuthEventHandler |
+| `POST /mqtt/acl` | ACL 鉴权（发布/订阅权限校验）| IotEmqxAuthEventHandler |
+| `POST /mqtt/event` | 事件通知（设备上线 `client.connected` / 离线 `client.disconnected`）| IotEmqxAuthEventHandler |
 
 上行消息由 IotEmqxUpstreamHandler 处理，下行消息由 IotEmqxDownstreamHandler 处理。
 
@@ -285,8 +283,8 @@ password: 509e2b08f7598eb139d276388c600435913ba4c94cd0d50aebc5c0d1855bcb75
 | 特性 | 内置 MQTT | EMQX |
 | --- | --- | --- |
 | Broker | 网关内置 Vert.x MQTT Server | 独立部署的 EMQX Broker |
-| 集群 | 支持（部署多个 Gateway 实例） | 支持 EMQX 集群 |
-| 管理后台 | 无 | EMQX Dashboard（端口 18083） |
+| 集群 | 支持（部署多个 Gateway 实例）| 支持 EMQX 集群 |
+| 管理后台 | 无 | EMQX Dashboard（端口 18083）|
 | 桥接 / 规则引擎 | 无 | 原生支持 |
 | 部署复杂度 | 零依赖，开箱即用 | 需额外部署 EMQX + 配置 Hook |
 | 适用场景 | 开发测试、中小规模 | 生产环境、高并发、企业级 |

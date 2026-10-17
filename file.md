@@ -1,7 +1,5 @@
 # 文件存储（上传下载）
 
-> 原文：https://doc.iocoder.cn/file/
-
 项目支持将文件上传到三类存储器：
 
 1. 兼容 S3 协议的对象存储：支持 MinIO、腾讯云 COS、七牛云 Kodo、华为云 OBS、亚马逊 S3 等等。

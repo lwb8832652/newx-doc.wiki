@@ -1,7 +1,5 @@
 # 国际化
 
-> 原文：https://doc.iocoder.cn/vue3/i18n/
-
 友情提示：
 
 该章节，基于 [《vue element plus admin —— 国际化》](https://element-plus-admin-doc.cn/dep/i18n.html)  的内容修改。
@@ -187,7 +185,7 @@ export const useLocale = () => {
   // And submit to configuration modification
   const changeLocale = async (locale: LocaleType) => {
     const globalI18n = i18n.global
-    
+
     // 改为远程获取
     const langModule = await import(`../../locales/${locale}.ts`)
 

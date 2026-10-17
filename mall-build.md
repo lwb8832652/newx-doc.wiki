@@ -1,7 +1,5 @@
 # 功能开启
 
-> 原文：https://doc.iocoder.cn/mall/build/
-
 项目地址：
 
 - uni-app 商城前端，已经基于 Vue3 重构，对应 <https://gitee.com/yudaocode/yudao-mall-uniapp> 仓库的 `master` 分支
@@ -158,4 +156,4 @@ uniapp 中「首页」「我的」界面，是通过店铺装修所实现。如�
 
 对应 [`master-cli`](https://gitee.com/yudaocode/yudao-mall-uniapp/tree/master-cli/)  分支，是基于 vue-cli 的工程结构，大家可以使用哈。（后续会合并到 `master` 分支）
 
-具体怎么使用，可见 <https://uniapp.dcloud.net.cn/worktile/CLI.html> 官方教程。 例如说：`npm run dev:h5` 启动 H5 项目。
+具体怎么使用，可见 <https://uniapp.dcloud.net.cn/worktile/CLI.html> 官方教程。例如说：`npm run dev:h5` 启动 H5 项目。

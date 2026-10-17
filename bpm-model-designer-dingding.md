@@ -1,7 +1,5 @@
 # 流程设计器（钉钉、飞书）
 
-> 原文：https://doc.iocoder.cn/bpm/model-designer-dingding/
-
 SIMPLE 设计器，对标钉钉、飞书等平台的流程设计器，界面简洁，易上手，适合大多数常见的审批场景。
 
 只需要在新建/修改流程模型时，选择 “SIMPLE” 设计器即可。如下图所示：

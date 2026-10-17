@@ -1,7 +1,5 @@
 # 验证码
 
-> 原文：https://doc.iocoder.cn/captcha/
-
 项目基于 [AJ-Captcha](https://gitee.com/anji-plus/captcha)  实现行为验证码，包含滑动拼图、文字点选两种方式，UI 支持弹出和嵌入两种方式。如下图所示：
 
 | 滑动拼图 | 文字点选 |

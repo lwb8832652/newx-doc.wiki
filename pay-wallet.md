@@ -1,7 +1,5 @@
 # 钱包充值、支付、退款
 
-> 原文：https://doc.iocoder.cn/pay/wallet/
-
 前置阅读：
 
 需要先阅读如下文档，对支付、退款功能有一定了解：
@@ -34,16 +32,16 @@
 ```SQL
 CREATE TABLE `pay_wallet` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `user_id` bigint NOT NULL COMMENT '用户编号',
   `user_type` tinyint NOT NULL DEFAULT '0' COMMENT '用户类型',
-  
+
   `balance` int NOT NULL DEFAULT '0' COMMENT '余额，单位分',
-  
+
   `total_expense` int NOT NULL DEFAULT '0' COMMENT '累计支出，单位分',
   `total_recharge` int NOT NULL DEFAULT '0' COMMENT '累计充值，单位分',
   `freeze_price` int NOT NULL DEFAULT '0' COMMENT '冻结金额，单位分',
-  
+
 ) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='会员钱包表';
 ```
 
@@ -85,13 +83,13 @@ CREATE TABLE `pay_wallet_transaction` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
 
   `wallet_id` bigint NOT NULL COMMENT '会员钱包 id',
-  
+
   `biz_type` tinyint NOT NULL COMMENT '关联类型',
   `biz_id` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '关联业务编号',
   `title` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '流水标题',
-  
+
   `no` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '流水号',
-    
+
   `price` int NOT NULL COMMENT '交易金额, 单位分',
   `balance` int NOT NULL COMMENT '余额, 单位分',
 
@@ -139,7 +137,7 @@ CREATE TABLE `pay_wallet_recharge_package` (
 
   `pay_price` int NOT NULL COMMENT '支付金额',
   `bonus_price` int NOT NULL COMMENT '赠送金额',
-  
+
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='充值套餐表';
 ```
 
@@ -168,18 +166,18 @@ CREATE TABLE `pay_wallet_recharge` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
 
   `wallet_id` bigint NOT NULL COMMENT '会员钱包 id',
-  
+
   `total_price` int NOT NULL COMMENT '用户实际到账余额，例如充 100 送 20，则该值是 120',
   `pay_price` int NOT NULL COMMENT '实际支付金额',
   `bonus_price` int NOT NULL COMMENT '钱包赠送金额',
-  
+
   `package_id` bigint DEFAULT NULL COMMENT '充值套餐编号',
-  
+
   `pay_status` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否已支付：[0:未支付 1:已经支付过]',
   `pay_order_id` bigint DEFAULT NULL COMMENT '支付订单编号',
   `pay_channel_code` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '支付成功的支付渠道',
   `pay_time` datetime DEFAULT NULL COMMENT '订单支付时间',
-  
+
   `pay_refund_id` bigint DEFAULT NULL COMMENT '支付退款单编号',
   `refund_total_price` int NOT NULL DEFAULT '0' COMMENT '退款金额，包含赠送金额',
   `refund_pay_price` int NOT NULL DEFAULT '0' COMMENT '退款支付金额',

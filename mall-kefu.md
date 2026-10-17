@@ -1,7 +1,5 @@
 # 在线客服
 
-> 原文：https://doc.iocoder.cn/mall/kefu/
-
 友情提示：
 
 该功能会在 V2.2.0 版本上线，提供一个基础的在线客服功能。
@@ -76,20 +74,20 @@ ps：不过有一点要注意，目前一个会员的消息，是所有管理员
 ```SQL
 CREATE TABLE `promotion_kefu_conversation` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `user_id` bigint NOT NULL COMMENT '会话所属用户',
-  
+
   `last_message_time` datetime NOT NULL COMMENT '最后聊天时间',
   `last_message_content` varchar(2048) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '最后聊天内容',
   `last_message_content_type` int NOT NULL COMMENT '最后发送的消息类型',
-  
+
   `admin_pinned` bit(1) NOT NULL DEFAULT b'0' COMMENT '管理端置顶',
-  
+
   `user_deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '用户是否可见',
   `admin_deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '管理员是否可见',
-  
+
   `admin_unread_message_count` int NOT NULL COMMENT '管理员未读消息数',
-  
+
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC COMMENT='客服会话';
 ```
@@ -121,18 +119,18 @@ CREATE TABLE `promotion_kefu_conversation` (
 ```SQL
 CREATE TABLE `promotion_kefu_message` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `conversation_id` bigint NOT NULL COMMENT '会话编号',
-  
+
   `sender_id` bigint NOT NULL COMMENT '发送人编号',
   `sender_type` int NOT NULL COMMENT '发送人类型',
-  
+
   `receiver_id` bigint DEFAULT NULL COMMENT '接收人编号',
   `receiver_type` int DEFAULT NULL COMMENT '接收人类型',
-  
+
   `content_type` int NOT NULL COMMENT '消息类型',
   `content` varchar(2048) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '消息',
-  
+
   `read_status` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否已读',
 
   PRIMARY KEY (`id`) USING BTREE

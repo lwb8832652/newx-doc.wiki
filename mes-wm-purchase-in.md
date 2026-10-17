@@ -1,7 +1,5 @@
 # 【仓库】到货通知、采购入库、采购退货
 
-> 原文：https://doc.iocoder.cn/mes/wm/purchase-in/
-
 采购入库模块，由 `yudao-module-mes` 后端模块的 `wm.arrivalnotice`、`wm.itemreceipt`、`wm.returnvendor` 包实现，覆盖物料从供应商到货、质检、入库上架到退货出库的**完整采购收货链路**。
 
 本文涉及三个子模块：
@@ -27,14 +25,14 @@ CREATE TABLE `mes_wm_arrival_notice` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `code` varchar(64) NOT NULL COMMENT '通知单编码',
   `name` varchar(255) DEFAULT NULL COMMENT '通知单名称',
-  
+
   `vendor_id` bigint DEFAULT NULL COMMENT '供应商编号',
   `purchase_order_code` varchar(64) DEFAULT NULL COMMENT '采购订单编号',
-  
+
   `arrival_date` datetime DEFAULT NULL COMMENT '到货日期',
   `contact_name` varchar(64) DEFAULT NULL COMMENT '联系人',
   `contact_telephone` varchar(128) DEFAULT NULL COMMENT '联系电话',
-  
+
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '状态',
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
@@ -50,8 +48,8 @@ CREATE TABLE `mes_wm_arrival_notice` (
 | 状态值 | 枚举 | 说明 | 可执行操作 |
 | --- | --- | --- | --- |
 | 0 | `PREPARE` | 草稿 | 编辑、提交、删除 |
-| 2 | `PENDING_QC` | 待质检 | 执行质检（跳转提示至质量管理模块） |
-| 3 | `PENDING_RECEIPT` | 待入库 | 执行入库（跳转提示至采购入库模块） |
+| 2 | `PENDING_QC` | 待质检 | 执行质检（跳转提示至质量管理模块）|
+| 3 | `PENDING_RECEIPT` | 待入库 | 执行入库（跳转提示至采购入库模块）|
 | 4 | `FINISHED` | 已完成 | — |
 
 状态流转说明
@@ -104,16 +102,16 @@ mes\_wm\_arrival\_notice\_line 表结构
 ```SQL
 CREATE TABLE `mes_wm_arrival_notice_line` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `notice_id` bigint NOT NULL COMMENT '到货通知单编号',
-  
+
   `item_id` bigint NOT NULL COMMENT '物料编号',
   `arrival_quantity` decimal(14,2) DEFAULT NULL COMMENT '到货数量',
-    
+
   `iqc_check_flag` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否需要来料检验',
   `iqc_id` bigint DEFAULT NULL COMMENT '来料检验单编号',
   `qualified_quantity` decimal(14,2) DEFAULT NULL COMMENT '合格数量',
-  
+
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 到货通知单行';
@@ -158,14 +156,14 @@ CREATE TABLE `mes_wm_item_receipt` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `code` varchar(64) NOT NULL COMMENT '入库单编码',
   `name` varchar(255) DEFAULT NULL COMMENT '入库单名称',
-  
+
   `iqc_id` bigint DEFAULT NULL COMMENT '来料检验单编号',
-    
+
   `notice_id` bigint DEFAULT NULL COMMENT '到货通知单编号',
-  
+
   `purchase_order_code` varchar(64) DEFAULT NULL COMMENT '采购订单号',
   `vendor_id` bigint DEFAULT NULL COMMENT '供应商编号',
-  
+
   `receipt_date` datetime DEFAULT NULL COMMENT '入库日期',
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '状态',
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
@@ -239,20 +237,20 @@ mes\_wm\_item\_receipt\_line 表结构
 ```SQL
 CREATE TABLE `mes_wm_item_receipt_line` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `receipt_id` bigint NOT NULL COMMENT '入库单编号',
-    
+
   `arrival_notice_line_id` bigint DEFAULT NULL COMMENT '到货通知单行编号',
-  
+
   `item_id` bigint NOT NULL COMMENT '物料编号',
   `received_quantity` decimal(14,2) DEFAULT NULL COMMENT '入库数量',
-  
+
   `batch_id` bigint DEFAULT NULL COMMENT '批次编号',
   `batch_code` varchar(64) DEFAULT NULL COMMENT '批次编码',
   `production_date` datetime DEFAULT NULL COMMENT '生产日期',
   `expire_date` datetime DEFAULT NULL COMMENT '有效期',
   `lot_number` varchar(128) DEFAULT NULL COMMENT '生产批号',
-  
+
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 采购入库单行';
@@ -281,19 +279,19 @@ mes\_wm\_item\_receipt\_detail 表结构
 ```SQL
 CREATE TABLE `mes_wm_item_receipt_detail` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `line_id` bigint NOT NULL COMMENT '入库单行编号',
-    
+
   `receipt_id` bigint NOT NULL COMMENT '入库单编号',
-  
+
   `item_id` bigint NOT NULL COMMENT '物料编号',
   `quantity` decimal(14,2) DEFAULT NULL COMMENT '上架数量',
   `batch_id` bigint DEFAULT NULL COMMENT '批次编号',
-  
+
   `warehouse_id` bigint DEFAULT NULL COMMENT '仓库编号',
   `location_id` bigint DEFAULT NULL COMMENT '库区编号',
   `area_id` bigint DEFAULT NULL COMMENT '库位编号',
-  
+
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 采购入库明细';
@@ -330,15 +328,15 @@ CREATE TABLE `mes_wm_return_vendor` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `code` varchar(64) DEFAULT '' COMMENT '退货单编号',
   `name` varchar(255) DEFAULT '' COMMENT '退货单名称',
-  
+
   `purchase_order_code` varchar(64) DEFAULT '' COMMENT '采购订单编号',
   `vendor_id` bigint DEFAULT NULL COMMENT '供应商ID',
-  
+
   `return_date` datetime DEFAULT NULL COMMENT '退货日期',
   `return_reason` varchar(255) DEFAULT '' COMMENT '退货原因',
   `transport_code` varchar(128) DEFAULT '' COMMENT '物流单号',
   `transport_telephone` varchar(128) DEFAULT '' COMMENT '物流联系电话',
-  
+
   `status` int NOT NULL DEFAULT '0' COMMENT '状态',
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
@@ -407,15 +405,15 @@ mes\_wm\_return\_vendor\_line 表结构
 ```SQL
 CREATE TABLE `mes_wm_return_vendor_line` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `return_id` bigint NOT NULL COMMENT '退货单ID',
-  
+
   `item_id` bigint NOT NULL COMMENT '物料ID',
   `quantity` decimal(12,2) NOT NULL DEFAULT '0.00' COMMENT '退货数量',
-  
+
   `batch_id` bigint DEFAULT NULL COMMENT '批次ID',
   `batch_code` varchar(64) DEFAULT NULL COMMENT '批次号',
-  
+
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 供应商退货单行';
@@ -444,21 +442,21 @@ mes\_wm\_return\_vendor\_detail 表结构
 ```SQL
 CREATE TABLE `mes_wm_return_vendor_detail` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `line_id` bigint NOT NULL COMMENT '行ID',
   `return_id` bigint NOT NULL COMMENT '退货单ID',
-  
+
   `material_stock_id` bigint DEFAULT NULL COMMENT '库存记录ID',
-  
+
   `item_id` bigint NOT NULL COMMENT '物料ID',
   `quantity` decimal(12,2) NOT NULL DEFAULT '0.00' COMMENT '退货数量',
   `batch_id` bigint DEFAULT NULL COMMENT '批次ID',
   `batch_code` varchar(255) DEFAULT '' COMMENT '批次号',
-  
+
   `warehouse_id` bigint DEFAULT NULL COMMENT '仓库ID',
   `location_id` bigint DEFAULT NULL COMMENT '库区ID',
   `area_id` bigint DEFAULT NULL COMMENT '库位ID',
-  
+
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 供应商退货明细';

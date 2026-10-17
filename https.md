@@ -1,7 +1,5 @@
 # HTTPS 证书
 
-> 原文：https://doc.iocoder.cn/https/
-
 本小节，讲解如何在 Nginx 配置 SSL 证书，实现前端和后端使用 HTTPS 安全访问的功能。
 
 考虑到各大云服务厂商的文档写的比较齐全，这里更多做汇总与整理。

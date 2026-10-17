@@ -1,7 +1,5 @@
 # AI 大模型演示
 
-> 原文：<https://doc.iocoder.cn/ai-preview/>
-
 ## 1. 演示地址
 
 ### 1.1 管理后台
@@ -16,8 +14,8 @@
 
 支持 Spring Boot 单体、Spring Cloud 微服务架构
 
-- 单体仓库： <https://github.com/YunaiV/ruoyi-vue-pro> 的 `yudao-module-ai` 模块
-- 微服务仓库： <https://github.com/YunaiV/yudao-cloud> 的 `yudao-module-ai` 服务
+- 单体仓库：<https://github.com/YunaiV/ruoyi-vue-pro> 的 `yudao-module-ai` 模块
+- 微服务仓库：<https://github.com/YunaiV/yudao-cloud> 的 `yudao-module-ai` 服务
 
 ### 1.3 AI 移动端
 
@@ -52,7 +50,7 @@ AI 大模型提供 uni-app 移动端，对话、绘画、知识库和写作都�
 
 ![模型接入](images/45c1d3ced093.png)
 
-| 模型（可点击链接，查看申请/部署文档）                                     | 国内/国外 | 是否开源（私有化部署） |
+| 模型（可点击链接，查看申请/部署文档）| 国内/国外 | 是否开源（私有化部署）|
 | ------------------------------------------------------- | ----- | ----------- |
 | [《【阿里】通义千问》](ai-tongyi)                              | 国内    | √           |
 | [《【深度求索】DeepSeek》](ai-deep-seek)                     | 国内    | √           |

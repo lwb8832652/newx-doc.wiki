@@ -1,7 +1,5 @@
 # 场景联动
 
-> 原文：https://doc.iocoder.cn/iot/scene-rule/
-
 推荐阅读：
 
 - [《阿里云物联网平台 —— 什么是场景联动》](https://help.aliyun.com/zh/iot/user-guide/scene-orchestration-1)

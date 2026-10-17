@@ -1,7 +1,5 @@
 # 商城演示
 
-> 原文：https://doc.iocoder.cn/mall-preview/
-
 ## 1. 演示地址
 
 ### 1.1 商城移动端
@@ -20,8 +18,8 @@
 
 支持 Spring Boot 单体、Spring Cloud 微服务架构
 
-- 单体仓库： <https://github.com/YunaiV/ruoyi-vue-pro>
-- 微服务仓库： <https://github.com/YunaiV/yudao-cloud>
+- 单体仓库：<https://github.com/YunaiV/ruoyi-vue-pro>
+- 微服务仓库：<https://github.com/YunaiV/yudao-cloud>
 
 ## 2. 商城启动
 

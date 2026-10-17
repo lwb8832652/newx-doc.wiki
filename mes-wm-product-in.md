@@ -1,7 +1,5 @@
 # 【仓库】产品产出、产品入库
 
-> 原文：https://doc.iocoder.cn/mes/wm/product-in/
-
 产品产出与入库模块，由 `yudao-module-mes` 后端模块的 `wm.productproduce`、`wm.productreceipt` 包实现，覆盖生产完工后产品从车间线边库到实际仓库的**完整产品入库链路**。
 
 本文涉及两个子模块：

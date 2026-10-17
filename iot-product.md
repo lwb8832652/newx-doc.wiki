@@ -1,7 +1,5 @@
 # 产品管理
 
-> 原文：https://doc.iocoder.cn/iot/product/
-
 推荐阅读：
 
 - [《阿里云物联网平台 —— 创建产品与设备》](https://help.aliyun.com/zh/iot/getting-started/create-a-product-and-add-a-device)
@@ -55,16 +53,16 @@ CREATE TABLE `iot_product` (
   `net_type` tinyint DEFAULT NULL COMMENT '联网方式，参见 IotNetTypeEnum 枚举',
 
   `category_id` bigint NOT NULL COMMENT '产品分类 ID',
-    
+
   `product_key` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '产品标识',
 
   `product_secret` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '产品密钥，用于动态注册设备',
   `register_enabled` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否开启动态注册',
 
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '产品状态，参见 IotProductStatusEnum 枚举',
-    
+
   `device_type` tinyint NOT NULL COMMENT '设备类型，参见 IotProductDeviceTypeEnum 枚举',
-  
+
   `protocol_type` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'mqtt' COMMENT '协议类型',
   `serialize_type` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'json' COMMENT '序列化类型',
   PRIMARY KEY (`id`) USING BTREE

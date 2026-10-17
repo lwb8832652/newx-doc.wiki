@@ -1,7 +1,5 @@
 # 【基础】仓库
 
-> 原文：https://doc.iocoder.cn/wms/md/warehouse/
-
 仓库是 WMS 的最基础主数据，库存与所有出入库 / 移库 / 盘库单据都挂载在仓库上。当前版本库存维度仅到 `仓库 + SKU`，不引入库区与库位（详见 [《功能开启》](wms-build) ⑤）。
 
 仓库模块由 `yudao-module-wms` 后端模块的 `md.warehouse` 包实现，前端实现在 `@/views/wms/md/warehouse` 目录。

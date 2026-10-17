@@ -1,7 +1,5 @@
 # 微信转账接入
 
-> 原文：https://doc.iocoder.cn/pay/wx-transfer-demo/
-
 前置阅读：
 
 ① 阅读 [《支付功能开启》](pay-build) 和 [《支付宝转账接入》](pay-alipay-transfer-demo) 文档，一定要先跑通支付宝转账流程！！！不跑通支付宝，微信转账更跑不通。

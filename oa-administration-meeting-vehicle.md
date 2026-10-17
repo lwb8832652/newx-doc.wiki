@@ -1,7 +1,5 @@
 # 【行政】会议室、车辆管理
 
-> 原文：https://doc.iocoder.cn/oa/administration/meeting-vehicle/
-
 会议室、车辆管理，由 `yudao-module-oa` 后端模块的 `meetingroom`、`vehicle` 包实现，前端实现在 `@/views/oa/meetingroom/room`、`@/views/oa/meetingroom/booking`、`@/views/oa/vehicle`、`@/views/oa/vehicle/apply`、`@/views/oa/vehicle/return` 目录。
 
 会议室和车辆都先维护资源资料，再提交使用申请。会议室按预定时段安排使用，车辆通过用车、还车两张单据完成闭环；**审批状态与实际使用 / 还车状态分别保存**。
@@ -88,7 +86,7 @@ equipments / booking\_user\_ids / file\_urls
 [1, 2, 4]
 ```
 
-| 值 | 说明（字典） |
+| 值 | 说明（字典）|
 | --- | --- |
 | `1` | 电视 |
 | `2` | 电脑 |
@@ -211,7 +209,7 @@ attendee\_user\_ids / file\_urls
 
 | 状态值 | 枚举 | 说明 | 可执行操作 |
 | --- | --- | --- | --- |
-| `-1` | `NOT_START` | 未开始（草稿） | 编辑、删除、提交 |
+| `-1` | `NOT_START` | 未开始（草稿）| 编辑、删除、提交 |
 | `1` | `RUNNING` | 审批中 | 取消、查看进度 |
 | `2` | `APPROVE` | 审批通过 | 开始、完成、取消使用 |
 | `3` | `REJECT` | 审批不通过 | — |
@@ -402,7 +400,7 @@ CREATE TABLE `oa_vehicle_apply` (
 
 | 状态值 | 枚举 | 说明 | 可执行操作 |
 | --- | --- | --- | --- |
-| `-1` | `NOT_START` | 未开始（草稿） | 编辑、删除、提交 |
+| `-1` | `NOT_START` | 未开始（草稿）| 编辑、删除、提交 |
 | `1` | `RUNNING` | 审批中 | 取消、查看进度 |
 | `2` | `APPROVE` | 审批通过 | 发起还车 |
 | `3` | `REJECT` | 审批不通过 | — |
@@ -414,7 +412,7 @@ CREATE TABLE `oa_vehicle_apply` (
 | --- | --- | --- | --- |
 | `0` | `NOT_EFFECTIVE` | 未生效 | — |
 | `1` | `PENDING_RETURN` | 待还车 | 新建/提交还车单 |
-| `2` | `RETURNING` | 还车中 | —（等待还车审批） |
+| `2` | `RETURNING` | 还车中 | —（等待还车审批）|
 | `3` | `RETURNED` | 已还车 | — |
 
 状态流转说明
@@ -512,11 +510,11 @@ CREATE TABLE `oa_vehicle_return` (
 
 | 状态值 | 枚举 | 说明 | 可执行操作 |
 | --- | --- | --- | --- |
-| `-1` | `NOT_START` | 未开始（草稿） | 编辑、删除、提交 |
+| `-1` | `NOT_START` | 未开始（草稿）| 编辑、删除、提交 |
 | `1` | `RUNNING` | 审批中 | 取消、查看进度 |
-| `2` | `APPROVE` | 审批通过 | —（原单已还车） |
-| `3` | `REJECT` | 审批不通过 | —（原单回到待还车） |
-| `4` | `CANCEL` | 已取消 | —（原单回到待还车） |
+| `2` | `APPROVE` | 审批通过 | —（原单已还车）|
+| `3` | `REJECT` | 审批不通过 | —（原单回到待还车）|
+| `4` | `CANCEL` | 已取消 | —（原单回到待还车）|
 
 状态流转说明
 

@@ -1,7 +1,5 @@
 # WMS 演示
 
-> 原文：https://doc.iocoder.cn/wms-preview/
-
 ## 1. 演示地址
 
 WMS（Warehouse Management System，仓库管理系统）用于管理企业仓库、商品与库存，围绕“仓库 + SKU”形成统一库存台账，并通过入库、出库、移库和盘库单据记录每一次库存变化。
@@ -18,8 +16,8 @@ WMS（Warehouse Management System，仓库管理系统）用于管理企业仓�
 
 支持 Spring Boot 单体、Spring Cloud 微服务架构
 
-- 单体仓库： <https://github.com/YunaiV/ruoyi-vue-pro> 的 `yudao-module-wms` 模块
-- 微服务仓库： <https://github.com/YunaiV/yudao-cloud> 的 `yudao-module-wms` 服务
+- 单体仓库：<https://github.com/YunaiV/ruoyi-vue-pro> 的 `yudao-module-wms` 模块
+- 微服务仓库：<https://github.com/YunaiV/yudao-cloud> 的 `yudao-module-wms` 服务
 
 ### 1.3 WMS 移动端
 
@@ -57,8 +55,8 @@ WMS 共 **16** 张表，覆盖物料主数据、库存台账与流水、出入�
 | 库存管理 | `wms_inventory*` | 2 | 当前库存数量记录（按 `仓库 + SKU` 聚合）+ 库存变更流水 |
 | 入库单 | `wms_receipt_order*` | 2 | 生产 / 采购 / 退货 / 归还 四类入库，共主表 + 明细 |
 | 出库单 | `wms_shipment_order*` | 2 | 退货 / 销售 / 生产 三类出库，共主表 + 明细 |
-| 移库单 | `wms_movement_order*` | 2 | 同公司内不同仓库间转移物料（主表 + 明细） |
-| 盘库单 | `wms_check_order*` | 2 | 实物盘点后调整账面库存差异（主表 + 明细） |
+| 移库单 | `wms_movement_order*` | 2 | 同公司内不同仓库间转移物料（主表 + 明细）|
+| 盘库单 | `wms_check_order*` | 2 | 实物盘点后调整账面库存差异（主表 + 明细）|
 
 ### 5.1 基础数据
 

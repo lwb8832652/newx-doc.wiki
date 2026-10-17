@@ -1,7 +1,5 @@
 # 【模型接入】硅基流动
 
-> 原文：https://doc.iocoder.cn/ai/siliconflow/
-
 项目基于 Spring AI + 自己实现的 `models/siliconflow`，实现 [硅基流动](https://siliconflow.cn/zh-cn/)  的接入：
 
 | 功能 | 模型 | Spring AI 客户端 |

@@ -1,7 +1,5 @@
 # 【v2026-03】
 
-> 原文：https://doc.iocoder.cn/changelog/2026-03/
-
 ## 新增 MES 制造执行系统，IoT 接入 Modbus 协议
 
 ### 📈 Statistic

@@ -1,7 +1,5 @@
 # 【基础】编码规则
 
-> 原文：https://doc.iocoder.cn/mes/md/autocode/
-
 编码规则模块，由 `yudao-module-mes` 后端模块的 `md.autocode` 包实现，提供**可配置的自动编码生成**能力。
 
 - **编码规则**：用户可预先定义编码规则，为各个业务模块自动生成规范编码（如物料编码、工单编码、入库单编码等），免去手动输入并保证编码规范性。生成后系统会做重复检查，发现重复则抛出异常。
@@ -102,8 +100,8 @@ CREATE TABLE `mes_md_auto_code_part` (
 | 类型值 | 枚举 | 说明 | 策略实现类 | 需要填写的字段 |
 | --- | --- | --- | --- | --- |
 | 1 | `INPUT_CHAR` | 输入字符 | `MesMdAutoCodeInputCharPartStrategy` | 由调用方传入 `inputChar` 参数 |
-| 2 | `DATE` | 当前日期 | `MesMdAutoCodeDatePartStrategy` | `date_format`（日期格式） |
-| 3 | `FIXED_CHAR` | 固定字符 | `MesMdAutoCodeFixedCharPartStrategy` | `fix_character`（固定字符值） |
+| 2 | `DATE` | 当前日期 | `MesMdAutoCodeDatePartStrategy` | `date_format`（日期格式）|
+| 3 | `FIXED_CHAR` | 固定字符 | `MesMdAutoCodeFixedCharPartStrategy` | `fix_character`（固定字符值）|
 | 4 | `SERIAL_NUMBER` | 流水号 | `MesMdAutoCodeSerialNumberPartStrategy` | `serial_start_no`、`serial_step`、`cycle_flag`、`cycle_method` |
 
 ⑤ 当 `type = 3`（固定字符）时，`fix_character` 为用户预先设定的固定文本，如 `WO`、`IQC`、`PO` 等业务前缀。

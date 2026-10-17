@@ -1,7 +1,5 @@
 # 【知识中心】文档与协作
 
-> 原文：https://doc.iocoder.cn/pms/kb/document/
-
 文档与协作属于知识中心，由 `yudao-module-pms` 后端模块的 `kb.content`、`kb.interaction`、`kb.recycle` 包实现，前端实现在 `@/views/pms/kb/document`、`@/views/pms/kb/favorite`、`@/views/pms/kb/recent`、`@/views/pms/kb/search`、`@/views/pms/kb/label` 和 `@/views/pms/kb/recycle` 目录。
 
 知识中心以知识库为边界组织文件夹、富文本和上传文件，并在内容上提供协作权限、关注、点赞、评论、分享和回收站。知识库的创建、成员和个人分组，详见 [《【知识中心】知识库管理》](pms-kb-library)。

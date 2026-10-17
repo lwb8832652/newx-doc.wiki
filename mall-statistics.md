@@ -1,7 +1,5 @@
 # 【统计】会员、商品、交易统计
 
-> 原文：https://doc.iocoder.cn/mall/statistics/
-
 本小节，我们来讲 [商城系统 -> 统计中心] 菜单下的会员、商品、交易统计相关内容，它们是由 `yudao-module-statistics` 后端模块实现。
 
 友情提示：为什么所有数据库操作都使用 StatisticsMapper 结尾呢？
@@ -39,21 +37,21 @@ CREATE TABLE `product_statistics` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号，主键自增',
   `time` date NOT NULL COMMENT '统计日期',
   `spu_id` bigint NOT NULL COMMENT '商品 SPU 编号',
-  
+
   `browse_count` int NOT NULL DEFAULT '0' COMMENT '浏览量',
   `browse_user_count` int NOT NULL DEFAULT '0' COMMENT '访客量',
   `favorite_count` int NOT NULL DEFAULT '0' COMMENT '收藏数量',
   `cart_count` int NOT NULL DEFAULT '0' COMMENT '加购数量',
-  
+
   `order_count` int NOT NULL DEFAULT '0' COMMENT '下单件数',
   `order_pay_count` int NOT NULL DEFAULT '0' COMMENT '支付件数',
   `order_pay_price` int NOT NULL DEFAULT '0' COMMENT '支付金额，单位：分',
-  
+
   `after_sale_count` int NOT NULL DEFAULT '0' COMMENT '退款件数',
   `after_sale_refund_price` int NOT NULL DEFAULT '0' COMMENT '退款金额，单位：分',
-  
+
   `browse_convert_percent` int NOT NULL DEFAULT '0' COMMENT '访客支付转化率（百分比）',
-  
+
   `creator` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '创建者',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `updater` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '更新者',
@@ -88,16 +86,16 @@ ProductStatisticsJob 需要参考 [《定时任务》](job) 文档，配置每�
 CREATE TABLE `trade_statistics` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号，主键自增',
   `time` datetime NOT NULL COMMENT '统计日期',
-  
+
   `order_create_count` int NOT NULL DEFAULT '0' COMMENT '创建订单数',
   `order_pay_count` int NOT NULL DEFAULT '0' COMMENT '支付订单商品数',
   `order_pay_price` int NOT NULL DEFAULT '0' COMMENT '总支付金额，单位：分',
-  
+
   `after_sale_count` int NOT NULL DEFAULT '0' COMMENT '退款订单数',
   `after_sale_refund_price` int NOT NULL DEFAULT '0' COMMENT '总退款金额，单位：分',
-  
+
   `brokerage_settlement_price` int NOT NULL DEFAULT '0' COMMENT '佣金金额（已结算），单位：分',
-  
+
   `wallet_pay_price` int NOT NULL DEFAULT '0' COMMENT '总支付金额（余额），单位：分',
   `recharge_pay_count` int NOT NULL DEFAULT '0' COMMENT '充值订单数',
   `recharge_pay_price` int NOT NULL DEFAULT '0' COMMENT '充值金额，单位：分',

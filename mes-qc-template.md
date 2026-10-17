@@ -1,7 +1,5 @@
 # 【质量】质检方案
 
-> 原文：https://doc.iocoder.cn/mes/qc/template/
-
 质检方案模块，由 `yudao-module-mes` 后端模块的 `qc.template` 包实现，定义质量检验的**模板**——规定「用哪些检测项检验」、「各检测项的标准值和阈值」、「哪些物料适用该方案」。
 
 质检方案是连接基础数据（检测项、物料）与质检业务（IQC/IPQC/OQC/RQC）的桥梁。IQC/IPQC 等质检单创建时，系统根据被检物料 + 检验类型**自动匹配**适用的质检方案，并从方案中克隆检验行。
@@ -76,7 +74,7 @@ CREATE TABLE `mes_qc_template_indicator` (
   `template_id` bigint NOT NULL COMMENT '质检方案ID',
 
   `indicator_id` bigint NOT NULL COMMENT '检测项ID',
-    
+
   `check_method` varchar(500) DEFAULT NULL COMMENT '检测方法',
   `standard_value` decimal(12,4) DEFAULT NULL COMMENT '标准值',
   `unit_measure_id` bigint DEFAULT NULL COMMENT '计量单位ID',
@@ -128,9 +126,9 @@ CREATE TABLE `mes_qc_template_item` (
 
 | 字段 | 说明 |
 | --- | --- |
-| `quantity_check` | 最低检测数（抽检时建议的最少检验数量，默认 1） |
-| `quantity_unqualified` | 最大不合格数参考阈值（0=不启用，默认 0） |
-| `critical_rate`/`major_rate`/`minor_rate` | 各等级缺陷率参考阈值（默认 0/0/100，单位 %） |
+| `quantity_check` | 最低检测数（抽检时建议的最少检验数量，默认 1）|
+| `quantity_unqualified` | 最大不合格数参考阈值（0=不启用，默认 0）|
+| `critical_rate`/`major_rate`/`minor_rate` | 各等级缺陷率参考阈值（默认 0/0/100，单位 %）|
 
 #### 开启/关闭
 

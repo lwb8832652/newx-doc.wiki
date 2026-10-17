@@ -1,7 +1,5 @@
 # 【消息】私聊、群聊、频道消息
 
-> 原文：https://doc.iocoder.cn/im/message/
-
 消息是 IM 的核心。消息模块由 `yudao-module-im` 后端模块的 `message` 包实现，用户侧前端在 `@/views/im/home` 的聊天工作台。
 
 按会话类型（枚举 ImConversationTypeEnum：1=私聊，2=群聊，3=频道）分为三张消息表，外加一张记录「已读位点」的会话已读表：
@@ -31,10 +29,10 @@
 | 103 | 语音 | AudioMessage |  |
 | 104 | 视频 | VideoMessage |  |
 | 105 | 文件 | FileMessage |  |
-| 115 | 表情 | FaceMessage | 表情贴图，来自系统 / 用户表情包（详见 [《内容》](im-face)） |
+| 115 | 表情 | FaceMessage | 表情贴图，来自系统 / 用户表情包（详见 [《内容》](im-face)）|
 | 108 | 名片 | CardMessage | 把用户 / 群名片推荐给其他会话 |
-| 107 | 合并转发 | MergeMessage | 多条消息合并成一条「聊天记录」 |
-| 125 | 素材 | MaterialMessage | 频道推送的图文卡片（详见 [《频道》](im-channel)） |
+| 107 | 合并转发 | MergeMessage | 多条消息合并成一条「聊天记录」|
+| 125 | 素材 | MaterialMessage | 频道推送的图文卡片（详见 [《频道》](im-channel)）|
 
 除聊天消息外，还有一类**系统事件消息**（`normal=false`，用户不能直接发、由系统产生）：撤回、已读、回执，以及好友 / 群 / 通话等通知。它们**是否入库分两种**：
 
@@ -171,8 +169,8 @@ CREATE TABLE `im_conversation_read` (
 
 | 维度 | 私聊 | 群聊 | 频道 |
 | --- | --- | --- | --- |
-| 接收范围 | 对端一人 | 全群 / 定向（`receiver_user_ids`） | 订阅者 / 定向 |
-| 谁能发 | 互为好友的用户 | 群成员（未被禁言） | 仅运营推送 |
+| 接收范围 | 对端一人 | 全群 / 定向（`receiver_user_ids`）| 订阅者 / 定向 |
+| 谁能发 | 互为好友的用户 | 群成员（未被禁言）| 仅运营推送 |
 | 特有能力 | — | @ 成员、定向可见 | 图文素材卡片 |
 
 ### 3.2 撤回

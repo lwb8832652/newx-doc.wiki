@@ -1,7 +1,5 @@
 # 【模型接入】Midjourney
 
-> 原文：https://doc.iocoder.cn/ai/midjourney/
-
 Midjourney 是一个由位于美国加州旧金山的同名研究实验室开发之人工智能程序，可根据文本生成图像，于 2022 年 7 月 12 日进入公开测试阶段，用户可透过 Discord 的机器人指令进行操作。
 
 由于 Midjourney 没有直接提供 API 接口，所以大家一般通过 <https://github.com/novicezk/midjourney-proxy/> 项目，代理 MidJourney 的 Discord 频道，实现 API 形式调用 AI 绘图。

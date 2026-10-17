@@ -1,7 +1,5 @@
 # 【薪资】月度工资、工资条
 
-> 原文：https://doc.iocoder.cn/hrm/salary/payroll/
-
 月度工资与工资条模块，由 `yudao-module-hrm` 后端模块的 `salary.monthrecord`、`salary.slip`、`portal.salary` 包实现，前端实现在 `@/views/hrm/salary/month-record`、`@/views/hrm/salary/slip` 和 `@/views/hrm/portal/salary` 目录。
 
 本文是薪资链路的**运行过程**：管理端按计薪周期核算月度工资，核对无误后发放工资条并归档；员工端只查看发给本人的工资条。计薪周期、薪资组、工资项和员工薪资档案等前置配置，详见 [《【薪资】计薪设置、薪资档案》](hrm-salary-config)。

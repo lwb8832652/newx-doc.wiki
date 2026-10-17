@@ -1,7 +1,5 @@
 # 表结构变更（版本升级）
 
-> 原文：https://doc.iocoder.cn/sql-update/
-
 系统每次发新版本，会伴随着数据库表结构、数据的变更。这个时候，我们可以通过 Navicat 提供的「结构同步」「数据同步」功能，来进行数据库的升级。
 
 ![Navicat](images/09e8aae44ce2.png)

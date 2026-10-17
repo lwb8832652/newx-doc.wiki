@@ -1,7 +1,5 @@
 # 数据权限
 
-> 原文：https://doc.iocoder.cn/data-permission/
-
 数据权限，实现指定用户可以操作**指定范围**的数据。例如说，针对员工信息的数据权限：
 
 | 用户 | 数据范围 |
@@ -68,7 +66,7 @@
 
 ### 2.2 字段配置
 
-每个 Maven Module， 通过自定义 [DeptDataPermissionRuleCustomizer](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/main/java/cn/iocoder/yudao/framework/datapermission/core/rule/dept/DeptDataPermissionRuleCustomizer.java)  Bean，配置哪些表的哪些字段，进行数据权限的过滤。以 `yudao-module-system` 模块来举例子，代码如下：
+每个 Maven Module，通过自定义 [DeptDataPermissionRuleCustomizer](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/main/java/cn/iocoder/yudao/framework/datapermission/core/rule/dept/DeptDataPermissionRuleCustomizer.java)  Bean，配置哪些表的哪些字段，进行数据权限的过滤。以 `yudao-module-system` 模块来举例子，代码如下：
 
 ```Java
 @Configuration(proxyBeanMethods = false)
@@ -80,7 +78,7 @@ public class DataPermissionConfiguration {
             // dept 基于部门的数据权限
             rule.addDeptColumn(AdminUserDO.class); // WHERE dept_id = ?
             rule.addDeptColumn(DeptDO.class, "id"); // WHERE id = ?
-            
+
             // user 基于用户的数据权限
             rule.addUserColumn(AdminUserDO.class, "id"); // WHERE id = ?
 //            rule.addUserColumn(OrderDO.class); // WHERE user_id = ?
@@ -101,8 +99,8 @@ public class DataPermissionConfiguration {
 
 ① `enable` 属性：当前类或方法是否开启数据权限，默认是 `true` 开启状态，可设置 `false` 禁用状态。
 
-**也就是说，数据权限默认是开启的，无需添加 `@DataPermission` 注解**  
- **也就是说，数据权限默认是开启的，无需添加 `@DataPermission` 注解**  
+**也就是说，数据权限默认是开启的，无需添加 `@DataPermission` 注解**
+ **也就是说，数据权限默认是开启的，无需添加 `@DataPermission` 注解**
  **也就是说，数据权限默认是开启的，无需添加 `@DataPermission` 注解**
 
 使用示例如下，可见 [UserProfileController](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-module-system/src/main/java/cn/iocoder/yudao/module/system/controller/admin/user/UserProfileController.java#L59-L82)  类：

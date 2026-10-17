@@ -1,7 +1,5 @@
 # 快速启动（前端项目）
 
-> 原文：https://doc.iocoder.cn/quick-start-front/
-
 星球高频问题！！！
 
 [《这么多前端项目，我应该选择使用哪个？？？》](https://t.zsxq.com/1UnGl)

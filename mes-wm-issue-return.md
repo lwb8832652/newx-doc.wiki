@@ -1,7 +1,5 @@
 # 【仓库】生产领料、生产退料、物料消耗
 
-> 原文：https://doc.iocoder.cn/mes/wm/issue-return/
-
 生产领退料模块，由 `yudao-module-mes` 后端模块的 `wm.productissue`、`wm.returnissue`、`wm.itemconsume` 包实现，覆盖生产过程中物料从仓库领出到车间、从车间退回仓库、以及报工审批通过后自动消耗线边库存的**完整生产物料流转链路**。
 
 本文涉及三个子模块：

@@ -1,7 +1,5 @@
 # 【生产】工序设置、工艺流程
 
-> 原文：https://doc.iocoder.cn/mes/pro/process-route/
-
 工序与工艺流程模块，由 `yudao-module-mes` 后端模块的 `pro.process` 和 `pro.route` 包实现，是生产管理的基础配置。
 
 - **工序设置**：工序是工厂生产流程中可分辨的生产步骤，具有明确的物资输入和产品/半成品输出，以及专属的生产要素作为生产条件。系统中每道工序（如"下料"、"焊接"、"装配"）可维护详细的操作步骤说明。工序是排产、报工、质检等后续模块的基础引用数据。**注意**：如果某道工序不需要进行生产任务分派或生产报工，则不需要在系统中配置对应的工序。
@@ -25,9 +23,9 @@ CREATE TABLE `mes_pro_process` (
   `code` varchar(64) NOT NULL COMMENT '工序编码',
   `name` varchar(255) NOT NULL COMMENT '工序名称',
   `attention` varchar(1000) DEFAULT NULL COMMENT '工艺要求',
-    
+
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '状态',
-    
+
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 生产工序';
@@ -101,9 +99,9 @@ CREATE TABLE `mes_pro_route` (
   `code` varchar(64) NOT NULL COMMENT '工艺路线编码',
   `name` varchar(255) NOT NULL COMMENT '工艺路线名称',
   `description` varchar(500) DEFAULT NULL COMMENT '工艺路线说明',
-    
+
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '状态',
-  
+
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 工艺路线表';
@@ -158,22 +156,22 @@ mes\_pro\_route\_process 表结构
 ```SQL
 CREATE TABLE `mes_pro_route_process` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `route_id` bigint NOT NULL COMMENT '工艺路线编号',
   `process_id` bigint NOT NULL COMMENT '工序编号',
-    
+
   `sort` int NOT NULL DEFAULT '1' COMMENT '序号',
-    
+
   `next_process_id` bigint DEFAULT NULL COMMENT '下一道工序编号',
   `link_type` tinyint NOT NULL DEFAULT '0' COMMENT '与下一道工序关系',
-    
+
   `prepare_time` int DEFAULT '0' COMMENT '准备时间（分钟）',
   `wait_time` int DEFAULT '0' COMMENT '等待时间（分钟）',
   `color_code` char(7) DEFAULT '#00AEF3' COMMENT '甘特图显示颜色',
-    
+
   `key_flag` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否关键工序',
   `check_flag` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否质检工序',
-    
+
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 工艺路线工序表';
@@ -189,10 +187,10 @@ CREATE TABLE `mes_pro_route_process` (
 
 | 类型值 | 枚举 | 说明 |
 | --- | --- | --- |
-| 0 | `START_START` | 开始-开始（两道工序同时开始） |
-| 1 | `FINISH_FINISH` | 结束-结束（两道工序同时结束） |
-| 2 | `START_FINISH` | 开始-结束（前序开始时后序结束） |
-| 3 | `FINISH_START` | 结束-开始（前序结束后后序开始，最常见） |
+| 0 | `START_START` | 开始-开始（两道工序同时开始）|
+| 1 | `FINISH_FINISH` | 结束-结束（两道工序同时结束）|
+| 2 | `START_FINISH` | 开始-结束（前序开始时后序结束）|
+| 3 | `FINISH_START` | 结束-开始（前序结束后后序开始，最常见）|
 
 ⑥ `key_flag` 标记是否为关键工序。每条工艺路线中**最多只能有一道关键工序**（由 `validateKeyProcessUnique` 校验）。关键工序在报工审批通过时，会自动生成产出入库单（`MesWmProductProduce`），并累加工单和任务的已生产数量；非关键工序报工通过后仅更新报工状态，不产生产出入库。详见 MesProFeedbackServiceImpl 的 `approveFeedback` 方法。
 
@@ -208,15 +206,15 @@ mes\_pro\_route\_product 表结构
 ```SQL
 CREATE TABLE `mes_pro_route_product` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `route_id` bigint NOT NULL COMMENT '工艺路线编号',
   `item_id` bigint NOT NULL COMMENT '产品物料编号',
-    
+
   `quantity` int DEFAULT '1' COMMENT '生产数量',
-    
+
   `production_time` decimal(12,2) DEFAULT '1.00' COMMENT '生产用时',
   `time_unit_type` varchar(64) DEFAULT 'MINUTE' COMMENT '时间单位',
-    
+
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 工艺路线产品表';
@@ -240,13 +238,13 @@ mes\_pro\_route\_product\_bom 表结构
 ```SQL
 CREATE TABLE `mes_pro_route_product_bom` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `route_id` bigint NOT NULL COMMENT '工艺路线编号',
   `process_id` bigint NOT NULL COMMENT '工序编号',
-    
+
   `product_id` bigint NOT NULL COMMENT '产品物料编号',
   `item_id` bigint NOT NULL COMMENT 'BOM 物料编号',
-    
+
   `quantity` decimal(12,2) DEFAULT '1.00' COMMENT '用料比例',
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`id`)

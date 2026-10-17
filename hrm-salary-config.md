@@ -1,7 +1,5 @@
 # 【薪资】计薪设置、薪资档案
 
-> 原文：https://doc.iocoder.cn/hrm/salary/config/
-
 计薪设置与薪资档案模块，由 `yudao-module-hrm` 后端模块的 `salary.config`、`salary.employeeinfo` 包实现，前端实现在 `@/views/hrm/salary/config`、`@/views/hrm/salary/employee-info` 目录。
 
 薪资是 HRM 中表最多、链路最长的模块，共 13 张表，按「**计薪设置 → 薪资档案 → 月度工资 → 工资条**」四段组织。本文解决的是前两段，也就是「**按什么规则算、每个人算多少**」：
@@ -348,8 +346,6 @@ salary\_options JSON 字段结构
 ② 数组保存员工的定薪、调薪项目。候选范围为已启用分类、已启用工资项中允许定调薪的项目（`parent_code` 为 10～90）；加班工资、考勤扣款及应发、应税、个税、实发等计薪项目不在其中。
 
 ③ 主表的 `regular_salary`、`probation_salary` 是这些 `value` 的汇总值，用于列表直接展示。
-
- 
 
 ---
 

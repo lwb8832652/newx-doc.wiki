@@ -1,7 +1,5 @@
 # Icon 图标
 
-> 原文：https://doc.iocoder.cn/vue3/icon/
-
 Element Plus 内置多种 Icon 图标，可参考 [Element Plus —— Icon 图标](https://element-plus.org/zh-CN/component/icon.html)  的文档。
 
 在项目的 [`/src/assets/svgs`](https://github.com/yudaocode/yudao-ui-admin-vue3/blob/master/src/assets/svgs/)  目录下，自定义了 Icon 图标，默认注册到全局中，可以在项目中任意地方使用。如下图所示：
@@ -28,7 +26,7 @@ Icon 组件位于 [src/components/Icon](https://github.com/yudaocode/yudao-ui-ad
 <template>
   <!-- 加载本地 svg -->
   <Icon icon="svg-icon:peoples" />
-  
+
   <!-- 加载 Iconify -->
   <Icon icon="ep:aim" />
 </template>

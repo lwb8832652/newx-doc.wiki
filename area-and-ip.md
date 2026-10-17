@@ -1,7 +1,5 @@
 # 地区 & IP 库
 
-> 原文：https://doc.iocoder.cn/area-and-ip/
-
 [`yudao-spring-boot-starter-biz-ip`](https://github.com/YunaiV/ruoyi-vue-pro/tree/master/yudao-framework/yudao-spring-boot-starter-biz-ip)  业务组件，提供地区 & IP 库的封装。
 
 ## 1. 地区
@@ -48,7 +46,7 @@ public class Area {
      * 子节点
      */
     private List<Area> children;
-    
+
 }
 ```
 

@@ -1,7 +1,5 @@
 # 流程表达式
 
-> 原文：https://doc.iocoder.cn/bpm/expression/
-
 ## 1. 流程表达式
 
 Flowable 使用 UEL 进行表达式解析。UEL 代表 [Unified Expression Language](https://docs.oracle.com/javaee/6/tutorial/doc/gjddd.html) ，是 EE6 规范的一部分。例如说：
@@ -71,7 +69,7 @@ CREATE TABLE `bpm_process_expression` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '表达式名字',
   `status` tinyint NOT NULL COMMENT '表达式状态',
-  
+
   `expression` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '表达式',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=120 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='BPM 流程表达式表';

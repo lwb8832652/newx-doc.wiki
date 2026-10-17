@@ -1,7 +1,5 @@
 # Dify 工作流
 
-> 原文：https://doc.iocoder.cn/ai/dify/
-
 ## 1. Dify 是什么？
 
 Dify 是一个开源的 LLM 应用开发平台。其直观的界面结合了 AI 工作流、RAG 管道、Agent、模型管理、可观测性功能等，让您可以快速从原型到生产。

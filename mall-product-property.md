@@ -1,7 +1,5 @@
 # 【商品】商品属性
 
-> 原文：https://doc.iocoder.cn/mall/product-property/
-
 ## 1. 表结构
 
 商品属性，由 `yudao-module-product` 后端模块的 `property` 包实现，分成属性【项】和属性【值】两个表。
@@ -59,7 +57,7 @@ CREATE TABLE `product_property_value` (
 
 ### 1.2 属性值
 
-点击属性【项】的 「属性值」 按钮，进入属性【值】管理页面，对应 `yudao-ui-admin-vue3` 项目的 `@/views/mall/product/property/value` 目录。
+点击属性【项】的 「属性值」按钮，进入属性【值】管理页面，对应 `yudao-ui-admin-vue3` 项目的 `@/views/mall/product/property/value` 目录。
 
 ![管理后台 - 商品属性值](images/856f2fd48b6f.png)
 

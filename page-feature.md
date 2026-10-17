@@ -1,7 +1,5 @@
 # 分页实现
 
-> 原文：https://doc.iocoder.cn/page-feature/
-
 - 前端：基于 Element UI 分页组件 [Pagination](https://element.eleme.io/#/zh-CN/component/pagination)
 - 后端：基于 MyBatis Plus 分页功能，二次封装
 
@@ -37,14 +35,14 @@
         <el-button icon="el-icon-refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
-    
+
     <!-- 列表 -->
     <el-table v-loading="loading" :data="list">
         <!-- 省略每一列... -->
     </el-table>
-    
+
     <!-- 分页组件 -->
-    <pagination v-show="total > 0" :total="total" :page.sync="queryParams.pageNo" :limit.sync="queryParams.pageSize" 
+    <pagination v-show="total > 0" :total="total" :page.sync="queryParams.pageNo" :limit.sync="queryParams.pageSize"
                 @pagination="getList"/>
 
 </template>
@@ -148,7 +146,7 @@ public class TenantController {
         PageResult<TenantDO> pageResult = tenantService.getTenantPage(pageVO);
         return success(TenantConvert.INSTANCE.convertPage(pageResult));
     }
-    
+
 }
 ```
 
@@ -223,7 +221,7 @@ public final class PageResult<T> implements Serializable {
 
     @Schema(description = "总量", required = true)
     private Long total;
-    
+
 }
 ```
 
@@ -246,7 +244,7 @@ public interface TenantMapper extends BaseMapperX<TenantDO> {
                 .betweenIfPresent(TenantDO::getCreateTime, reqVO.getBeginCreateTime(), reqVO.getEndCreateTime()) // 如果 create 不为空，则进行 between 查询
                 .orderByDesc(TenantDO::getId)); // 按照 id 倒序
     }
-    
+
 }
 ```
 

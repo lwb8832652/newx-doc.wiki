@@ -1,7 +1,5 @@
 # 【生产】工作记录
 
-> 原文：https://doc.iocoder.cn/mes/pro/work-record/
-
 工作记录模块，由 `yudao-module-mes` 后端模块的 `pro.workrecord` 包实现，用于管理车间操作人员与工作站之间的**上工/下工绑定关系**。
 
 - 操作人员进入产线前，通过【上工】操作将自己绑定到某个工作站，表示"我现在在这个工位上工作"；离开时通过【下工】操作标记为已下工状态（快照表保留上一次工作站信息，不会清空）。
@@ -27,11 +25,11 @@
 ```SQL
 CREATE TABLE `mes_pro_work_record` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `user_id` bigint NOT NULL COMMENT '用户编号',
-    
+
   `workstation_id` bigint NOT NULL COMMENT '工作站编号',
-    
+
   `type` tinyint NOT NULL COMMENT '当前状态（1=上工 2=下工）',
 
   `clock_in_time` datetime DEFAULT NULL COMMENT '上工时间',
@@ -62,11 +60,11 @@ CREATE TABLE `mes_pro_work_record` (
 ```SQL
 CREATE TABLE `mes_pro_work_record_log` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `user_id` bigint NOT NULL COMMENT '用户编号',
-    
+
   `workstation_id` bigint NOT NULL COMMENT '工作站编号',
-    
+
   `type` tinyint NOT NULL COMMENT '操作类型（1=上工 2=下工）',
 
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
@@ -93,7 +91,7 @@ CREATE TABLE `mes_pro_work_record_log` (
                         流水表：追加一条「上工」记录
 ```
 
-- **上工**（`clockInWorkRecord`）：校验工作站存在 → 校验用户未处于上工状态（防止重复上工） → 写入上工流水 → 更新快照表（首次则插入，非首次则更新工作站、状态、`clock_in_time`，`clock_out_time` 保留不变）。
+- **上工**（`clockInWorkRecord`）：校验工作站存在 → 校验用户未处于上工状态（防止重复上工）→ 写入上工流水 → 更新快照表（首次则插入，非首次则更新工作站、状态、`clock_in_time`，`clock_out_time` 保留不变）。
 - **下工**（`clockOutWorkRecord`）：校验用户处于上工状态 → 写入下工流水 → 更新快照表状态为下工，记录 `clock_out_time`。
 
 ### 2.2 管理后台

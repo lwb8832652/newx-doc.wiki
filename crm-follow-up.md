@@ -1,7 +1,5 @@
 # 【通用】跟进记录、待办事项
 
-> 原文：https://doc.iocoder.cn/crm/follow-up/
-
 跟进记录，由 `yudao-module-crm` 后端模块的 `followup` 包实现，支持线索、客户、联系人、商机、合同等对象的跟进记录。
 
 ## 1. 表结构
@@ -11,16 +9,16 @@
 ```SQL
 CREATE TABLE `crm_follow_up_record` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `biz_type` int DEFAULT NULL COMMENT '数据类型',
   `biz_id` bigint DEFAULT NULL COMMENT '数据编号',
 
-  `next_time` datetime DEFAULT NULL COMMENT '下次联系时间',  
+  `next_time` datetime DEFAULT NULL COMMENT '下次联系时间',
   `type` int DEFAULT NULL COMMENT '跟进类型',
   `content` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '跟进内容',
   `pic_urls` varchar(1024) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '图片',
   `file_urls` varchar(1024) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '附件',
-  
+
   `business_ids` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '关联的商机编号数组',
   `contact_ids` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '关联的联系人编号数组',
    PRIMARY KEY (`id`) USING BTREE

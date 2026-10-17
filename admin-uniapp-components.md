@@ -1,7 +1,5 @@
 # 系统组件
 
-> 原文：https://doc.iocoder.cn/admin-uniapp/components/
-
 本小节，介绍项目中封装的系统组件。
 
 ## 1. Wot Design Uni 组件库

@@ -1,7 +1,5 @@
 # 【基础】物料产品、分类、计量单位
 
-> 原文：https://doc.iocoder.cn/mes/md/product/
-
 物料产品模块，由 `yudao-module-mes` 后端模块的 `md` 包实现，主要有物料产品管理、物料产品分类、计量单位等功能。
 
 - **物料产品**：MES 系统最核心的基础数据，几乎所有业务模块（生产、仓库、质检）都依赖于此。
@@ -25,13 +23,13 @@ CREATE TABLE `mes_md_item_type` (
   `name` varchar(255) NOT NULL COMMENT '分类名称',
   `sort` int NOT NULL DEFAULT '0' COMMENT '显示排序',
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
-    
+
   `parent_id` bigint NOT NULL DEFAULT '0' COMMENT '父分类编号',
-    
+
   `item_or_product` varchar(20) NOT NULL COMMENT '物料/产品标识',
-    
+
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '状态',
-    
+
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 物料产品分类表';
 ```
@@ -127,19 +125,19 @@ CREATE TABLE `mes_md_item` (
   `name` varchar(255) NOT NULL COMMENT '物料名称',
   `specification` varchar(500) DEFAULT NULL COMMENT '规格型号',
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
-    
+
   `unit_measure_id` bigint NOT NULL DEFAULT '0' COMMENT '计量单位编号',
-  
+
   `item_type_id` bigint NOT NULL DEFAULT '0' COMMENT '物料分类编号',
-  
+
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '状态',
-    
+
   `safe_stock_flag` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否启用安全库存',
   `min_stock` decimal(12,4) NOT NULL DEFAULT '0.0000' COMMENT '最低库存量',
   `max_stock` decimal(12,4) NOT NULL DEFAULT '0.0000' COMMENT '最高库存量',
-    
+
   `high_value` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否高值物料',
-    
+
   `batch_flag` bit(1) NOT NULL DEFAULT b'1' COMMENT '是否启用批次管理',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 物料产品表';
@@ -222,9 +220,9 @@ mes\_md\_item\_batch\_config 表结构
 ```SQL
 CREATE TABLE `mes_md_item_batch_config` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `item_id` bigint NOT NULL COMMENT '物料编号',
-    
+
   `produce_date_flag` bit(1) NOT NULL DEFAULT b'0' COMMENT '批次属性-生产日期',
   `expire_date_flag` bit(1) NOT NULL DEFAULT b'0' COMMENT '批次属性-有效期',
   `receipt_date_flag` bit(1) NOT NULL DEFAULT b'0' COMMENT '批次属性-入库日期',
@@ -266,7 +264,7 @@ CREATE TABLE `mes_md_product_sip` (
   `item_id` bigint NOT NULL COMMENT '物料产品 ID',
   `process_id` bigint DEFAULT NULL COMMENT '工序 ID',
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
-    
+
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 产品标准检验程序表（SIP）';
 ```
@@ -292,9 +290,9 @@ CREATE TABLE `mes_md_product_sop` (
   `url` varchar(255) DEFAULT NULL COMMENT '图片地址',
   `sort` int DEFAULT NULL COMMENT '排列顺序',
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
-    
+
   `item_id` bigint NOT NULL COMMENT '物料产品 ID',
-  
+
   `process_id` bigint DEFAULT NULL COMMENT '工序 ID',
 
   PRIMARY KEY (`id`)

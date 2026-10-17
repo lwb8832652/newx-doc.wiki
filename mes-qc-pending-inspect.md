@@ -1,7 +1,5 @@
 # 【质量】待检任务、检验结果、缺陷记录
 
-> 原文：https://doc.iocoder.cn/mes/qc/pending-inspect/
-
 质量辅助模块，由 `yudao-module-mes` 后端模块的 `qc.pendinginspect`、`qc.indicatorresult`、`qc.defectrecord` 包实现，为 IQC/IPQC/OQC/RQC 四类质检单提供共享的辅助功能。
 
 本文涉及三个子模块：
@@ -20,12 +18,12 @@
 
 | 序号 | 来源业务表 | 质检类型 | 筛选条件 |
 | --- | --- | --- | --- |
-| 1 | 到货通知行（`mes_wm_arrival_notice_line`） | IQC | 单据状态=待检验，行 `iqc_check_flag=1` 且 `iqc_id IS NULL` |
-| 2 | 外协入库行（`mes_wm_outsource_receipt_line`） | IQC | 单据状态=已确认，行 `iqc_check_flag=1` 且 `iqc_id IS NULL` |
-| 3 | 产品产出行（`mes_wm_product_produce_line`） | IPQC | 产出行 `quality_status=PENDING`（通过产出单头→报工关联，`sourceDocType` 记为 `PRO_FEEDBACK`） |
-| 4 | 销售出库行（`mes_wm_product_sales_line`） | OQC | 单据状态=已确认，行 `oqc_check_flag=1` 且 `oqc_id IS NULL` |
-| 5 | 生产退料行（`mes_wm_return_issue_line`） | RQC | 单据状态=已确认，行 `rqc_check_flag=1` 且 `rqc_id IS NULL` 且 `quality_status=PENDING` |
-| 6 | 销售退货行（`mes_wm_return_sales_line`） | RQC | 单据状态=已确认，行 `rqc_check_flag=1` 且 `rqc_id IS NULL` 且 `quality_status=PENDING` |
+| 1 | 到货通知行（`mes_wm_arrival_notice_line`）| IQC | 单据状态=待检验，行 `iqc_check_flag=1` 且 `iqc_id IS NULL` |
+| 2 | 外协入库行（`mes_wm_outsource_receipt_line`）| IQC | 单据状态=已确认，行 `iqc_check_flag=1` 且 `iqc_id IS NULL` |
+| 3 | 产品产出行（`mes_wm_product_produce_line`）| IPQC | 产出行 `quality_status=PENDING`（通过产出单头→报工关联，`sourceDocType` 记为 `PRO_FEEDBACK`）|
+| 4 | 销售出库行（`mes_wm_product_sales_line`）| OQC | 单据状态=已确认，行 `oqc_check_flag=1` 且 `oqc_id IS NULL` |
+| 5 | 生产退料行（`mes_wm_return_issue_line`）| RQC | 单据状态=已确认，行 `rqc_check_flag=1` 且 `rqc_id IS NULL` 且 `quality_status=PENDING` |
+| 6 | 销售退货行（`mes_wm_return_sales_line`）| RQC | 单据状态=已确认，行 `rqc_check_flag=1` 且 `rqc_id IS NULL` 且 `quality_status=PENDING` |
 
 > 注意：IPQC 来源在 SQL 中只有**一类**（待检验的产品产出行），通过 JOIN 产出单头和报工记录获取关联信息。
 
@@ -42,7 +40,7 @@
 | 质检类型 | 来源单据 | 完成后回写 |
 | --- | --- | --- |
 | [IQC](mes-qc-iqc) | 到货通知单 / 外协入库单 | 到货通知回写 `iqcId` + 合格数量；外协入库按合格/不合格拆行并推进单据状态 |
-| [IPQC](mes-qc-ipqc) | 生产报工单（产品产出行） | 回写合格/缺损/各类报废数量，触发产出入库和进度更新 |
+| [IPQC](mes-qc-ipqc) | 生产报工单（产品产出行）| 回写合格/缺损/各类报废数量，触发产出入库和进度更新 |
 | [OQC](mes-qc-oqc) | 销售出库单 | 回写行的 `quality_status` 和 `oqc_id` |
 | [RQC](mes-qc-rqc) | 生产退料单 / 销售退货单 | 回写行的 `quality_status`，拆分行并联动主单状态 |
 

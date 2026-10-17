@@ -1,7 +1,5 @@
 # 审批接入（流程表单）
 
-> 原文：https://doc.iocoder.cn/bpm/use-bpm-form/
-
 相关视频：
 
 - [02、如何实现动态的流程表单？](https://t.zsxq.com/04nun2RRz)

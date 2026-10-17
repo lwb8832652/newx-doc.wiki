@@ -1,7 +1,5 @@
 # 执行监听器、任务监听器
 
-> 原文：https://doc.iocoder.cn/bpm/listener/
-
 友情提示：
 
 在 BPMN 设计流程图，配置完监听器后，一定要发布流程，否则监听器不会生效。
@@ -156,13 +154,13 @@
 CREATE TABLE `bpm_process_listener` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `name` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '监听器名字',
-  
+
   `type` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '监听器类型',
-  
+
   `status` tinyint NOT NULL COMMENT '监听器状态',
-  
+
   `event` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '监听事件',
-  
+
   `value_type` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '监听器值类型',
   `value` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '监听器值',
   PRIMARY KEY (`id`) USING BTREE

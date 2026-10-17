@@ -1,7 +1,5 @@
 # 【库存】其它入库、其它出库
 
-> 原文：https://doc.iocoder.cn/erp/stock-in-out/
-
 本文接 [《【库存】仓库、产品库存、库存明细》](erp-stock)，主要讲解库存管理的其它入库、其它出库。它们的表关系如下图所示：
 
 ![表关系](images/efed41347442.png)
@@ -22,15 +20,15 @@
 CREATE TABLE `erp_stock_in` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '入库编号',
   `no` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '入库单号',
-  
+
   `supplier_id` bigint DEFAULT NULL COMMENT '供应商编号',
   `in_time` datetime NOT NULL COMMENT '入库时间',
-  
+
   `total_count` decimal(24,6) NOT NULL COMMENT '合计数量',
   `total_price` decimal(24,6) NOT NULL COMMENT '合计金额，单位：元',
-  
+
   `status` tinyint NOT NULL COMMENT '状态',
-  
+
   `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '备注',
   `file_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '附件 URL',
   PRIMARY KEY (`id`)
@@ -54,17 +52,17 @@ CREATE TABLE `erp_stock_in` (
 ```SQL
 CREATE TABLE `erp_stock_in_item` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '入库项编号',
-  
+
   `in_id` bigint NOT NULL COMMENT '入库编号',
-  
+
   `warehouse_id` bigint NOT NULL COMMENT '仓库编号',
   `product_id` bigint NOT NULL COMMENT '产品编号',
-  
+
   `product_unit_id` bigint NOT NULL COMMENT '产品单位编号',
   `product_price` decimal(24,6) DEFAULT NULL COMMENT '产品单价',
   `count` decimal(24,6) NOT NULL COMMENT '产品数量',
   `total_price` decimal(24,6) DEFAULT NULL COMMENT '合计金额，单位：元',
-  
+
   `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='ERP 其它入库单项表';
@@ -114,15 +112,15 @@ CREATE TABLE `erp_stock_in_item` (
 CREATE TABLE `erp_stock_out` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '出库编号',
   `no` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '出库单号',
-  
+
   `customer_id` bigint DEFAULT NULL COMMENT '客户编号',
   `out_time` datetime NOT NULL COMMENT '出库时间',
-  
+
   `total_count` decimal(24,6) NOT NULL COMMENT '合计数量',
   `total_price` decimal(24,6) NOT NULL COMMENT '合计金额，单位：元',
-  
+
   `status` tinyint NOT NULL COMMENT '状态',
-  
+
   `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '备注',
   `file_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '附件 URL',
   PRIMARY KEY (`id`)
@@ -143,15 +141,15 @@ CREATE TABLE `erp_stock_out` (
 CREATE TABLE `erp_stock_out_item` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '出库项编号',
   `out_id` bigint NOT NULL COMMENT '出库编号',
-  
+
   `warehouse_id` bigint NOT NULL COMMENT '仓库编号',
   `product_id` bigint NOT NULL COMMENT '产品编号',
-  
+
   `product_unit_id` bigint NOT NULL COMMENT '产品单位编号',
   `product_price` decimal(24,6) DEFAULT NULL COMMENT '产品单价',
   `count` decimal(24,6) NOT NULL COMMENT '产品数量',
   `total_price` decimal(24,6) DEFAULT NULL COMMENT '合计金额，单位：元',
-  
+
   `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='ERP 其它出库单项表';

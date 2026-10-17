@@ -1,7 +1,5 @@
 # 【产品】产品管理、产品分类
 
-> 原文：https://doc.iocoder.cn/crm/product/
-
 友情提示：
 
 考虑到 ERP 和 CRM 的解耦，CRM 独立做了一个产品模块。
@@ -24,7 +22,7 @@
 CREATE TABLE `crm_product_category` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '分类编号',
   `name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '分类名称',
-  
+
   `parent_id` bigint NOT NULL COMMENT '父级编号',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='CRM 产品分类表';
@@ -50,12 +48,12 @@ CREATE TABLE `crm_product_category` (
 CREATE TABLE `crm_product` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '产品编号',
   `name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '产品名称',
-  
+
   `category_id` bigint NOT NULL COMMENT '产品分类编号',
   `unit` tinyint DEFAULT NULL COMMENT '单位',
   `status` tinyint NOT NULL DEFAULT '1' COMMENT '状态',
 
-  `owner_user_id` bigint NOT NULL COMMENT '负责人的用户编号',  
+  `owner_user_id` bigint NOT NULL COMMENT '负责人的用户编号',
   `no` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '产品编码',
   `price` decimal(24,6) DEFAULT '0.000000' COMMENT '价格，单位：元',
   `description` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '产品描述',

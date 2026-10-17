@@ -1,7 +1,5 @@
 # SaaS 多租户【数据库隔离】
 
-> 原文：https://doc.iocoder.cn/saas-tenant/dynamic/
-
 本章节，讲解 SaaS 租户的 DATASOURCE 模式，实现数据库级别的隔离。
 
 注意，需要前置阅读 [《SaaS 多租户【字段隔离】》](saas-tenant) 文档。
@@ -12,7 +10,7 @@
 
 ② 创建 `ruoyi-vue-pro-master`、`ruoyi-vue-pro-tenant-a`、`ruoyi-vue-pro-tenant-b` 三个数据库。
 
-③ 下载 [`多租户多db.zip`](https://doc.iocoder.cn/file/%E5%A4%9A%E7%A7%9F%E6%88%B7%E5%A4%9Adb.zip) 并解压，将 SQL 导入到对应的数据库中。
+③ 下载 `多租户多db.zip` 并解压，将 SQL 导入到对应的数据库中。
 
 友情提示：
 

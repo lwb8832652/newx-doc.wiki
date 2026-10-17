@@ -1,7 +1,5 @@
 # 设备接入（概述）
 
-> 原文：https://doc.iocoder.cn/iot/protocol-overview/
-
 推荐阅读：
 
 - [《阿里云物联网平台 —— Alink 协议》](https://help.aliyun.com/zh/iot/user-guide/alink-protocol-1)
@@ -104,7 +102,7 @@
 | --- | --- | --- |
 | `requestId` | String | 请求编号，由设备生成 |
 | `method` | String | 请求方法，参见 IotDeviceMessageMethodEnum 枚举 |
-| `params` | Object | 请求参数（根据 `method` 反序列化为对应的 Topic DTO，见「2.2 消息方法」） |
+| `params` | Object | 请求参数（根据 `method` 反序列化为对应的 Topic DTO，见「2.2 消息方法」）|
 
 **响应字段（类比返回结果）：**
 
@@ -182,7 +180,7 @@
 | --- | --- | --- |
 | redis | IotRedisMessageBus | **默认**，开发 / 测试 / 轻量部署 |
 | rocketmq | IotRocketMQMessageBus | 生产环境，高吞吐 |
-| local | IotLocalMessageBus | 单进程（gateway 与 biz 合一部署） |
+| local | IotLocalMessageBus | 单进程（gateway 与 biz 合一部署）|
 
 可通过 `yudao.iot.message-bus.type` 配置项切换，默认为 `redis`。
 
@@ -190,8 +188,8 @@
 
 | 主题 | 方向 | 说明 |
 | --- | --- | --- |
-| ① `iot_device_message` | 上行（设备 → biz） | 所有协议的上行消息统一发布到此 Topic |
-| ② `iot_device_message_{serverId}` | 下行（biz → 网关） | 按 serverId 路由到指定网关协议实例 |
+| ① `iot_device_message` | 上行（设备 → biz）| 所有协议的上行消息统一发布到此 Topic |
+| ② `iot_device_message_{serverId}` | 下行（biz → 网关）| 按 serverId 路由到指定网关协议实例 |
 
 其中 `serverId` 由网关自动生成，用于区分不同的协议实例，具体见 `IotDeviceMessageUtils#generateServerId(serverPort)` 方法。
 
@@ -260,8 +258,8 @@ Token 为**无状态 JWT**（纯签名校验，不存储在 Redis 或数据库�
 
 | 方法 | 说明 |
 | --- | --- |
-| `#getId()` | 协议实例 ID（对应配置中的 `id`） |
-| `#getType()` | 协议类型（IotProtocolTypeEnum 枚举） |
+| `#getId()` | 协议实例 ID（对应配置中的 `id`）|
+| `#getType()` | 协议类型（IotProtocolTypeEnum 枚举）|
 | `#getServerId()` | 服务标识，用于下行消息路由 |
 | `#start()` | 启动协议服务 |
 | `#stop()` | 停止协议服务 |
@@ -281,7 +279,7 @@ Token 为**无状态 JWT**（纯签名校验，不存储在 Redis 或数据库�
 | UDP | `udp` | IotUdpProtocol | 8093 | [《设备接入（UDP 协议）》](iot-protocol-udp) |
 | WebSocket | `websocket` | IotWebSocketProtocol | 8094 | [《设备接入（WebSocket 协议）》](iot-protocol-websocket) |
 | CoAP | `coap` | IotCoapProtocol | 5683 | [《设备接入（CoAP 协议）》](iot-protocol-coap) |
-| EMQX | `emqx` | IotEmqxProtocol | 8090（Hook 端口，设备连 EMQX Broker 1883） | [《设备接入（EMQX 协议）》](iot-protocol-emqx) |
+| EMQX | `emqx` | IotEmqxProtocol | 8090（Hook 端口，设备连 EMQX Broker 1883）| [《设备接入（EMQX 协议）》](iot-protocol-emqx) |
 | Modbus Client | `modbus_tcp_client` | IotModbusTcpClientProtocol | 502 | [《设备接入（Modbus Client）》](iot-protocol-modbus-client) |
 | Modbus Server | `modbus_tcp_server` | IotModbusTcpServerProtocol | 503 | [《设备接入（Modbus Server）》](iot-protocol-modbus-server) |
 

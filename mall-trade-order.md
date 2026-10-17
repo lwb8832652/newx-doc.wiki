@@ -1,7 +1,5 @@
 # 【交易】交易订单
 
-> 原文：https://doc.iocoder.cn/mall/trade-order/
-
 ## 1. 表结构
 
 交易订单，由 `yudao-module-trade` 后端模块的 `order` 包实现，分成三个表：
@@ -20,7 +18,7 @@
 CREATE TABLE `trade_order`  (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '订单编号',
   `no` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL COMMENT '订单流水号',
-    
+
   `type` int NOT NULL DEFAULT 0 COMMENT '订单类型',
   `seckill_activity_id` bigint NULL DEFAULT NULL COMMENT '秒杀活动编号',
   `bargain_activity_id` bigint NULL DEFAULT NULL COMMENT '砍价活动编号',
@@ -29,10 +27,10 @@ CREATE TABLE `trade_order`  (
   `combination_head_id` bigint NULL DEFAULT NULL COMMENT '拼团团长编号',
   `combination_record_id` bigint NULL DEFAULT NULL COMMENT '拼团记录编号',
 
-  `user_id` bigint UNSIGNED NOT NULL COMMENT '用户编号',    
+  `user_id` bigint UNSIGNED NOT NULL COMMENT '用户编号',
   `terminal` int NOT NULL COMMENT '订单来源终端',
   `user_ip` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '' COMMENT '用户 IP',
-    
+
   `status` int NOT NULL DEFAULT 0 COMMENT '订单状态',
   `cancel_type` int NULL DEFAULT NULL COMMENT '取消类型',
   `comment_status` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否评价',
@@ -42,14 +40,14 @@ CREATE TABLE `trade_order`  (
   `user_remark` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NULL DEFAULT NULL COMMENT '用户备注',
   `product_count` int NOT NULL COMMENT '购买的商品数量',
   `remark` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NULL DEFAULT NULL COMMENT '商家备注',
-  
+
   `brokerage_user_id` bigint NULL DEFAULT NULL COMMENT '推广人编号',
-  
+
   `pay_order_id` bigint NULL DEFAULT NULL COMMENT '支付订单编号',
   `pay_status` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否已支付：[0:未支付 1:已经支付过]',
   `pay_time` datetime NULL DEFAULT NULL COMMENT '订单支付时间',
   `pay_channel_code` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NULL DEFAULT NULL COMMENT '支付成功的支付渠道',
-    
+
   `total_price` int NOT NULL DEFAULT 0 COMMENT '商品原价（总），单位：分',
   `discount_price` int NOT NULL DEFAULT 0 COMMENT '订单优惠（总），单位：分',
   `delivery_price` int NOT NULL DEFAULT 0 COMMENT '运费金额，单位：分',
@@ -138,20 +136,20 @@ CREATE TABLE `trade_order`  (
 ```SQL
 CREATE TABLE `trade_order_item`  (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '订单项编号',
-  
+
   `user_id` bigint UNSIGNED NOT NULL COMMENT '用户编号',
   `order_id` bigint UNSIGNED NOT NULL COMMENT '订单编号',
   `cart_id` bigint UNSIGNED NULL DEFAULT NULL COMMENT '购物车项编号',
-  
+
   `spu_id` bigint UNSIGNED NOT NULL COMMENT '商品 SPU 编号',
   `spu_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL COMMENT '商品 SPU 名称',
   `sku_id` bigint UNSIGNED NOT NULL COMMENT '商品 SKU 编号',
   `properties` json NULL COMMENT '商品属性数组，JSON 格式',
   `pic_url` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NULL DEFAULT NULL COMMENT '商品图片',
   `count` int NOT NULL COMMENT '购买数量',
-  
+
   `comment_status` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否评价',
-  
+
   `price` int NOT NULL DEFAULT 0 COMMENT '商品原价（单），单位：分',
   `discount_price` int NOT NULL DEFAULT 0 COMMENT '商品级优惠（总），单位：分',
   `delivery_price` int NOT NULL DEFAULT 0 COMMENT '运费金额，单位：分',
@@ -160,7 +158,7 @@ CREATE TABLE `trade_order_item`  (
   `coupon_price` int NOT NULL DEFAULT 0 COMMENT '优惠劵减免金额，单位：分',
   `point_price` int NOT NULL DEFAULT 0 COMMENT '积分抵扣的金额',
   `vip_price` int NOT NULL DEFAULT 0 COMMENT 'VIP 减免金额，单位：分',
-  
+
   `use_point` int NOT NULL DEFAULT 0 COMMENT '使用的积分',
   `give_point` int NOT NULL DEFAULT 0 COMMENT '赠送的积分',
 

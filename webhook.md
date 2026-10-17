@@ -1,7 +1,5 @@
 # Webhook（钉钉、飞书、企微）
 
-> 原文：https://doc.iocoder.cn/webhook/
-
 ## 1. 现状
 
 目前项目中，暂时没有直接集成 Webhook 功能~~~原因是：

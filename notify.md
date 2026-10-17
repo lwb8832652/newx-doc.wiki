@@ -1,7 +1,5 @@
 # 站内信配置
 
-> 原文：https://doc.iocoder.cn/notify/
-
 本章节，介绍项目的站内信功能。它在管理后台有三个菜单，分别是：
 
 **① 站内信模版：管理站内信的内容模版**
@@ -109,6 +107,6 @@ public class TestDemoServiceImpl implements TestDemoService {
         notifySendApi.sendSingleNotifylToAdmin(new NotifySendSingleToUserReqDTO()
                 .setUserId(userId).setTemplateCode(templateCode).setTemplateParams(templateParams));
     }
-    
+
 }
 ```

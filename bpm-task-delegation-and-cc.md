@@ -1,7 +1,5 @@
 # 审批转办、委派、抄送
 
-> 原文：https://doc.iocoder.cn/bpm/task-delegation-and-cc/
-
 ## 1. 转办、委派
 
 转办和委托，两者的区别在于是不是真的转给对方，对比如下：
@@ -66,13 +64,13 @@
 CREATE TABLE `bpm_process_instance_copy` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `user_id` bigint NOT NULL DEFAULT '0' COMMENT '用户编号，被抄送人',
-  
+
   `start_user_id` bigint NOT NULL DEFAULT '0' COMMENT '发起流程的用户编号',
   `process_instance_id` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '流程实例的id',
   `process_instance_name` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '流程实例的名字',
-  
+
   `category` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '流程定义的分类',
-  
+
   `task_id` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '发起抄送的任务编号',
   `task_name` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '任务的名字',
   PRIMARY KEY (`id`) USING BTREE

@@ -1,7 +1,5 @@
 # 【模型接入】字节豆包
 
-> 原文：https://doc.iocoder.cn/ai/doubao/
-
 项目基于 Spring AI + 自己实现的 `models/doubao`，实现 [doubao 豆包大模型](https://www.volcengine.com/product/doubao)  的接入：
 
 | 功能 | 模型 | Spring AI 客户端 |

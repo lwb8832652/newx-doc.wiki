@@ -1,7 +1,5 @@
 # 【营销】砍价活动
 
-> 原文：https://doc.iocoder.cn/mall/promotion-bargain/
-
 友情提示：
 
 uni-app Vue3 版本，砍价暂未迁移完成，目前只缺：砍价商品详情页。
@@ -28,12 +26,12 @@ uni-app Vue3 版本，砍价暂未迁移完成，目前只缺：砍价商品详�
 CREATE TABLE `promotion_bargain_activity` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '砍价活动编号',
   `name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '' COMMENT '砍价活动名称',
-  
+
   `spu_id` bigint NOT NULL DEFAULT '0' COMMENT '商品 SPU 编号',
   `sku_id` bigint NOT NULL COMMENT '商品 SKU 编号',
-  
+
   `status` int NOT NULL DEFAULT '0' COMMENT '活动状态',
-  
+
   `total_limit_count` int NOT NULL DEFAULT '0' COMMENT '总限购数量',
   `start_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '活动开始时间',
   `end_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '活动结束时间',
@@ -90,10 +88,10 @@ TODO 界面迁移后，补充
 CREATE TABLE `promotion_bargain_record` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '砍价记录编号',
 
-  `activity_id` bigint NOT NULL COMMENT '砍价活动名称',  
+  `activity_id` bigint NOT NULL COMMENT '砍价活动名称',
   `spu_id` bigint NOT NULL DEFAULT '0' COMMENT '商品 SPU 编号',
   `sku_id` bigint NOT NULL COMMENT '商品 SKU 编号',
-  
+
   `user_id` bigint NOT NULL COMMENT '用户编号',
 
   `status` int NOT NULL DEFAULT '0' COMMENT '砍价状态',
@@ -137,13 +135,13 @@ TODO 界面迁移后，补充
 ```SQL
 CREATE TABLE `promotion_bargain_help` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '砍价助力编号',
-  
+
   `user_id` bigint NOT NULL COMMENT '用户编号',
-  
+
   `activity_id` bigint NOT NULL COMMENT '砍价活动名称',
-  
+
   `record_id` bigint NOT NULL DEFAULT '0' COMMENT '砍价记录编号',
-  
+
   `reduce_price` int NOT NULL DEFAULT '0' COMMENT '减少砍价，单位：分',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=37 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='砍价助力表';

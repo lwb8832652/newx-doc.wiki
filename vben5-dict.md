@@ -1,7 +1,5 @@
 # 字典数据
 
-> 原文：https://doc.iocoder.cn/vben5/dict/
-
 本小节，讲解前端如何使用 [系统管理 -> 字典管理] 菜单的字典数据，例如说字典数据的下拉框、单选 / 多选按钮、高亮展示等等。
 
 ![字典管理](images/c2c79ad77a41.png)
@@ -44,15 +42,15 @@
 
 ![DictTag](images/15ba0025f9fb.png)
 
-② 对于 Grid（schema） 列表场景，通过 `cellRender` 属性为 `CellDict` 即可。如下图所示：
+② 对于 Grid（schema）列表场景，通过 `cellRender` 属性为 `CellDict` 即可。如下图所示：
 
 ![的  属性](images/1fd7eb7127bf.png)
 
-③ 对于 Description（schema） 描述场景，通过 `render` 为 `<DictTag />` 组件。如下图所示：
+③ 对于 Description（schema）描述场景，通过 `render` 为 `<DictTag />` 组件。如下图所示：
 
 ![的  属性](images/6ad9e25115ea.png)
 
-④ 对于 Form（schema） 表单场景，继续往下看「4. 字典工具类」。
+④ 对于 Form（schema）表单场景，继续往下看「4. 字典工具类」。
 
 ## 4. 字典工具类
 

@@ -1,7 +1,5 @@
 # 代码生成【单表】（新增功能）
 
-> 原文：https://doc.iocoder.cn/new-feature/
-
 大部分项目里，其实有很多代码是重复的，几乎每个模块都有 CRUD 增删改查的功能，而这些功能的实现代码往往是大同小异的。如果这些功能都要自己去手写，非常无聊枯燥，浪费时间且效率很低，还可能会写错。
 
 所以这种重复性的代码，项目提供了 [codegen](https://github.com/YunaiV/ruoyi-vue-pro/tree/master/yudao-module-infra/src/main/java/cn/iocoder/yudao/module/infra/service/codegen)  代码生成器，只需要在数据库中设计好表结构，就可以一键生成前后端代码 + 单元测试 + Swagger 接口文档 + Validator 参数校验。
@@ -93,15 +91,15 @@ CREATE TABLE `system_group` (
 | --- | --- |
 | yudao-ui-admin-vue2 | Vue2 Element UI 标准模版 |
 | yudao-ui-admin-vue3 | Vue3 Element Plus 标准模版 |
-| yudao-ui-admin-vben（antd） | Vben5.0 Ant Design Schema 模版 |
-| yudao-ui-admin-vben（antdv-next） | Vben5.0 Antdv Next Schema 模版 |
-| yudao-ui-admin-vben（ele） | Vben5.0 Element Plus Schema 模版 |
+| yudao-ui-admin-vben（antd）| Vben5.0 Ant Design Schema 模版 |
+| yudao-ui-admin-vben（antdv-next）| Vben5.0 Antdv Next Schema 模版 |
+| yudao-ui-admin-vben（ele）| Vben5.0 Element Plus Schema 模版 |
 
 生成信息
 
 - 生成场景：分成管理后台、用户 App 两种，用于生成 Controller 放在 `admin` 还是 `app` 包。
 - 上级菜单：生成场景是管理后台时，需要设置其所属的上级菜单。
-- 前端类型： 提供多种 UI 模版。后端的 `application.yaml` 配置文件中的 `yudao.codegen.front-type` 配置项，设置默认的 UI 模版，避免每次都需要设置。
+- 前端类型：提供多种 UI 模版。后端的 `application.yaml` 配置文件中的 `yudao.codegen.front-type` 配置项，设置默认的 UI 模版，避免每次都需要设置。
 
 完成后，点击 [提交] 按钮，保存生成配置。
 

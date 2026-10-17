@@ -1,7 +1,5 @@
 # 【商品】商品评价
 
-> 原文：https://doc.iocoder.cn/mall/product-comment/
-
 ## 1. 表结构
 
 商品评价由 `yudao-module-product` 后端模块的 `comment` 包实现，表结构如下：
@@ -11,27 +9,27 @@
 ```SQL
 CREATE TABLE `product_comment` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '评价编号，主键自增',
-  
+
   `user_id` bigint NOT NULL COMMENT '评价人的用户编号，关联 MemberUserDO 的 id 编号',
   `user_nickname` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '评价人名称',
   `user_avatar` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '评价人头像',
   `anonymous` bit(1) NOT NULL COMMENT '是否匿名',
-  
+
   `order_id` bigint DEFAULT '0' COMMENT '交易订单编号，关联 TradeOrderDO 的 id 编号',
   `order_item_id` bigint DEFAULT '0' COMMENT '交易订单项编号，关联 TradeOrderItemDO 的 id 编号',
-  
+
   `spu_id` bigint NOT NULL COMMENT '商品 SPU 编号，关联 ProductSpuDO 的 id',
   `spu_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '商品 SPU 名称',
   `sku_id` bigint NOT NULL COMMENT '商品 SKU 编号，关联 ProductSkuDO 的 id 编号',
   `sku_pic_url` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '图片地址',
   `sku_properties` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '属性数组，JSON 格式 [{propertId: , valueId: }, {propertId: , valueId: }]',
-  
+
   `scores` tinyint NOT NULL COMMENT '评分星级1-5分',
   `description_scores` tinyint NOT NULL COMMENT '描述星级 1-5 星',
   `benefit_scores` tinyint NOT NULL COMMENT '服务星级 1-5 星',
   `content` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '评价内容',
   `pic_urls` varchar(4096) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '评价图片地址数组',
-  
+
   `visible` bit(1) DEFAULT NULL COMMENT '是否可见，true:显示false:隐藏',
   `reply_status` bit(1) DEFAULT b'0' COMMENT '商家是否回复',
   `reply_user_id` bigint DEFAULT NULL COMMENT '回复管理员编号，关联 AdminUserDO 的 id 编号',

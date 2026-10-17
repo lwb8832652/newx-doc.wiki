@@ -1,7 +1,5 @@
 # 【项目中心】项目详情与迭代
 
-> 原文：https://doc.iocoder.cn/pms/pm/project/detail/
-
 项目详情与迭代属于项目中心，由 `yudao-module-pms` 后端模块的 `pm.project`、`pm.iteration` 包实现，前端实现在 `@/views/pms/pm/project/detail` 和 `@/views/pms/pm/iteration` 目录。
 
 项目详情是项目执行的统一入口。通用项目围绕「**项目概况 → 任务 → 甘特图**」展开，敏捷开发项目增加「**待规划 → 迭代 → 全部事项 → 需求 / 任务 / 缺陷 → 工时**」页签。

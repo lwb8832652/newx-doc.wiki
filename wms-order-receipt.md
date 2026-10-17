@@ -1,7 +1,5 @@
 # 【单据】入库
 
-> 原文：https://doc.iocoder.cn/wms/order/receipt/
-
 入库单是 WMS 接收物料入库的业务凭证，由主表 + 明细子表两张表实现，通过 `type` 字段区分 4 种入库场景，所有类型共用同一套状态机与库存事务逻辑（详见 [《【库存】库存记录、流水、统计》§3 库存事务](wms-inventory#_3-库存事务)）。
 
 入库单模块由 `yudao-module-wms` 后端模块的 `order.receipt` 包实现，前端实现在 `@/views/wms/order/receipt` 目录。
@@ -17,13 +15,13 @@
 ```SQL
 CREATE TABLE `wms_receipt_order` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `no` varchar(64) NOT NULL COMMENT '入库单号',
-  
+
   `type` tinyint NOT NULL COMMENT '入库类型',
-    
+
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '入库状态',
-    
+
   `merchant_id` bigint DEFAULT NULL COMMENT '供应商编号',
 
   `order_time` datetime NOT NULL COMMENT '单据日期',
@@ -46,7 +44,7 @@ CREATE TABLE `wms_receipt_order` (
 | 值 | 类型 | 业务场景 |
 | --- | --- | --- |
 | 100 | 生产入库 | 产线产出半成品 / 成品入库 |
-| 101 | 采购入库 | 从供应商采购物料入库（最常见） |
+| 101 | 采购入库 | 从供应商采购物料入库（最常见）|
 | 102 | 退货入库 | 客户退货回到仓库 |
 | 103 | 归还入库 | 借出 / 暂存物料归还入库 |
 

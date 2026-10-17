@@ -1,7 +1,5 @@
 # 一键改包
 
-> 原文：https://doc.iocoder.cn/project-rename/
-
 项目提供了 [ProjectReactor](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-server/src/test/java/cn/iocoder/yudao/ProjectReactor.java)  程序，支持一键改包，包括 Maven 的 `groupId`、`artifactId`、Java 的根 `package`、前端的 `title`、数据库的 SQL 配置、应用的 `application.yaml` 配置文件等等。效果如下图所示：
 
 ![效果](images/7c790dedfc65.png)

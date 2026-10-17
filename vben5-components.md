@@ -1,7 +1,5 @@
 # 系统组件
 
-> 原文：https://doc.iocoder.cn/vben5/components/
-
 ## 1. 常用组件
 
 ### 1.1 Vben Vxe Table 表格
@@ -168,7 +166,7 @@ ps：ERP、CRM、MALL 等等模块，也有很多 ECharts 例子，也可以参�
 
 动态表单生成器，支持通过 JSON 配置生成表单。
 
-- 官方文档：[form-create](http://www.form-create.com/) 
+- 官方文档：[form-create](http://www.form-create.com/)
   - antd 版本：[apps/web-antd/src/components/form-create](https://github.com/yudaocode/yudao-ui-admin-vben/tree/master/apps/web-antd/src/components/form-create)
   - ele 版本：[apps/web-ele/src/components/form-create](https://github.com/yudaocode/yudao-ui-admin-vben/tree/master/apps/web-ele/src/components/form-create)
 - 实战案例（FcDesigner 表单设计器）：

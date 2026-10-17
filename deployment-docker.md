@@ -1,7 +1,5 @@
 # Docker 部署
 
-> 原文：https://doc.iocoder.cn/deployment-docker/
-
 本小节，讲解如何将前端 + 后端项目，**使用 Docker 容器**，部署到 dev 开发环境下的一台 Linux 服务器上。如下图所示：
 
 ![Docker 部署](images/1bda04ba2ff3.png)
@@ -77,13 +75,13 @@ docker run -v /work/mysql/:/var/lib/mysql \
 
 ② 执行 `ls /work/mysql` 命令，查看 `/work/mysql/` 目录的数据库文件。
 
-![原站图片缺失：数据库文件](https://doc.iocoder.cn/img/Docker部署/03.png)
+> 注：此处原有配图「数据库文件」，原图已失效。
 
 #### 第二步，导入 SQL 脚本
 
 创建一个名字为 `ruoyi-vue-pro` 数据库，执行数据库对应的 [`sql`](https://github.com/YunaiV/ruoyi-vue-pro/tree/master/sql)  目录下的 SQL 文件，进行初始化。
 
-![原站图片缺失：使用 Navicat 导入 SQL 脚本](https://doc.iocoder.cn/img/Docker部署/02.png)
+> 注：此处原有配图「使用 Navicat 导入 SQL 脚本」，原图已失效。
 
 ### 1.3 安装 Redis
 

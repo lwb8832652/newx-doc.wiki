@@ -1,7 +1,5 @@
 # 【协作】日程、任务、计划与汇报
 
-> 原文：https://doc.iocoder.cn/oa/collaboration/work/
-
 日程、任务、计划与汇报，由 `yudao-module-oa` 后端模块的 `schedule`、`task`、`plan`、`workreport` 包实现，前端实现在 `@/views/oa/schedule/list`、`@/views/oa/task/list`、`@/views/oa/plan/list`、`@/views/oa/workreport` 目录。
 
 日程用于安排时间，任务用于分配工作和反馈进度，工作计划记录阶段目标，工作汇报记录实际完成情况。四类数据分别保存，首页汇总展示待办任务、工作计划和日程。

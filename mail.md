@@ -1,7 +1,5 @@
 # 邮件配置
 
-> 原文：https://doc.iocoder.cn/mail/
-
 本章节，介绍项目的邮件功能。它在管理后台有三个菜单，分别是：
 
 **① 邮箱账号：配置邮件的发送账号**
@@ -154,7 +152,7 @@ public class TestDemoServiceImpl implements TestDemoService {
         mailSendApi.sendSingleMailToAdmin(new MailSendSingleToUserReqDTO()
                 .setUserId(userId).setTemplateCode(templateCode).setTemplateParams(templateParams));
     }
-    
+
 }
 ```
 

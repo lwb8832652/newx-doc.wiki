@@ -1,7 +1,5 @@
 # 移动端 MES
 
-> 原文：https://doc.iocoder.cn/mes/mobile/
-
 友情提示
 
 本文讲解 yudao 移动端（uni-app 版）的 MES 系统，重点说清楚两件事：MES 模块**已经提供手机端**、当前支持的**主要功能**。

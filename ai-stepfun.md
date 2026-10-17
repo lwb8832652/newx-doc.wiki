@@ -1,7 +1,5 @@
 # 【模型接入】阶跃星辰
 
-> 原文：https://doc.iocoder.cn/ai/stepfun/
-
 项目基于 Spring AI + 自己实现的 `models/stepfun`，实现 [阶跃星辰](https://www.stepfun.com/)  的接入，底层复用兼容 OpenAI 协议的客户端：
 
 | 功能 | 模型 | Spring AI 客户端 |

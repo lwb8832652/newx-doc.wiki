@@ -1,7 +1,5 @@
 # 流程审批通知
 
-> 原文：https://doc.iocoder.cn/bpm/message/
-
 相关视频：
 
 - [22、如何实现工作流的短信通知？](https://t.zsxq.com/04eyRRJ2f)

@@ -1,7 +1,5 @@
 # MyBatis 数据库
 
-> 原文：https://doc.iocoder.cn/mybatis/
-
 [`yudao-spring-boot-starter-mybatis`](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-framework/yudao-spring-boot-starter-mybatis/)  技术组件，基于 MyBatis Plus 实现数据库的操作。如果你没有学习过 MyBatis Plus，建议先阅读 [《芋道 Spring Boot MyBatis 入门 》](https://www.iocoder.cn/Spring-Boot/MyBatis/?yudao)  文章。
 
 友情提示
@@ -206,7 +204,7 @@ public interface TenantMapper extends BaseMapperX<TenantDO> {
                 .betweenIfPresent(TenantDO::getCreateTime, reqVO.getBeginCreateTime(), reqVO.getEndCreateTime()) // 如果 create 不为空，则进行 between 查询
                 .orderByDesc(TenantDO::getId)); // 按照 id 倒序
     }
-    
+
 }
 ```
 
@@ -214,7 +212,7 @@ public interface TenantMapper extends BaseMapperX<TenantDO> {
 
 ### 3.5 insertBatch
 
-[`#insertBatch(...)`](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/mybatis/core/mapper/BaseMapperX.java#L78-L88)  方法，遍历数组，逐条插入数据库中，适合**少量**数据插入，或者对**性能要求不高**的场景。 示例如下：
+[`#insertBatch(...)`](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/mybatis/core/mapper/BaseMapperX.java#L78-L88)  方法，遍历数组，逐条插入数据库中，适合**少量**数据插入，或者对**性能要求不高**的场景。示例如下：
 
 ![insertBatch 示例](images/8118f2c75a28.png)
 

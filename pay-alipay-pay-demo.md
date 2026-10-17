@@ -1,7 +1,5 @@
 # 支付宝支付接入
 
-> 原文：https://doc.iocoder.cn/pay/alipay-pay-demo/
-
 ## 0. 概述
 
 在 `yudao-module-pay` 模块的 [`demo`](https://github.com/YunaiV/ruoyi-vue-pro/tree/master/yudao-module-pay/src/main/java/cn/iocoder/yudao/module/pay/controller/admin/demo)  模块，我们提供了一个 **支付** 接入的示例（PayNotifyController）。

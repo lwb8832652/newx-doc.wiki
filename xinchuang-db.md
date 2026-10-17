@@ -1,7 +1,5 @@
 # 国产信创数据库（DM 达梦、大金、OpenGauss、瀚高、OceanBase、TongRDS）
 
-> 原文：https://doc.iocoder.cn/xinchuang-db/
-
 ## 1. DM 达梦数据库
 
 ### 1.1 如何安装？

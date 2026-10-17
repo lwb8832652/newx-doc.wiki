@@ -1,7 +1,5 @@
 # 联网搜索
 
-> 原文：https://doc.iocoder.cn/ai/web-search/
-
 除了使用 [《AI 知识库》](ai-knowledge) 来增强 AI 推理结果外，也可以使用联网搜索的方式，来增强 AI 的知识面，本质上它也是一种“知识库”。
 
 ## 1. AiWebSearchClient

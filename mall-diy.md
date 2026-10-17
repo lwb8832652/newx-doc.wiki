@@ -1,7 +1,5 @@
 # 商城装修
 
-> 原文：https://doc.iocoder.cn/mall/diy/
-
 ## 1. 功能介绍
 
 项目支持商城装修，通过简单的拖拉拽，即可进行 uni-app 页面的制作，最终可以在 H5、小程序进行展示。
@@ -91,55 +89,55 @@ CREATE TABLE `promotion_diy_template` (
 ```JSON
 {
     "page": {
-        "description": "", 
-        "backgroundColor": "#f5f5f5", 
+        "description": "",
+        "backgroundColor": "#f5f5f5",
         "backgroundImage": ""
-    }, 
+    },
     "navigationBar": {
-        "title": "页面标题", 
-        "description": "", 
-        "navBarHeight": 35, 
-        "backgroundColor": "#f5f5f5", 
-        "backgroundImage": "", 
-        "styleType": "default", 
-        "alwaysShow": true, 
+        "title": "页面标题",
+        "description": "",
+        "navBarHeight": 35,
+        "backgroundColor": "#f5f5f5",
+        "backgroundImage": "",
+        "styleType": "default",
+        "alwaysShow": true,
         "showGoBack": true
-    }, 
+    },
     "tabBar": {
-        "theme": "orange", 
+        "theme": "orange",
         "style": {
-            "backgroundType": "img", 
-            "background": "", 
-            "color": "#282828", 
+            "backgroundType": "img",
+            "background": "",
+            "color": "#282828",
             "activeColor": "#f37b1d"
-        }, 
+        },
         "items": [
             {
-                "name": "首页1", 
-                "link": "/", 
-                "iconUrl": "http://mall.yudao.iocoder.cn/static/images/1-001.png", 
+                "name": "首页1",
+                "link": "/",
+                "iconUrl": "http://mall.yudao.iocoder.cn/static/images/1-001.png",
                 "activeIconUrl": "http://mall.yudao.iocoder.cn/static/images/1-002.png"
-            }, 
+            },
             {
-                "name": "分类", 
-                "link": "/pages/goods_cate/goods_cate", 
-                "iconUrl": "http://mall.yudao.iocoder.cn/static/images/2-001.png", 
+                "name": "分类",
+                "link": "/pages/goods_cate/goods_cate",
+                "iconUrl": "http://mall.yudao.iocoder.cn/static/images/2-001.png",
                 "activeIconUrl": "http://mall.yudao.iocoder.cn/static/images/2-002.png"
-            }, 
+            },
             {
-                "name": "购物车", 
-                "link": "/pages/order_addcart/order_addcart", 
-                "iconUrl": "http://mall.yudao.iocoder.cn/static/images/3-001.png", 
+                "name": "购物车",
+                "link": "/pages/order_addcart/order_addcart",
+                "iconUrl": "http://mall.yudao.iocoder.cn/static/images/3-001.png",
                 "activeIconUrl": "http://mall.yudao.iocoder.cn/static/images/3-002.png"
-            }, 
+            },
             {
-                "name": "我的", 
-                "link": "/pages/user/index", 
-                "iconUrl": "http://mall.yudao.iocoder.cn/static/images/4-001.png", 
+                "name": "我的",
+                "link": "/pages/user/index",
+                "iconUrl": "http://mall.yudao.iocoder.cn/static/images/4-001.png",
                 "activeIconUrl": "http://mall.yudao.iocoder.cn/static/images/4-002.png"
             }
         ]
-    }, 
+    },
     "components": [ ]
 }
 ```
@@ -171,62 +169,62 @@ CREATE TABLE `promotion_diy_page` (
 ```JSON
 {
     "page": {
-        "description": "", 
-        "backgroundColor": "#f5f5f5", 
+        "description": "",
+        "backgroundColor": "#f5f5f5",
         "backgroundImage": ""
-    }, 
+    },
     "navigationBar": {
-        "title": "双 11 购物节", 
-        "description": "", 
-        "navBarHeight": 35, 
-        "backgroundColor": "#fff", 
-        "backgroundImage": "", 
-        "styleType": "default", 
-        "alwaysShow": true, 
+        "title": "双 11 购物节",
+        "description": "",
+        "navBarHeight": 35,
+        "backgroundColor": "#fff",
+        "backgroundImage": "",
+        "styleType": "default",
+        "alwaysShow": true,
         "showGoBack": true
-    }, 
+    },
     "components": [
         {
-            "id": "TitleBar", 
+            "id": "TitleBar",
             "property": {
-                "title": "一个不错的活动！！！", 
-                "description": "副标题", 
-                "titleSize": 16, 
-                "descriptionSize": 12, 
-                "titleWeight": 400, 
-                "textAlign": "left", 
-                "descriptionWeight": 200, 
-                "titleColor": "rgba(50, 50, 51, 10)", 
-                "descriptionColor": "rgba(150, 151, 153, 10)", 
+                "title": "一个不错的活动！！！",
+                "description": "副标题",
+                "titleSize": 16,
+                "descriptionSize": 12,
+                "titleWeight": 400,
+                "textAlign": "left",
+                "descriptionWeight": 200,
+                "titleColor": "rgba(50, 50, 51, 10)",
+                "descriptionColor": "rgba(150, 151, 153, 10)",
                 "more": {
-                    "show": false, 
-                    "type": "icon", 
-                    "text": "查看更多", 
+                    "show": false,
+                    "type": "icon",
+                    "text": "查看更多",
                     "url": ""
-                }, 
+                },
                 "style": {
-                    "bgType": "color", 
+                    "bgType": "color",
                     "bgColor": "#fff"
                 }
             }
         },
         {
-            "id": "CouponCard", 
+            "id": "CouponCard",
             "property": {
-                "columns": 1, 
-                "bgImg": "", 
-                "textColor": "#E9B461", 
+                "columns": 1,
+                "bgImg": "",
+                "textColor": "#E9B461",
                 "button": {
-                    "color": "#434343", 
+                    "color": "#434343",
                     "bgColor": ""
-                }, 
-                "space": 0, 
+                },
+                "space": 0,
                 "couponIds": [
                     2
-                ], 
+                ],
                 "style": {
-                    "bgType": "color", 
-                    "bgColor": "", 
+                    "bgType": "color",
+                    "bgColor": "",
                     "marginBottom": 8
                 }
             }

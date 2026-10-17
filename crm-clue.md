@@ -1,7 +1,5 @@
 # 【线索】线索管理
 
-> 原文：https://doc.iocoder.cn/crm/clue/
-
 CRM 线索，是指 CRM 系统中关于公司、个人和商机的原始信息，这些信息主要源自于各种渠道的交流，如活动、电话咨询、广告投放、老客户介绍、或购买来的原始数据等。
 
 ![线索转换](images/bac32b5665cb.png)
@@ -22,17 +20,17 @@ CRM 线索，是指 CRM 系统中关于公司、个人和商机的原始信息�
 CREATE TABLE `crm_clue` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号，主键自增',
   `name` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '线索名称',
-  
+
   `owner_user_id` bigint NOT NULL COMMENT '负责人的用户编号',
 
   `follow_up_status` bit(1) DEFAULT b'0' COMMENT '跟进状态',
   `contact_last_time` datetime DEFAULT NULL COMMENT '最后跟进时间',
   `contact_last_content` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '最后跟进内容',
   `contact_next_time` datetime DEFAULT NULL COMMENT '下次联系时间',
-  
+
   `transform_status` bit(1) DEFAULT b'0' COMMENT '转化状态',
   `customer_id` bigint DEFAULT NULL COMMENT '客户编号',
-  
+
   `mobile` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '手机号',
   `telephone` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '电话',
   `qq` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'QQ',

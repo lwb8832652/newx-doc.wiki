@@ -1,7 +1,5 @@
 # 代码生成（移动端）
 
-> 原文：https://doc.iocoder.cn/new-feature/admin-uniapp/
-
 友情提示：
 
 本文接 [《代码生成【单表】》](new-feature)，请务必先阅读。因为重复的内容，本文会不再赘述！

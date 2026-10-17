@@ -1,7 +1,5 @@
 # 通用方法
 
-> 原文：https://doc.iocoder.cn/vben5/util/
-
 本小节，分享前端项目的常用方法和工具类。
 
 ## 1. 缓存配置
@@ -50,16 +48,16 @@ storage.clearExpiredItems();
 | `date.ts` | 日期格式化、时区设置 |
 | `time.ts` | 相对时间、时间问候语、日期范围计算 |
 | `tree.ts` | 树形结构构建、遍历、过滤、映射 |
-| `download.ts` | 文件下载（URL、Base64、Blob） |
-| `upload.ts` | 文件上传辅助（类型检查、大小格式化） |
+| `download.ts` | 文件下载（URL、Base64、Blob）|
+| `upload.ts` | 文件上传辅助（类型检查、大小格式化）|
 | `formatNumber.ts` | 金额转换（分/元）、ERP 数字格式化 |
-| `inference.ts` | 类型判断（isEmpty、isNumber 等） |
+| `inference.ts` | 类型判断（isEmpty、isNumber 等）|
 | `encrypt.ts` | AES/RSA 加解密 |
 | `uuid.ts` | UUID 生成 |
-| `util.ts` | 通用工具（嵌套取值、URL 参数、分组等） |
+| `util.ts` | 通用工具（嵌套取值、URL 参数、分组等）|
 | `dom.ts` | DOM 操作辅助 |
 | `merge.ts` | 对象深度合并 |
-| `window.ts` | 窗口操作（打开新窗口等） |
+| `window.ts` | 窗口操作（打开新窗口等）|
 
 ### 2.2 项目专属工具类
 
@@ -90,14 +88,14 @@ storage.clearExpiredItems();
 
 | 文件 | 模块 |
 | --- | --- |
-| `biz-system-enum.ts` | 系统模块（状态、菜单类型、角色类型等） |
-| `biz-infra-enum.ts` | 基础设施模块（代码生成、任务状态等） |
-| `biz-pay-enum.ts` | 支付模块（支付渠道、订单状态等） |
-| `biz-bpm-enum.ts` | 工作流模块（节点类型、任务状态等） |
-| `biz-mall-enum.ts` | 商城模块（商品状态、订单状态等） |
-| `biz-ai-enum.ts` | AI 模块（平台、模型类型等） |
-| `biz-iot-enum.ts` | IoT 模块（设备状态、产品类型等） |
-| `biz-erp-enum.ts` | ERP 模块（审批状态等） |
+| `biz-system-enum.ts` | 系统模块（状态、菜单类型、角色类型等）|
+| `biz-infra-enum.ts` | 基础设施模块（代码生成、任务状态等）|
+| `biz-pay-enum.ts` | 支付模块（支付渠道、订单状态等）|
+| `biz-bpm-enum.ts` | 工作流模块（节点类型、任务状态等）|
+| `biz-mall-enum.ts` | 商城模块（商品状态、订单状态等）|
+| `biz-ai-enum.ts` | AI 模块（平台、模型类型等）|
+| `biz-iot-enum.ts` | IoT 模块（设备状态、产品类型等）|
+| `biz-erp-enum.ts` | ERP 模块（审批状态等）|
 | `biz-mp-enum.ts` | 公众号模块 |
 
 使用示例：

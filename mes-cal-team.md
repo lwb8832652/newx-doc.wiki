@@ -1,7 +1,5 @@
 # 【排班】班组设置、节假日设置
 
-> 原文：https://doc.iocoder.cn/mes/cal/team/
-
 排班管理主要用于工厂人员的工作任务计划安排。排班基础数据模块由 `yudao-module-mes` 后端模块的 `cal.team`、`cal.holiday` 包实现，主要内容为班组人员的配置和节假日设置。
 
 本文涉及两个子模块：

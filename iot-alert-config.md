@@ -1,7 +1,5 @@
 # 告警配置
 
-> 原文：https://doc.iocoder.cn/iot/alert-config/
-
 推荐阅读：
 
 - [《阿里云物联网平台 —— 告警中心》](https://help.aliyun.com/zh/iot/user-guide/alerting-center)
@@ -34,13 +32,13 @@ CREATE TABLE `iot_alert_config` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '配置编号',
   `name` varchar(255) NOT NULL DEFAULT '' COMMENT '配置名称',
   `description` varchar(500) DEFAULT NULL COMMENT '配置描述',
-    
+
   `level` tinyint NOT NULL COMMENT '告警级别',
-    
+
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '配置状态',
-    
+
   `scene_rule_ids` varchar(500) DEFAULT NULL COMMENT '关联的场景联动规则编号数组',
-    
+
   `receive_user_ids` varchar(500) DEFAULT NULL COMMENT '接收的用户编号数组',
   `receive_types` varchar(255) DEFAULT NULL COMMENT '接收的类型数组',
   PRIMARY KEY (`id`) USING BTREE
@@ -78,18 +76,18 @@ CREATE TABLE `iot_alert_config` (
 ```SQL
 CREATE TABLE `iot_alert_record` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '记录编号',
-    
+
   `config_id` bigint NOT NULL COMMENT '告警配置编号',
   `config_name` varchar(255) NOT NULL DEFAULT '' COMMENT '告警名称',
   `config_level` tinyint NOT NULL COMMENT '告警级别',
-    
+
   `scene_rule_id` bigint NOT NULL COMMENT '场景规则编号',
-    
+
   `product_id` bigint DEFAULT NULL COMMENT '产品编号',
   `device_id` bigint DEFAULT NULL COMMENT '设备编号',
-    
+
   `device_message` text COMMENT '触发的设备消息（JSON 格式）',
-    
+
   `process_status` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否处理',
   `process_remark` varchar(500) DEFAULT NULL COMMENT '处理结果',
   PRIMARY KEY (`id`) USING BTREE

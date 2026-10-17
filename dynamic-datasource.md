@@ -1,7 +1,5 @@
 # 多数据源（读写分离）、事务
 
-> 原文：https://doc.iocoder.cn/dynamic-datasource/
-
 [`yudao-spring-boot-starter-mybatis`](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-framework/yudao-spring-boot-starter-mybatis/)  技术组件，除了提供 MyBatis 数据库操作，还提供了如下 2 种功能：
 
 - 数据连接池：基于 [Alibaba Druid](https://github.com/alibaba/druid)  实现，额外提供监控的能力。
@@ -117,37 +115,37 @@
 
 ```Java
 public class AService {
-    
+
     @Resource
     private BService bService;
     @Resource
     private CService cService;
-    
+
     @DS("a") // 注意：如果 a 是默认数据源时，则不需要 @DS 注解
     @DSTransactional
     public void create() {
         bService.createB();
         CService.createC();
     }
-    
+
 }
 
     public class BService {
-        
+
         @DS("b")
         public void createB() {
             // 调用 bMapper 逻辑
         }
-        
+
     }
-    
+
     public class CService {
-        
+
         @DS("c")
         public void createC() {
             // 调用 cMapper 逻辑
         }
-        
+
     }
 ```
 

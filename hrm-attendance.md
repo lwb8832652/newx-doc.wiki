@@ -1,7 +1,5 @@
 # 【考勤】考勤管理
 
-> 原文：https://doc.iocoder.cn/hrm/attendance/
-
 考勤管理模块，管理端由 `yudao-module-hrm` 后端模块的 `attendance` 包实现，员工端由 `portal.attendance` 包实现，前端实现在 `@/views/hrm/attendance` 和 `@/views/hrm/portal/attendance` 目录。
 
 考勤是 HRM 中**实时计算**特征最明显的模块：除考勤组、节假日、打卡和请假四张基础表外，日统计和月统计都不落库，而是按月加载规则与原始记录后现算。
@@ -371,7 +369,7 @@ BPM 前置配置
 | 状态值 | 枚举 | 说明 | 可执行操作 |
 | --- | --- | --- | --- |
 | 1 | `RUNNING` | 审批中 | 本人取消、审批通过或驳回 |
-| 2 | `APPROVE` | 审批通过 | —（参与考勤统计） |
+| 2 | `APPROVE` | 审批通过 | —（参与考勤统计）|
 | 3 | `REJECT` | 审批不通过 | — |
 | 4 | `CANCEL` | 已取消 | — |
 

@@ -1,7 +1,5 @@
 # OA 演示
 
-> 原文：https://doc.iocoder.cn/oa-preview/
-
 ## 1. 演示地址
 
 OA（Office Automation，办公自动化）用于企业日常协作和行政办公，提供日程、任务、计划、汇报、公告、讨论、通讯录、笔记、企业邮箱、企业云盘、公文和各类办公申请。

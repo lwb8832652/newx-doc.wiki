@@ -1,7 +1,5 @@
 # Linux 部署
 
-> 原文：https://doc.iocoder.cn/deployment-linux/
-
 本小节，讲解如何将前端 + 后端项目，**使用 Shell 脚本**，部署到 dev 开发环境下的一台 Linux 服务器上。如下图所示：
 
 ![Linux 部署](images/122cd0449485.png)
@@ -79,7 +77,7 @@ FLUSH PRIVILEGES;
 
 ```Bash
 ## ① 安装 Redis
-yum install redis 
+yum install redis
 
 ## ② 查看 Redis 的安装版本。结果是 Redis server v=6.2.7 sha=00000000:0 malloc=jemalloc-5.1.0 bits=64 build=ec192bdd77ecd321
 redis-server --version
@@ -106,7 +104,7 @@ yum install epel-release
 yum update
 ## 安装 nginx
 yum install nginx
-## 启动 nginx 
+## 启动 nginx
 nginx
 ```
 

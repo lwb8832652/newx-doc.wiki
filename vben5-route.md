@@ -1,7 +1,5 @@
 # 菜单路由
 
-> 原文：https://doc.iocoder.cn/vben5/route/
-
 前端项目基于 Vben Admin 5.x 实现，它已经内置了路由、菜单、权限等功能。
 
 官方文档

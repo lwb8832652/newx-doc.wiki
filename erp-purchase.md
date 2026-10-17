@@ -1,7 +1,5 @@
 # 【采购】采购订单、入库、退货
 
-> 原文：https://doc.iocoder.cn/erp/purchase/
-
 采购模块，由 `yudao-module-erp` 后端模块的 `purchase` 包实现，主要有采购订单、采购入库、采购退货等功能。如下图所示：
 
 ![表关系](images/b73dd7a3013e.png)
@@ -61,10 +59,10 @@ CREATE TABLE `erp_supplier` (
 CREATE TABLE `erp_purchase_order` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `no` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '采购单编号',
-  
+
   `status` tinyint NOT NULL COMMENT '采购状态',
   `order_time` datetime NOT NULL COMMENT '采购时间',
-  
+
   `supplier_id` bigint NOT NULL COMMENT '供应商编号',
   `account_id` bigint DEFAULT NULL COMMENT '结算账户编号',
 
@@ -75,7 +73,7 @@ CREATE TABLE `erp_purchase_order` (
   `discount_percent` decimal(24,6) NOT NULL COMMENT '优惠率，百分比',
   `discount_price` decimal(24,6) NOT NULL COMMENT '优惠金额，单位：元',
   `deposit_price` decimal(24,6) NOT NULL DEFAULT '0.000000' COMMENT '定金金额，单位：元',
-  
+
   `file_url` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '附件地址',
   `remark` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
 
@@ -106,23 +104,23 @@ CREATE TABLE `erp_purchase_order` (
 ```SQL
 CREATE TABLE `erp_purchase_order_items` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `order_id` bigint NOT NULL COMMENT '采购订单编号',
-  
+
   `product_id` bigint NOT NULL COMMENT '产品编号',
-  
+
   `product_unit_id` bigint NOT NULL COMMENT '产品单位单位',
   `product_price` decimal(24,6) NOT NULL COMMENT '产品单价',
   `count` decimal(24,6) NOT NULL COMMENT '数量',
   `total_price` decimal(24,6) NOT NULL COMMENT '总价',
   `tax_percent` decimal(24,6) DEFAULT NULL COMMENT '税率，百分比',
   `tax_price` decimal(24,6) DEFAULT NULL COMMENT '税额，单位：元',
-  
+
   `remark` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
-  
+
   `in_count` decimal(24,6) NOT NULL DEFAULT '0.000000' COMMENT '采购入库数量',
   `return_count` decimal(24,6) NOT NULL DEFAULT '0.000000' COMMENT '采购退货数量',
-  
+
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='ERP 采购订单项表';
 ```
@@ -165,16 +163,16 @@ CREATE TABLE `erp_purchase_order_items` (
 CREATE TABLE `erp_purchase_in` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `no` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '采购入库编号',
-  
+
   `status` tinyint NOT NULL COMMENT '采购状态',
   `in_time` datetime NOT NULL COMMENT '入库时间',
-  
+
   `supplier_id` bigint NOT NULL COMMENT '供应商编号',
   `account_id` bigint NOT NULL COMMENT '结算账户编号',
 
   `order_id` bigint NOT NULL COMMENT '采购订单编号',
   `order_no` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '采购订单号',
-  
+
   `total_count` decimal(24,6) NOT NULL COMMENT '合计数量',
   `total_price` decimal(24,6) NOT NULL COMMENT '合计价格，单位：元',
   `total_product_price` decimal(24,6) NOT NULL COMMENT '合计产品价格，单位：元',
@@ -182,9 +180,9 @@ CREATE TABLE `erp_purchase_in` (
   `discount_percent` decimal(24,6) NOT NULL COMMENT '优惠率，百分比',
   `discount_price` decimal(24,6) NOT NULL COMMENT '优惠金额，单位：元',
   `other_price` decimal(24,6) NOT NULL DEFAULT '0.000000' COMMENT '其它金额，单位：元',
-  
+
   `payment_price` decimal(24,6) NOT NULL DEFAULT '0.000000' COMMENT '已付款金额，单位：元',
-  
+
   `file_url` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '附件地址',
   `remark` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`),
@@ -213,14 +211,14 @@ CREATE TABLE `erp_purchase_in` (
 ```SQL
 CREATE TABLE `erp_purchase_in_items` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `in_id` bigint NOT NULL COMMENT '采购入库编号',
-  
+
   `order_item_id` bigint NOT NULL COMMENT '采购订单项编号',
-  
+
   `warehouse_id` bigint NOT NULL COMMENT '仓库编号',
   `product_id` bigint NOT NULL COMMENT '产品编号',
-  
+
   `product_unit_id` bigint NOT NULL COMMENT '产品单位单位',
   `product_price` decimal(24,6) NOT NULL COMMENT '产品单价',
   `count` decimal(24,6) NOT NULL COMMENT '数量',
@@ -277,16 +275,16 @@ CREATE TABLE `erp_purchase_in_items` (
 CREATE TABLE `erp_purchase_return` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `no` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '采购退货编号',
-  
+
   `status` tinyint NOT NULL COMMENT '退货状态',
   `return_time` datetime NOT NULL COMMENT '退货时间',
-  
+
   `supplier_id` bigint NOT NULL COMMENT '供应商编号',
   `account_id` bigint NOT NULL COMMENT '结算账户编号',
-  
+
   `order_id` bigint NOT NULL COMMENT '采购订单编号',
   `order_no` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '采购订单号',
-  
+
   `total_count` decimal(24,6) NOT NULL COMMENT '合计数量',
   `total_price` decimal(24,6) NOT NULL COMMENT '合计价格，单位：元',
   `total_product_price` decimal(24,6) NOT NULL COMMENT '合计产品价格，单位：元',
@@ -296,7 +294,7 @@ CREATE TABLE `erp_purchase_return` (
   `other_price` decimal(24,6) NOT NULL DEFAULT '0.000000' COMMENT '其它金额，单位：元',
 
   `refund_price` decimal(24,6) NOT NULL DEFAULT '0.000000' COMMENT '已退款金额，单位：元',
-  
+
   `file_url` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '附件地址',
   `remark` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`),
@@ -329,14 +327,14 @@ CREATE TABLE `erp_purchase_return` (
 ```SQL
 CREATE TABLE `erp_purchase_return_items` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `return_id` bigint NOT NULL COMMENT '采购退货编号',
-  
+
   `order_item_id` bigint NOT NULL COMMENT '采购订单项编号',
-  
+
   `warehouse_id` bigint NOT NULL COMMENT '仓库编号',
   `product_id` bigint NOT NULL COMMENT '产品编号',
-  
+
   `product_unit_id` bigint NOT NULL COMMENT '产品单位单位',
   `product_price` decimal(24,6) NOT NULL COMMENT '产品单价',
   `count` decimal(24,6) NOT NULL COMMENT '数量',

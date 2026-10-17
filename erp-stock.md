@@ -1,7 +1,5 @@
 # 【库存】产品库存、库存明细
 
-> 原文：https://doc.iocoder.cn/erp/stock/
-
 库存模块，由 `yudao-module-erp` 后端模块的 `stock` 包实现，主要包括如下菜单：
 
 ![库存管理](images/39951a28c489.png)
@@ -83,10 +81,10 @@ CREATE TABLE `erp_stock_record` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `product_id` bigint NOT NULL COMMENT '产品编号',
   `warehouse_id` bigint NOT NULL COMMENT '仓库编号',
-  
+
   `count` decimal(24,6) NOT NULL COMMENT '出入库数量',
   `total_count` decimal(24,6) NOT NULL COMMENT '总库存量',
-  
+
   `biz_type` tinyint NOT NULL COMMENT '业务类型',
   `biz_id` bigint NOT NULL COMMENT '业务编号',
   `biz_item_id` bigint NOT NULL COMMENT '业务项编号',

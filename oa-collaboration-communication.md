@@ -1,7 +1,5 @@
 # 【协作】公告、讨论、通讯录与笔记
 
-> 原文：https://doc.iocoder.cn/oa/collaboration/communication/
-
 公告、讨论、通讯录与笔记，由 `yudao-module-oa` 后端模块的 `announcement`、`discussion`、`contact`、`note` 包实现，前端实现在 `@/views/oa/announcement/list`、`@/views/oa/discussion/manage`、`@/views/oa/contact`、`@/views/oa/note` 目录。
 
 公告用于发布和接收通知，讨论区用于回复和投票，通讯录与笔记支持个人维护及共享。四类数据分别保存；阅读、共享和回复各自落在关系表上，删除自己的接收记录不会直接删除其他人的记录。本文四个功能均**不涉及 BPM 流程**。

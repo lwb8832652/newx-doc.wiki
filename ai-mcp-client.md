@@ -1,7 +1,5 @@
 # MCP Client 客户端
 
-> 原文：https://doc.iocoder.cn/ai/mcp-client/
-
 前置阅读：
 
 - [《AI 工具（function calling）》](ai-tool)

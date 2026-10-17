@@ -1,7 +1,5 @@
 # 【模型接入】智谱 GLM
 
-> 原文：https://doc.iocoder.cn/ai/glm/
-
 项目基于 Spring AI + 自己实现的 `models/zhipu`，实现 [智谱 GLM](https://zhipuai.cn/)  的接入，底层复用兼容 OpenAI 协议的客户端：
 
 | 功能 | 模型 | Spring AI 客户端 |

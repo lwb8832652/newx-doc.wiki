@@ -1,7 +1,5 @@
 # 【模型接入】DeepSeek
 
-> 原文：https://doc.iocoder.cn/ai/deep-seek/
-
 项目基于 Spring AI 提供的 [`spring-ai-deepseek`](https://github.com/spring-projects/spring-ai/tree/main/models/spring-ai-deepseek) ，实现 DeepSeek 的接入：
 
 | 功能 | 模型 | Spring AI 客户端 |

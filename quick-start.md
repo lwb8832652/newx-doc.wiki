@@ -1,7 +1,5 @@
 # 快速启动（后端项目）
 
-> 原文：https://doc.iocoder.cn/quick-start/
-
 目标：使用 IDEA 工具，将项目 [ruoyi-vue-pro](https://github.com/YunaiV/ruoyi-vue-pro)  的后端项目运行起来 🛫
 
 整个过程非常简单，预计 10 分钟就可以完成，取决于大家的网速。

@@ -1,7 +1,5 @@
 # 接口文档
 
-> 原文：https://doc.iocoder.cn/api-doc/
-
 项目使用 Swagger 实现 RESTful API 的接口文档，提供两种解决方案：
 
 \*【推荐】 [Apifox](https://apifox.com/?utm_source=ydym) ：强大的 API 工具，支持 API 文档、API 调试、API Mock、API 自动化测试

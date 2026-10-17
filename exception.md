@@ -1,7 +1,5 @@
 # 异常处理（错误码）
 
-> 原文：https://doc.iocoder.cn/exception/
-
 本章节，将讲解异常相关的统一响应、异常处理、业务异常、错误码这 4 块的内容。
 
 ## 1. 统一响应
@@ -46,7 +44,7 @@
 
 可以增加 success 字段吗？
 
-有些团队在实践时，会增加了 `success` 字段，通过 `true` 和 `false` 表示成功还是失败。  
+有些团队在实践时，会增加了 `success` 字段，通过 `true` 和 `false` 表示成功还是失败。
 这个看每个团队的习惯吧。艿艿的话，还是偏好基于约定，返回 `0` 时表示成功。
 
 失败时的 `code` 字段，使用全局的错误码，稍后在 [「4. 错误码」](#_4-%E9%94%99%E8%AF%AF%E7%A0%81) 小节来讲解。
@@ -109,7 +107,7 @@ RESTful API 发生异常时，需要拦截 Exception 异常，转换成**统一�
 
 为什么继承 RuntimeException 异常？
 
-大多数业务场景下，我们无需处理 ServiceException 业务异常，而是通过 GlobalExceptionHandler 统一处理，转换成对应的 CommonResult 对象，进而提示给前端即可。  
+大多数业务场景下，我们无需处理 ServiceException 业务异常，而是通过 GlobalExceptionHandler 统一处理，转换成对应的 CommonResult 对象，进而提示给前端即可。
 如果真的需要处理 ServiceException 时，通过 `try catch` 的方式进行主动捕获。
 
 ### 3.2 ServiceExceptionUtil

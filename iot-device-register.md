@@ -1,7 +1,5 @@
 # 设备动态注册
 
-> 原文：https://doc.iocoder.cn/iot/device-register/
-
 推荐阅读：
 
 - [《设备接入（概述）》](iot-protocol-overview) — 了解设备认证基础
@@ -17,7 +15,7 @@ IoT 平台支持两种设备认证方式：
 
 | 认证方式 | 说明 | 适用场景 |
 | --- | --- | --- |
-| **一机一密** | 每个设备预置唯一的三元组（ProductKey + DeviceName + DeviceSecret） | 安全性要求高，设备数量少 |
+| **一机一密** | 每个设备预置唯一的三元组（ProductKey + DeviceName + DeviceSecret）| 安全性要求高，设备数量少 |
 | **一型一密** | 同一产品的设备共享 ProductSecret，首次连接时动态获取 DeviceSecret | 批量生产，简化出厂配置 |
 
 一机一密的认证流程参见 [《设备接入（概述）》](iot-protocol-overview) 的「3.1 设备认证（一机一密）」章节。
@@ -211,7 +209,7 @@ HTTP 协议通过 POST 请求进行子设备动态注册，由 IotHttpRegisterSu
 | 消息方法 | `thing.auth.register` | `thing.auth.register.sub` |
 | 主题前缀 | 设备自己的 productKey/deviceName | 网关设备的 productKey/deviceName |
 | 是否创建设备 | **会创建设备** | **不会创建设备，必须预先存在** |
-| 签名验证 | 需要 ProductSecret 签名 | 不需要签名（由网关认证保证） |
+| 签名验证 | 需要 ProductSecret 签名 | 不需要签名（由网关认证保证）|
 | 适用设备类型 | 直连设备、网关设备 | 网关子设备 |
 
 ## 4. 快速测试

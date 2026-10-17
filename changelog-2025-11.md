@@ -1,7 +1,5 @@
 # 【v2025-11】
 
-> 原文：https://doc.iocoder.cn/changelog/2025-11/
-
 ## 极大完善 vben5 的 antd、vben 版本的功能，优化整体稳定性
 
 ### 📈 Statistic

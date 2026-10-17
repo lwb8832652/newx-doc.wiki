@@ -1,7 +1,5 @@
 # 字典数据
 
-> 原文：https://doc.iocoder.cn/admin-uniapp/dict/
-
 本小节，讲解前端如何使用 [系统管理 -> 字典管理] 菜单的字典数据，例如说字典数据的下拉框、单选按钮、高亮展示等等。
 
 > ![字典管理](images/c2c79ad77a41.png)
@@ -31,7 +29,7 @@ export enum DICT_TYPE {
 
 ## 3. DictTag 字典标签
 
-[src/components/dict-tag/dict-tag.vue](https://github.com/yudaocode/yudao-ui-admin-uniapp/blob/master/src/components/dict-tag/dict-tag.vue) 
+[src/components/dict-tag/dict-tag.vue](https://github.com/yudaocode/yudao-ui-admin-uniapp/blob/master/src/components/dict-tag/dict-tag.vue)
 提供 `<DictTag />` 组件，翻译字段对应的字典展示文本，并根据 `colorType`、`cssClass` 进行高亮。
 
 ### 3.1 基础用法

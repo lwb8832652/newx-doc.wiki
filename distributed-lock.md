@@ -1,7 +1,5 @@
 # 分布式锁
 
-> 原文：https://doc.iocoder.cn/distributed-lock/
-
 [`yudao-spring-boot-starter-protection`](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-framework/yudao-spring-boot-starter-protection/)  技术组件，使用 Redis 实现分布式锁的功能，它有 2 种使用方式：
 
 - 编程式锁：基于 [Redisson](https://github.com/redisson/redisson)  框架提供的[各种](https://github.com/redisson/redisson/wiki/8.-%E5%88%86%E5%B8%83%E5%BC%8F%E9%94%81%E5%92%8C%E5%90%8C%E6%AD%A5%E5%99%A8) 分布式锁

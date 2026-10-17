@@ -1,7 +1,5 @@
 # 本地缓存
 
-> 原文：https://doc.iocoder.cn/local-cache/
-
 重要说明：
 
 ① 由于大家普遍反馈，“本地缓存”学习成本太高，一般 Redis 缓存足够满足大多数场景的性能要求，所以基本使用 [Spring Cache](redis-cache) + Redis 所替代。
@@ -10,7 +8,7 @@
 
 ② 项目中还保留了部分地方使用本地缓存，例如说：短信客户端、文件客户端、敏感词等。主要原因是，它们是“有状态”的 Java 对象，无法缓存到 Redis 中。
 
-系统使用本地缓存，提升公用逻辑的执行性能。 例如说：
+系统使用本地缓存，提升公用逻辑的执行性能。例如说：
 
 - [租户模块](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-module-system/yudao-module-system-biz/src/main/java/cn/iocoder/yudao/module/system/service/tenant/TenantServiceImpl.java)  缓存租户信息，每次 RESTful API 校验租户是否禁用、过期时，无需读库。
 - [部门模块](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-module-system/yudao-module-system-biz/src/main/java/cn/iocoder/yudao/module/system/service/dept/DeptServiceImpl.java)  缓存部门信息，每次数据权限校验时，无需读库。
@@ -71,7 +69,7 @@ public void initLocalCache() {
         // 第一步：查询数据
         List<RoleDO> roleList = roleMapper.selectList();
         log.info("[initLocalCache][缓存角色，数量为:{}]", roleList.size());
-    
+
         // 第二步：构建缓存
         roleCache = CollectionUtils.convertMap(roleList, RoleDO::getId);
     });

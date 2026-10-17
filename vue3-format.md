@@ -1,7 +1,5 @@
 # 代码格式化
 
-> 原文：https://doc.iocoder.cn/vue3/format/
-
 项目使用 [Prettier](https://prettier.io/)  进行代码格式化，配置文件在 [`prettier.config.js`](https://github.com/yudaocode/yudao-ui-admin-vue3/blob/master/prettier.config.js) 。
 
 ## 1. 如何开启？

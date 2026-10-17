@@ -1,7 +1,5 @@
 # 【设置】凭证字、常用摘要、凭证模板
 
-> 原文：https://doc.iocoder.cn/fms/config/voucher/
-
 凭证字、常用摘要和凭证模板属于设置管理，由 `yudao-module-fms` 后端模块的 `config` 包实现，前端实现在 `@/views/fms/config/voucher-word`、`@/views/fms/config/digest` 和 `@/views/fms/config/voucher-template` 目录。
 
 这三类资料**不参与建账**，只服务于「录凭证」页面：

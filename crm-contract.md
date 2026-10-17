@@ -1,7 +1,5 @@
 # 【合同】合同管理、合同提醒
 
-> 原文：https://doc.iocoder.cn/crm/contract/
-
 合同模块，由 `yudao-module-crm` 后端模块的 `contract` 包实现，已经和 [BPM 工作流](bpm) 打通审批。
 
 ## 1. 合同
@@ -19,27 +17,27 @@ CREATE TABLE `crm_contract` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号，主键自增',
   `name` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '合同名称',
   `no` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '合同编号',
-  
+
   `customer_id` bigint NOT NULL COMMENT '客户编号',
   `business_id` bigint DEFAULT NULL COMMENT '商机编号',
-  
+
   `contact_last_time` datetime DEFAULT NULL COMMENT '最后跟进时间',
-  
+
   `owner_user_id` bigint DEFAULT NULL COMMENT '负责人的用户编号',
-  
+
   `process_instance_id` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '工作流编号',
   `audit_status` tinyint NOT NULL DEFAULT '0' COMMENT '审批状态',
 
   `total_product_price` decimal(24,6) DEFAULT NULL COMMENT '产品总金额',
   `discount_percent` decimal(24,6) DEFAULT NULL COMMENT '整单折扣',
   `total_price` decimal(10,2) DEFAULT NULL COMMENT '合同总金额',
-  
+
   `order_date` datetime DEFAULT NULL COMMENT '下单日期',
   `start_time` datetime DEFAULT NULL COMMENT '开始时间',
   `end_time` datetime DEFAULT NULL COMMENT '结束时间',
   `sign_contact_id` bigint DEFAULT NULL COMMENT '联系人编号',
   `sign_user_id` bigint DEFAULT NULL COMMENT '公司签约人',
-  
+
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='CRM 合同表';
 ```
@@ -69,15 +67,15 @@ CREATE TABLE `crm_contract` (
 ```SQL
 CREATE TABLE `crm_contract_product` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
-  
+
   `contract_id` bigint NOT NULL COMMENT '合同编号',
   `product_id` bigint NOT NULL COMMENT '产品编号',
-  
+
   `product_price` decimal(24,6) NOT NULL COMMENT '产品单价',
   `contract_price` decimal(24,6) NOT NULL COMMENT '合同价格',
   `count` decimal(24,6) NOT NULL COMMENT '数量',
   `total_price` decimal(24,6) NOT NULL COMMENT '总计价格',
-  
+
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=39 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC COMMENT='CRM 合同产品关联表';
 ```

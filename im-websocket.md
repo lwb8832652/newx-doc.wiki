@@ -1,7 +1,5 @@
 # 【WebSocket】实时推送与离线消息
 
-> 原文：https://doc.iocoder.cn/im/websocket/
-
 这是一篇通道层专题。好友、群聊、消息、通话各篇都会「触发推送」「支持离线补偿」，但都引到这里——本篇统一讲「消息怎么实时到对端的多个端、断线后怎么补」，业务篇不再重复。
 
 ## 1. 要解决的问题
@@ -23,7 +21,7 @@
 | 层 | 职责 | 关键实现 |
 | --- | --- | --- |
 | 接入层 | 维护 WebSocket 连接、按用户下发到多端 | 复用芋道的 WebSocket 框架 WebSocketSenderApi |
-| 推送层 | 业务事件 → 通知 DTO → 在线推送 | ImWebSocketService（事务感知 + 异步） |
+| 推送层 | 业务事件 → 通知 DTO → 在线推送 | ImWebSocketService（事务感知 + 异步）|
 | 存储层 | 消息单份入库；群消息固化可见成员 | `im_private/group/channel_message` + `receiver_user_ids` 快照 |
 | 补偿层 | 离线 / 漏推后增量拉取 | 消息 `minId` 游标 + 状态事件 `update_time + id` 游标 |
 
@@ -43,15 +41,15 @@
 
 通知按 `contentType` 大致分这几类：
 
-| 类别 | contentType（示例） | 是否入库 | 推送范围 |
+| 类别 | contentType（示例）| 是否入库 | 推送范围 |
 | --- | --- | --- | --- |
-| 聊天消息 | 文本 / 图片 / 语音 … 素材（101~125） | 是 | 会话内可见成员 |
-| 撤回 | RECALL（2101） | 是 | 会话内 |
-| 已读 / 回执 | READ（2201）/ RECEIPT（2200） | 否 | 相关方 |
-| 好友通知 | FRIEND\_REQUEST\_RECEIVED / FRIEND\_ADD 等（1201~1210） | 多数不入库（FRIEND\_ADD 入库） | 当事人多端 |
-| 群通知 | GROUP\_CREATE / GROUP\_MEMBER\_KICK 等（1501~1533） | 多数（入群申请 / 昵称 / 个人设置变更不入库） | 全员 / 相关方 |
-| 通话信令 | RTC\_CALL / 参与者加入离开（1601~1603） | 否 | 通话参与方 |
-| 通话记录 | RTC\_CALL\_START / RTC\_CALL\_END（1610 / 1611） | 是 | 会话内 |
+| 聊天消息 | 文本 / 图片 / 语音 … 素材（101~125）| 是 | 会话内可见成员 |
+| 撤回 | RECALL（2101）| 是 | 会话内 |
+| 已读 / 回执 | READ（2201）/ RECEIPT（2200）| 否 | 相关方 |
+| 好友通知 | FRIEND\_REQUEST\_RECEIVED / FRIEND\_ADD 等（1201~1210）| 多数不入库（FRIEND\_ADD 入库）| 当事人多端 |
+| 群通知 | GROUP\_CREATE / GROUP\_MEMBER\_KICK 等（1501~1533）| 多数（入群申请 / 昵称 / 个人设置变更不入库）| 全员 / 相关方 |
+| 通话信令 | RTC\_CALL / 参与者加入离开（1601~1603）| 否 | 通话参与方 |
+| 通话记录 | RTC\_CALL\_START / RTC\_CALL\_END（1610 / 1611）| 是 | 会话内 |
 
 完整内容类型清单见 [《消息》§1](im-message#_1-消息类型)。
 

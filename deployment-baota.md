@@ -1,7 +1,5 @@
 # 宝塔部署
 
-> 原文：https://doc.iocoder.cn/deployment-baota/
-
 本小节，讲解如何将前端 + 后端项目，**使用 [宝塔](https://www.bt.cn/u/Nm1mHQ)** ，部署到 dev 开发环境下的一台 Linux 服务器上。如下图所示：
 
 ![Linux 部署](images/122cd0449485.png)
@@ -128,7 +126,7 @@ url=https://download.bt.cn/install/install_lts.sh;if [ -f /usr/bin/curl ];then c
 
 #### 第三步，上传 Jar 包
 
-在宝塔首页，点击左侧的 [文件] 菜单， 在 `/www/wwwroot` 目录下，创建一个名字为 `yudao-server` 的目录。
+在宝塔首页，点击左侧的 [文件] 菜单，在 `/www/wwwroot` 目录下，创建一个名字为 `yudao-server` 的目录。
 
 之后，将 `yudao-server.jar` 上传到该目录下。如下图所示：
 
@@ -204,7 +202,7 @@ npm run build:stage ## 打包 stage 预发布环境
 
 ① 选中本地的 `dist` 内的所有文件，进行压缩。（注意，不是压缩 `dist` 文件夹，而是选中它里面所有的内容！！！）
 
-② 在宝塔首页，点击左侧的 [文件] 菜单， 在 `/www/wwwroot` 目录下，创建一个名字为 `yudao-ui-admin` 的目录。
+② 在宝塔首页，点击左侧的 [文件] 菜单，在 `/www/wwwroot` 目录下，创建一个名字为 `yudao-ui-admin` 的目录。
 
 之后，上传 `dist.zip` 到该目录下，并进行解压。最终如下图所示：
 
@@ -249,7 +247,7 @@ npm run build:stage ## 打包 stage 预发布环境
 
 #### 第三步，上传 `dist` 文件
 
-在宝塔首页，点击左侧的 [文件] 菜单， 在 `/www/wwwroot` 目录下，创建一个名字为 `yudao-ui-admin` 的目录。
+在宝塔首页，点击左侧的 [文件] 菜单，在 `/www/wwwroot` 目录下，创建一个名字为 `yudao-ui-admin` 的目录。
 
 之后，上传 `dist.zip` 到该目录下，并进行解压。最终如下图所示：
 
@@ -294,7 +292,7 @@ npm run build:stage ## 打包 stage 预发布环境
 
 ① 选中本地的 `dist` 内的所有文件，进行压缩。（注意，不是压缩 `dist` 文件夹，而是选中它里面所有的内容！！！）
 
-② 在宝塔首页，点击左侧的 [文件] 菜单， 在 `/www/wwwroot` 目录下，创建一个名字为 `yudao-ui-admin` 的目录。
+② 在宝塔首页，点击左侧的 [文件] 菜单，在 `/www/wwwroot` 目录下，创建一个名字为 `yudao-ui-admin` 的目录。
 
 之后，上传 `dist.zip` 到该目录下，并进行解压。最终如下图所示：
 
@@ -328,7 +326,7 @@ npm run build:stage ## 打包 stage 预发布环境
 
 ```Bash
 # 请将伪静态规则或自定义NGINX配置填写到此处
-location / { 
+location / {
   try_files $uri $uri/ /index.html; ## 重要！！！解决前端刷新 404 问题
 }
 
@@ -383,7 +381,7 @@ location /app-api/ { ## 后端项目 - 用户 App
 
 ```Nginx
 # 请将伪静态规则或自定义NGINX配置填写到此处
-location / { 
+location / {
   try_files $uri $uri/ /index.html; ## 重要！！！解决前端刷新 404 问题
 }
 ```

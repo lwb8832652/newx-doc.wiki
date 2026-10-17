@@ -1,7 +1,5 @@
 # 【生产】生产报工
 
-> 原文：https://doc.iocoder.cn/mes/pro/feedback/
-
 生产报工模块，由 `yudao-module-mes` 后端模块的 `pro.feedback` 包实现，是生产管理中**记录实际产出、驱动库存变更**的核心环节。
 
 生产报工是车间操作人员在完成某道工序的生产后，向系统提交实际生产数据的过程。每张报工单关联一个生产任务，记录本次报工的数量（合格品 + 不良品）、报工人、报工时间等信息，并指定审核人进行审批。审批通过后，系统会根据工序的**关键工序**和**质检工序**标识，执行不同的后续处理。
@@ -27,22 +25,22 @@
 CREATE TABLE `mes_pro_feedback` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `code` varchar(64) NOT NULL COMMENT '报工单编号',
-    
+
   `type` tinyint NOT NULL COMMENT '报工类型',
   `channel` varchar(64) DEFAULT NULL COMMENT '报工途径',
   `feedback_time` datetime DEFAULT NULL COMMENT '报工时间',
-    
+
   `workstation_id` bigint NOT NULL COMMENT '工作站编号',
   `route_id` bigint NOT NULL COMMENT '工艺路线编号',
   `process_id` bigint NOT NULL COMMENT '工序编号',
   `work_order_id` bigint NOT NULL COMMENT '生产工单编号',
   `task_id` bigint NOT NULL COMMENT '生产任务编号',
   `item_id` bigint NOT NULL COMMENT '产品物料编号',
-    
+
   `expire_date` datetime DEFAULT NULL COMMENT '过期日期',
   `lot_number` varchar(64) DEFAULT NULL COMMENT '生产批号',
   `scheduled_quantity` decimal(14,2) NOT NULL DEFAULT '0.00' COMMENT '排产数量',
-    
+
   `feedback_quantity` decimal(14,2) NOT NULL DEFAULT '0.00' COMMENT '本次报工数量',
   `qualified_quantity` decimal(14,2) NOT NULL DEFAULT '0.00' COMMENT '合格品数量',
   `unqualified_quantity` decimal(14,2) NOT NULL DEFAULT '0.00' COMMENT '不良品数量',
@@ -50,10 +48,10 @@ CREATE TABLE `mes_pro_feedback` (
   `labor_scrap_quantity` decimal(14,2) NOT NULL DEFAULT '0.00' COMMENT '工废数量',
   `material_scrap_quantity` decimal(14,2) NOT NULL DEFAULT '0.00' COMMENT '料废数量',
   `other_scrap_quantity` decimal(14,2) NOT NULL DEFAULT '0.00' COMMENT '其他废品数量',
-    
+
   `feedback_user_id` bigint DEFAULT NULL COMMENT '报工用户编号',
   `approve_user_id` bigint DEFAULT NULL COMMENT '审核用户编号',
-    
+
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '状态',
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`id`)
@@ -78,17 +76,17 @@ CREATE TABLE `mes_pro_feedback` (
 
 | 字段 | 说明 |
 | --- | --- |
-| `qualified_quantity` | 合格品数量（用户填写） |
-| `unqualified_quantity` | 不良品数量（用户填写，或由废品明细自动合计） |
-| `feedback_quantity` | 报工数量 = 合格品 + 不良品（前端自动计算，只读） |
+| `qualified_quantity` | 合格品数量（用户填写）|
+| `unqualified_quantity` | 不良品数量（用户填写，或由废品明细自动合计）|
+| `feedback_quantity` | 报工数量 = 合格品 + 不良品（前端自动计算，只读）|
 | `uncheck_quantity` | 固定为 0 |
 
 不良品可进一步拆分为三种废品分类：
 
 | 字段 | 说明 |
 | --- | --- |
-| `labor_scrap_quantity` | 工废数量（工艺操作不当导致的废品） |
-| `material_scrap_quantity` | 料废数量（原材料质量问题导致的废品） |
+| `labor_scrap_quantity` | 工废数量（工艺操作不当导致的废品）|
+| `material_scrap_quantity` | 料废数量（原材料质量问题导致的废品）|
 | `other_scrap_quantity` | 其他废品数量 |
 
 > 当 `unqualified_quantity > 0` 时，前端自动展开废品分类区域。修改废品明细时，不良品数量 = 工废 + 料废 + 其他，报工数量随之联动。
@@ -97,8 +95,8 @@ CREATE TABLE `mes_pro_feedback` (
 
 | 字段 | 说明 |
 | --- | --- |
-| `feedback_quantity` | 报工数量（用户填写，必须 > 0） |
-| `uncheck_quantity` | 待检测数量 = 报工数量（质检工序提交时自动设置） |
+| `feedback_quantity` | 报工数量（用户填写，必须 > 0）|
+| `uncheck_quantity` | 待检测数量 = 报工数量（质检工序提交时自动设置）|
 | `qualified_quantity` | 初始为 0，由 IPQC 质检完成后回写 |
 | `unqualified_quantity` | 初始为 0，由 IPQC 质检完成后回写 |
 
@@ -112,7 +110,7 @@ CREATE TABLE `mes_pro_feedback` (
 | --- | --- | --- | --- |
 | 0 | `PREPARE` | 草稿 | 编辑、提交、删除 |
 | 2 | `APPROVING` | 审批中 | 审批通过、驳回 |
-| 3 | `UNCHECK` | 待检验 | —（等待 IPQC 回调） |
+| 3 | `UNCHECK` | 待检验 | —（等待 IPQC 回调）|
 | 4 | `FINISHED` | 已完成 | — |
 
 状态流转说明
@@ -173,7 +171,7 @@ CREATE TABLE `mes_pro_feedback` (
 | `keyFlag` | `checkFlag` | 审批通过后行为 |
 | --- | --- | --- |
 | true | false | 即时生成产出单并入库，累加任务/工单数量，状态 → 已完成 |
-| true | true | 生成待检产出行，状态 → 待检验（IPQC 回调后入库并回写数量） |
+| true | true | 生成待检产出行，状态 → 待检验（IPQC 回调后入库并回写数量）|
 | false | — | 不生成产出单，不更新任务/工单数量，状态 → 已完成 |
 
 ### 1.3 管理后台

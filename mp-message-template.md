@@ -1,7 +1,5 @@
 # 模版消息
 
-> 原文：https://doc.iocoder.cn/mp/message-template/
-
 本章节，讲解模版消息的相关内容，支持对模版进行同步、删除、发送等操作，对应 [《微信公众号官方文档 —— 模板消息》](https://developers.weixin.qq.com/doc/service/guide/product/template_message/Template_Message_Interface.html)  文档。
 
 ![模版管理](images/aa3d3f22d1de.png)

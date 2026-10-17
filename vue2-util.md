@@ -1,7 +1,5 @@
 # 通用方法
 
-> 原文：https://doc.iocoder.cn/vue2/util/
-
 本小节，分享前端项目的常用方法。
 
 ## 1. `$tab` 对象

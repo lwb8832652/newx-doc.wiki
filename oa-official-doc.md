@@ -1,7 +1,5 @@
 # 【流程】公文管理
 
-> 原文：https://doc.iocoder.cn/oa/official-doc/
-
 公文管理，由 `yudao-module-oa` 后端模块的 `officialdoc` 包实现，前端实现在 `@/views/oa/officialdoc/template`、`@/views/oa/officialdoc/send`、`@/views/oa/officialdoc/receive` 目录。
 
 公文管理按「套红模板 → 公文发文 → 公文收文」组织。发文走 BPM 审批，通过后按主送、抄送部门生成收文；主送收文需签收并走办理审批，抄送仅知会、不发起流程。
@@ -153,9 +151,9 @@ main\_dept\_ids / copy\_dept\_ids（部门编号列表）与 file\_urls（附件
 
 | 状态值 | 枚举 | 说明 | 可执行操作 |
 | --- | --- | --- | --- |
-| `-1` | `NOT_START` | 未开始（草稿） | 编辑、删除、提交 |
+| `-1` | `NOT_START` | 未开始（草稿）| 编辑、删除、提交 |
 | `1` | `RUNNING` | 审批中 | 撤销 |
-| `2` | `APPROVE` | 审批通过 | —（已生成收文） |
+| `2` | `APPROVE` | 审批通过 | —（已生成收文）|
 | `3` | `REJECT` | 审批不通过 | — |
 | `4` | `CANCEL` | 已取消 | — |
 
@@ -249,8 +247,8 @@ CREATE TABLE `oa_official_doc_receive` (
 
 | 值 | 枚举 | 说明 |
 | --- | --- | --- |
-| `0` | `MAIN` | 主送（需办理，可提交 BPM） |
-| `1` | `COPY` | 抄送（仅知会，**禁止提交审批**） |
+| `0` | `MAIN` | 主送（需办理，可提交 BPM）|
+| `1` | `COPY` | 抄送（仅知会，**禁止提交审批**）|
 
 ④ `handle_status` 是办理状态，与 BPM 审批状态 `status` **分别维护**。详见 [§3.2 状态流转](#_3-2-%E7%8A%B6%E6%80%81%E6%B5%81%E8%BD%AC)。
 

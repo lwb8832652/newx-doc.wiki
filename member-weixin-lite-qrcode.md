@@ -1,7 +1,5 @@
 # 微信小程序码
 
-> 原文：https://doc.iocoder.cn/member/weixin-lite-qrcode/
-
 前置阅读文章：
 
 - [《用户体系》](user-center)

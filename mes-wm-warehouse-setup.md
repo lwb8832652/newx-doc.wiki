@@ -1,7 +1,5 @@
 # 【仓库】仓库与库区库位、条码赋码、SN码
 
-> 原文：https://doc.iocoder.cn/mes/wm/warehouse-setup/
-
 仓库基础设置模块，由 `yudao-module-mes` 后端模块的 `wm.warehouse`、`wm.barcode`、`wm.sn` 包实现，是仓储管理的**基础设施层**，为所有出入库单据和库存管理提供底层支撑。
 
 本文涉及三个子模块：
@@ -45,11 +43,11 @@ CREATE TABLE `mes_wm_warehouse` (
   `name` varchar(255) NOT NULL COMMENT '仓库名称',
   `address` varchar(255) DEFAULT NULL COMMENT '仓库地址',
   `area` decimal(14,2) DEFAULT NULL COMMENT '面积',
-    
+
   `charge_user_id` bigint DEFAULT NULL COMMENT '负责人用户编号',
-    
+
   `frozen` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否冻结',
-    
+
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 仓库';
@@ -65,7 +63,7 @@ CREATE TABLE `mes_wm_warehouse` (
 
 **业务背景**：在线边库模式下，物料从总仓库发放到车间，但未被工序消耗前，这部分物料属于在制品（WIP）。虚拟线边库在不增加物理库位管理复杂度的前提下，防止生产报工被负库存阻塞。
 
-虚拟线边库同时配套虚拟库区（`WIP_VIRTUAL_LOCATION`）和虚拟库位（`WIP_VIRTUAL_AREA`），构成完整的三级层次。 创建时会级联初始化：MesWmWarehouseAreaServiceImpl 的 `getWarehouseAreaByCode` → MesWmWarehouseLocationServiceImpl 的 `getWarehouseLocationByCode` → MesWmWarehouseServiceImpl 的 `getWarehouseByCode`，确保仓库、库区、库位三级结构同时就绪。
+虚拟线边库同时配套虚拟库区（`WIP_VIRTUAL_LOCATION`）和虚拟库位（`WIP_VIRTUAL_AREA`），构成完整的三级层次。创建时会级联初始化：MesWmWarehouseAreaServiceImpl 的 `getWarehouseAreaByCode` → MesWmWarehouseLocationServiceImpl 的 `getWarehouseLocationByCode` → MesWmWarehouseServiceImpl 的 `getWarehouseByCode`，确保仓库、库区、库位三级结构同时就绪。
 
 ### 1.2 库区表结构
 
@@ -76,13 +74,13 @@ CREATE TABLE `mes_wm_warehouse_location` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `code` varchar(64) NOT NULL COMMENT '库区编码',
   `name` varchar(255) NOT NULL COMMENT '库区名称',
-    
+
   `warehouse_id` bigint NOT NULL COMMENT '仓库编号',
-    
+
   `area` decimal(14,2) DEFAULT NULL COMMENT '面积',
-    
+
   `frozen` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否冻结',
-    
+
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 库区';
@@ -101,22 +99,22 @@ CREATE TABLE `mes_wm_warehouse_area` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `code` varchar(64) NOT NULL COMMENT '库位编码',
   `name` varchar(255) NOT NULL COMMENT '库位名称',
-    
+
   `location_id` bigint NOT NULL COMMENT '库区编号',
-    
+
   `area` decimal(14,2) DEFAULT NULL COMMENT '面积',
   `max_load` decimal(14,2) DEFAULT NULL COMMENT '最大载重',
   `position_x` int DEFAULT NULL COMMENT '位置 X',
   `position_y` int DEFAULT NULL COMMENT '位置 Y',
   `position_z` int DEFAULT NULL COMMENT '位置 Z',
-    
+
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '状态',
- 
+
   `frozen` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否冻结',
-    
+
   `allow_item_mixing` tinyint(1) NOT NULL DEFAULT '1' COMMENT '是否允许物料混放',
   `allow_batch_mixing` tinyint(1) NOT NULL DEFAULT '1' COMMENT '是否允许批次混放',
-    
+
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 库位';
@@ -165,18 +163,18 @@ CREATE TABLE `mes_wm_warehouse_area` (
 ```SQL
 CREATE TABLE `mes_wm_barcode_config` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `format` tinyint NOT NULL COMMENT '条码格式',
-    
+
   `biz_type` smallint NOT NULL COMMENT '业务类型',
-    
+
   `content_format` varchar(255) NOT NULL COMMENT '内容格式模板',
   `content_example` varchar(255) DEFAULT NULL COMMENT '内容样例',
-    
+
   `auto_generate_flag` bit(1) NOT NULL DEFAULT b'1' COMMENT '是否自动生成',
-    
+
   `default_template` varchar(255) DEFAULT NULL COMMENT '默认打印模板',
-    
+
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '状态',
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
@@ -204,20 +202,20 @@ CREATE TABLE `mes_wm_barcode_config` (
 ```SQL
 CREATE TABLE `mes_wm_barcode` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `config_id` bigint DEFAULT NULL COMMENT '条码配置编号',
-    
+
   `format` tinyint NOT NULL COMMENT '条码格式',
-    
+
   `biz_type` smallint NOT NULL COMMENT '业务类型',
   `biz_id` bigint NOT NULL COMMENT '业务编号',
   `biz_code` varchar(64) DEFAULT NULL COMMENT '业务编码',
   `biz_name` varchar(255) DEFAULT NULL COMMENT '业务名称',
-    
+
   `content` varchar(255) NOT NULL COMMENT '条码内容',
-    
+
   `status` tinyint NOT NULL DEFAULT '0' COMMENT '状态',
-    
+
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES 条码清单';
@@ -268,15 +266,15 @@ SN 码（Serial Number，序列号），由 MesWmSnController 提供接口。
 ```SQL
 CREATE TABLE `mes_wm_sn` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `uuid` varchar(64) DEFAULT NULL COMMENT '批次 UUID',
-    
+
   `code` varchar(64) NOT NULL COMMENT 'SN 码',
-    
+
   `item_id` bigint NOT NULL COMMENT '物料编号',
-    
+
   `batch_code` varchar(100) DEFAULT NULL COMMENT '批次号',
-    
+
   `work_order_id` bigint DEFAULT NULL COMMENT '生产工单编号',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB COMMENT='MES SN 码';

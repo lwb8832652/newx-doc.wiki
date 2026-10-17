@@ -1,7 +1,5 @@
 # 设备网关与子设备
 
-> 原文：https://doc.iocoder.cn/iot/gateway-sub-device/
-
 推荐阅读：
 
 - [《阿里云物联网平台 —— 网关与子设备》](https://help.aliyun.com/zh/iot/user-guide/gateways-and-sub-devices)
@@ -76,7 +74,7 @@
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `device_type` | `tinyint` | 设备类型，参见 IotProductDeviceTypeEnum 枚举 |
-| `gateway_id` | `bigint` | 网关设备 ID，子设备需要关联的网关设备 ID（直连/网关设备为空） |
+| `gateway_id` | `bigint` | 网关设备 ID，子设备需要关联的网关设备 ID（直连/网关设备为空）|
 
 ## 2. 拓扑关系管理（后台绑定）
 

@@ -1,7 +1,5 @@
 # 【销售】销售订单、出库、退货
 
-> 原文：https://doc.iocoder.cn/erp/sale/
-
 友情提示：“销售”和“采购”目前是基本一致的，只是“销售”是向“客户”卖，“采购”是从“供应商”买。
 
 销售模块，由 `yudao-module-erp` 后端模块的 `sale` 包实现，主要有销售订单、销售出库、销售退货等功能。如下图所示：
@@ -62,16 +60,16 @@ CREATE TABLE `erp_customer` (
 ```SQL
 CREATE TABLE `erp_sale_order` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `no` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '销售单编号',
-  
+
   `status` tinyint NOT NULL COMMENT '销售状态',
   `order_time` datetime NOT NULL COMMENT '下单时间',
-  
+
   `customer_id` bigint NOT NULL COMMENT '客户编号',
   `account_id` bigint DEFAULT NULL COMMENT '结算账户编号',
   `sale_user_id` bigint DEFAULT NULL COMMENT '销售用户编号',
-  
+
   `total_count` decimal(24,6) NOT NULL COMMENT '合计数量',
   `total_price` decimal(24,6) NOT NULL COMMENT '合计价格，单位：元',
   `total_product_price` decimal(24,6) NOT NULL COMMENT '合计产品价格，单位：元',
@@ -79,13 +77,13 @@ CREATE TABLE `erp_sale_order` (
   `discount_percent` decimal(24,6) NOT NULL COMMENT '优惠率，百分比',
   `discount_price` decimal(24,6) NOT NULL COMMENT '优惠金额，单位：元',
   `deposit_price` decimal(24,6) NOT NULL DEFAULT '0.000000' COMMENT '定金金额，单位：元',
-  
+
   `file_url` varchar(512) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '附件地址',
   `remark` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
-  
+
   `out_count` decimal(24,6) NOT NULL DEFAULT '0.000000' COMMENT '销售出库数量',
   `return_count` decimal(24,6) NOT NULL DEFAULT '0.000000' COMMENT '销售退货数量',
-  
+
   PRIMARY KEY (`id`),
   UNIQUE KEY `no` (`no`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='ERP 销售订单表';
@@ -110,23 +108,23 @@ CREATE TABLE `erp_sale_order` (
 ```SQL
 CREATE TABLE `erp_sale_order_items` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `order_id` bigint NOT NULL COMMENT '销售订单编号',
-  
+
   `product_id` bigint NOT NULL COMMENT '产品编号',
-  
+
   `product_unit_id` bigint NOT NULL COMMENT '产品单位单位',
   `product_price` decimal(24,6) NOT NULL COMMENT '产品单价',
   `count` decimal(24,6) NOT NULL COMMENT '数量',
   `total_price` decimal(24,6) NOT NULL COMMENT '总价',
   `tax_percent` decimal(24,6) DEFAULT NULL COMMENT '税率，百分比',
   `tax_price` decimal(24,6) DEFAULT NULL COMMENT '税额，单位：元',
-  
+
   `remark` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
-  
+
   `out_count` decimal(24,6) NOT NULL DEFAULT '0.000000' COMMENT '销售出库数量',
   `return_count` decimal(24,6) NOT NULL DEFAULT '0.000000' COMMENT '销售退货数量',
-  
+
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='ERP 销售订单项表';
 ```
@@ -169,7 +167,7 @@ CREATE TABLE `erp_sale_order_items` (
 CREATE TABLE `erp_sale_out` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `no` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '销售出库编号',
- 
+
   `status` tinyint NOT NULL COMMENT '出库状态',
   `out_time` datetime NOT NULL COMMENT '出库时间',
 
@@ -179,7 +177,7 @@ CREATE TABLE `erp_sale_out` (
 
   `order_id` bigint NOT NULL COMMENT '销售订单编号',
   `order_no` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '销售订单号',
-  
+
   `total_count` decimal(24,6) NOT NULL COMMENT '合计数量',
   `total_price` decimal(24,6) NOT NULL COMMENT '合计价格，单位：元',
   `total_product_price` decimal(24,6) NOT NULL COMMENT '合计产品价格，单位：元',
@@ -189,7 +187,7 @@ CREATE TABLE `erp_sale_out` (
   `other_price` decimal(24,6) NOT NULL DEFAULT '0.000000' COMMENT '其它金额，单位：元',
 
   `receipt_price` decimal(24,6) NOT NULL DEFAULT '0.000000' COMMENT '已收款金额，单位：元',
-  
+
   `file_url` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '附件地址',
   `remark` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`),
@@ -218,14 +216,14 @@ CREATE TABLE `erp_sale_out` (
 ```SQL
 CREATE TABLE `erp_sale_out_items` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `out_id` bigint NOT NULL COMMENT '销售出库编号',
-  
+
   `order_item_id` bigint NOT NULL COMMENT '销售订单项编号',
-  
+
   `warehouse_id` bigint NOT NULL COMMENT '仓库编号',
   `product_id` bigint NOT NULL COMMENT '产品编号',
-  
+
   `product_unit_id` bigint NOT NULL COMMENT '产品单位单位',
   `product_price` decimal(24,6) NOT NULL COMMENT '产品单价',
   `count` decimal(24,6) NOT NULL COMMENT '数量',
@@ -282,7 +280,7 @@ CREATE TABLE `erp_sale_out_items` (
 CREATE TABLE `erp_sale_return` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `no` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '销售退货编号',
-  
+
   `status` tinyint NOT NULL COMMENT '退货状态',
   `return_time` datetime NOT NULL COMMENT '退货时间',
 
@@ -292,7 +290,7 @@ CREATE TABLE `erp_sale_return` (
 
   `order_id` bigint NOT NULL COMMENT '销售订单编号',
   `order_no` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '销售订单号',
-  
+
   `total_count` decimal(24,6) NOT NULL COMMENT '合计数量',
   `total_price` decimal(24,6) NOT NULL COMMENT '合计价格，单位：元',
   `total_product_price` decimal(24,6) NOT NULL COMMENT '合计产品价格，单位：元',
@@ -302,7 +300,7 @@ CREATE TABLE `erp_sale_return` (
   `other_price` decimal(24,6) NOT NULL DEFAULT '0.000000' COMMENT '其它金额，单位：元',
 
   `refund_price` decimal(24,6) NOT NULL DEFAULT '0.000000' COMMENT '已退款金额，单位：元',
-  
+
   `file_url` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '附件地址',
   `remark` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`),
@@ -331,14 +329,14 @@ CREATE TABLE `erp_sale_return` (
 ```SQL
 CREATE TABLE `erp_sale_return_items` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `return_id` bigint NOT NULL COMMENT '销售退货编号',
-  
+
   `order_item_id` bigint NOT NULL COMMENT '销售订单项编号',
-  
+
   `warehouse_id` bigint NOT NULL COMMENT '仓库编号',
   `product_id` bigint NOT NULL COMMENT '产品编号',
-  
+
   `product_unit_id` bigint NOT NULL COMMENT '产品单位单位',
   `product_price` decimal(24,6) NOT NULL COMMENT '产品单价',
   `count` decimal(24,6) NOT NULL COMMENT '数量',

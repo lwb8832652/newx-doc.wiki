@@ -1,7 +1,5 @@
 # 单元测试
 
-> 原文：https://doc.iocoder.cn/unit-test/
-
 项目使用 Junit5 + Mockito 实现单元测试，提升代码质量、重复测试效率、部署可靠性等。
 
 截止目前，项目已经有 500+ 测试用例。

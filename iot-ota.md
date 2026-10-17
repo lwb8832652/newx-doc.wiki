@@ -1,7 +1,5 @@
 # OTA 固件升级
 
-> 原文：https://doc.iocoder.cn/iot/ota/
-
 推荐阅读：
 
 - [《阿里云物联网平台 —— OTA 升级概述》](https://help.aliyun.com/zh/iot/user-guide/ota-upgrade-overview)
@@ -29,16 +27,16 @@ CREATE TABLE `iot_ota_firmware` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '固件编号',
   `name` varchar(128) NOT NULL COMMENT '固件名称',
   `description` varchar(512) DEFAULT '' COMMENT '固件描述',
-    
+
   `version` varchar(64) NOT NULL COMMENT '版本号',
-    
+
   `product_id` bigint NOT NULL COMMENT '产品编号',
-    
+
   `file_url` varchar(1024) NOT NULL COMMENT '固件文件 URL',
   `file_size` bigint NOT NULL COMMENT '固件文件大小',
   `file_digest_algorithm` varchar(32) NOT NULL COMMENT '固件文件签名算法',
   `file_digest_value` varchar(256) NOT NULL COMMENT '固件文件签名结果',
-    
+
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='IoT OTA 固件表';
 ```
@@ -86,13 +84,13 @@ CREATE TABLE `iot_ota_task` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT '任务编号',
   `name` varchar(255) NOT NULL COMMENT '任务名称',
   `description` varchar(1000) DEFAULT NULL COMMENT '任务描述',
-    
+
   `firmware_id` bigint unsigned NOT NULL COMMENT '固件编号',
-    
+
   `status` tinyint unsigned NOT NULL DEFAULT '0' COMMENT '任务状态',
-    
+
   `device_scope` tinyint unsigned NOT NULL DEFAULT '0' COMMENT '设备升级范围',
-    
+
   `device_total_count` int unsigned NOT NULL DEFAULT '0' COMMENT '设备总数',
   `device_success_count` int unsigned NOT NULL DEFAULT '0' COMMENT '设备成功数量',
   PRIMARY KEY (`id`) USING BTREE
@@ -108,7 +106,7 @@ CREATE TABLE `iot_ota_task` (
 | 状态 | 说明 |
 | --- | --- |
 | 进行中 | 任务正在执行，设备陆续升级中 |
-| 已结束 | 所有设备都已完成升级（成功/失败/取消） |
+| 已结束 | 所有设备都已完成升级（成功/失败/取消）|
 | 已取消 | 任务被管理员手动取消 |
 
 ④ `device_scope`：设备升级范围，参见 IotOtaTaskDeviceScopeEnum 枚举：
@@ -151,17 +149,17 @@ CREATE TABLE `iot_ota_task` (
 ```SQL
 CREATE TABLE `iot_ota_task_record` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT '记录编号',
-    
+
   `firmware_id` bigint unsigned NOT NULL COMMENT '固件编号',
   `task_id` bigint unsigned NOT NULL COMMENT '任务编号',
   `device_id` bigint unsigned NOT NULL COMMENT '设备编号',
   `from_firmware_id` bigint unsigned DEFAULT NULL COMMENT '来源固件编号',
-    
+
   `status` tinyint unsigned NOT NULL DEFAULT '0' COMMENT '升级状态',
-    
+
   `progress` tinyint unsigned NOT NULL DEFAULT '0' COMMENT '升级进度（0-100）',
   `description` varchar(500) DEFAULT NULL COMMENT '升级进度描述',
-    
+
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='IoT OTA 升级任务记录表';
 ```
@@ -210,8 +208,8 @@ OTA 升级过程中，平台与设备之间通过消息进行通信。下面以 
 
 | 方向 | 说明 | Method | MQTT Topic | 消息格式 |
 | --- | --- | --- | --- | --- |
-| 平台 → 设备 | 「4.1 平台推送升级消息」 | `thing.ota.upgrade` | `/sys/{productKey}/{deviceName}/thing/ota/upgrade` | IotDeviceOtaUpgradeReqDTO |
-| 设备 → 平台 | 「4.2 设备上报升级进度」 | `thing.ota.progress` | `/sys/{productKey}/{deviceName}/thing/ota/progress` | IotDeviceOtaProgressReqDTO |
+| 平台 → 设备 | 「4.1 平台推送升级消息」| `thing.ota.upgrade` | `/sys/{productKey}/{deviceName}/thing/ota/upgrade` | IotDeviceOtaUpgradeReqDTO |
+| 设备 → 平台 | 「4.2 设备上报升级进度」| `thing.ota.progress` | `/sys/{productKey}/{deviceName}/thing/ota/progress` | IotDeviceOtaProgressReqDTO |
 
 > 参见 IotDeviceMessageMethodEnum 枚举中的 `OTA_UPGRADE` 和 `OTA_PROGRESS`。Topic DTO 位于 `yudao-module-iot-core` 模块的 `core/topic/ota` 包下。
 
@@ -235,8 +233,8 @@ OTA 升级过程中，平台与设备之间通过消息进行通信。下面以 
 | --- | --- |
 | `version` | 目标固件版本号 |
 | `fileUrl` | 固件文件下载地址 |
-| `fileSize` | 固件文件大小（字节） |
-| `fileDigestAlgorithm` | 文件签名算法（目前为 MD5） |
+| `fileSize` | 固件文件大小（字节）|
+| `fileDigestAlgorithm` | 文件签名算法（目前为 MD5）|
 | `fileDigestValue` | 文件签名值，用于设备端校验固件完整性 |
 
 ### 4.2 设备上报升级进度
@@ -258,7 +256,7 @@ OTA 升级过程中，平台与设备之间通过消息进行通信。下面以 
 | --- | --- |
 | `version` | 正在升级的固件版本号 |
 | `status` | 升级状态，参见 IotOtaTaskRecordStatusEnum 枚举 |
-| `progress` | 升级进度百分比（0-100） |
-| `description` | 升级进度描述（可选） |
+| `progress` | 升级进度百分比（0-100）|
+| `description` | 升级进度描述（可选）|
 
 平台收到设备上报的进度消息后，由 IotDeviceMessageServiceImpl 路由到 IotOtaTaskRecordService 的 `#updateOtaRecordProgress(...)` 方法进行处理：更新升级记录的状态和进度，升级成功时自动更新设备固件版本号，并检查任务是否全部完成。

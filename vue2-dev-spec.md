@@ -1,7 +1,5 @@
 # 开发规范
 
-> 原文：https://doc.iocoder.cn/vue2/dev-spec/
-
 ## 1. view 页面
 
 在 [`@views`](https://github.com/yudaocode/yudao-ui-admin-vue2/tree/master/src/views)  目录下，每个模块对应一个目录，它的所有功能的 `.vue` 都放在该目录里。

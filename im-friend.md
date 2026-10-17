@@ -1,7 +1,5 @@
 # 【好友】好友关系、好友申请
 
-> 原文：https://doc.iocoder.cn/im/friend/
-
 好友是 IM 私聊的前提：只有互为好友（且未被对方拉黑），才能给对方发私聊消息。好友模块由 `yudao-module-im` 后端模块的 `friend` 包实现，用户侧前端在 `@/views/im/home` 的「通讯录」页。
 
 本文涉及好友关系表 `im_friend`、好友申请表 `im_friend_request` 两张表，二者都通过 `user_id` 关联到系统用户（AdminUser），并由「申请记录 → 同意后写入好友关系」串起：
@@ -111,7 +109,7 @@ CREATE TABLE `im_friend_request` (
 
 | 处理结果 | 含义 | 可执行操作 |
 | --- | --- | --- |
-| 0 未处理 | 等待接收方验证 | 同意（`agreeFriendRequest`）、拒绝（`refuseFriendRequest`） |
+| 0 未处理 | 等待接收方验证 | 同意（`agreeFriendRequest`）、拒绝（`refuseFriendRequest`）|
 | 1 同意 | 已成为好友 | — |
 | 2 拒绝 | 已拒绝 | — |
 

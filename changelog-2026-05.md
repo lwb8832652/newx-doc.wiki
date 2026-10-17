@@ -1,7 +1,5 @@
 # 【v2026-05】
 
-> 原文：https://doc.iocoder.cn/changelog/2026-05/
-
 ## 新增 WMS 仓储管理系统，完成 Vben5 IoT/MES/WMS 双端适配
 
 ### 📈 Statistic

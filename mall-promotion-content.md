@@ -1,7 +1,5 @@
 # 【营销】内容管理
 
-> 原文：https://doc.iocoder.cn/mall/promotion-content/
-
 本小节，我们来讲 [商城系统 -> 营销中心 -> 内容管理] 菜单下的相关内容。
 
 ## 1. 文章管理
@@ -43,7 +41,7 @@ CREATE TABLE `promotion_article` (
   `recommend_hot` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否热门(小程序)',
   `recommend_banner` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否轮播图(小程序)',
   `browse_count` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '浏览次数',
-  
+
   `spu_id` bigint NOT NULL DEFAULT '0' COMMENT '关联商品编号',
 
   PRIMARY KEY (`id`) USING BTREE

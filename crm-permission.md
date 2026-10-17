@@ -1,7 +1,5 @@
 # 【通用】数据权限
 
-> 原文：https://doc.iocoder.cn/crm/permission/
-
 数据权限，由 `yudao-module-crm` 后端模块的 `permission` 包实现，支持某个人对某个数据（线索、客户、商机、合同等等），有对应的权限。
 
 目前权限由 CrmPermissionLevelEnum 枚举，包括 3 种：`OWNER`（负责人）、`WRITE`（读写）、`READ`（只读），并且 `OWNER > WRITE > READ`。
@@ -26,10 +24,10 @@ CREATE TABLE `crm_permission` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
 
   `user_id` bigint NOT NULL DEFAULT '0' COMMENT '用户编号',
-  
+
   `biz_type` tinyint NOT NULL DEFAULT '100' COMMENT '数据类型',
   `biz_id` bigint NOT NULL DEFAULT '0' COMMENT '数据编号',
-  
+
   `level` int NOT NULL DEFAULT '0' COMMENT '会员等级',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=86 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='CRM 数据权限表';

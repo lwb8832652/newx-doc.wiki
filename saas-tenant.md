@@ -1,7 +1,5 @@
 # SaaS 多租户【字段隔离】
 
-> 原文：https://doc.iocoder.cn/saas-tenant/
-
 本章节，将介绍多租户的基础知识、以及怎样使用多租户的功能。
 
 相关的视频教程：
@@ -45,7 +43,7 @@
 ![SCHEMA 模式](images/cbcc6e8deb04.png)
 
 - 优点：为安全性要求较高的租户提供了一定程度的逻辑数据隔离，并不是完全隔离；每个数据库可以支持更多的租户数量。
-- 缺点：如果出现故障，数据恢复比较困难，因为恢复数据库将牵扯到其他租户的数据； 如果需要跨租户统计数据，存在一定困难。
+- 缺点：如果出现故障，数据恢复比较困难，因为恢复数据库将牵扯到其他租户的数据；如果需要跨租户统计数据，存在一定困难。
 
 ### 2.3 COLUMN 模式
 
@@ -208,9 +206,9 @@ tenant_id = ${@cn.iocoder.yudao.framework.tenant.core.context.TenantContextHolde
 @TableName("system_dict_data")
 @TenantIgnore // <--- 重要！！！
 public class DictDataDO extends BaseDO {
-    
+
     // ... 省略属性
-    
+
 }
 ```
 
@@ -258,7 +256,7 @@ public class RoleServiceImpl implements RoleService {
     @Resource
     @Lazy // 注入自己，所以延迟加载
     private RoleService self;
-    
+
     @Override
     @PostConstruct
     @TenantIgnore // 忽略自动多租户，全局初始化缓存

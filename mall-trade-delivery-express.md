@@ -1,7 +1,5 @@
 # 【交易】快递发货
 
-> 原文：https://doc.iocoder.cn/mall/trade-delivery-express/
-
 ## 1. 快递公司
 
 ### 1.1 表结构
@@ -67,12 +65,12 @@ CREATE TABLE `trade_delivery_express_template` (
 ```SQL
 CREATE TABLE `trade_delivery_express_template_charge` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号，自增',
-  
+
   `template_id` bigint NOT NULL COMMENT '快递运费模板编号',
   `charge_mode` tinyint NOT NULL COMMENT '配送计费方式',
-  
+
   `area_ids` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '配送区域 id',
-  
+
   `start_count` double NOT NULL COMMENT '首件数量',
   `start_price` int NOT NULL COMMENT '起步价，单位：分',
   `extra_count` double NOT NULL COMMENT '续件数量',
@@ -96,11 +94,11 @@ CREATE TABLE `trade_delivery_express_template_charge` (
 ```SQL
 CREATE TABLE `trade_delivery_express_template_free` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  
+
   `template_id` bigint NOT NULL COMMENT '快递运费模板编号',
-  
+
   `area_ids` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '包邮区域 id',
-  
+
   `free_price` int NOT NULL COMMENT '包邮金额，单位：分',
   `free_count` int NOT NULL DEFAULT '0' COMMENT '包邮件数,',
   PRIMARY KEY (`id`) USING BTREE

@@ -1,7 +1,5 @@
 # 异步任务
 
-> 原文：https://doc.iocoder.cn/async-task/
-
 [`yudao-spring-boot-starter-job`](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-framework/yudao-spring-boot-starter-job/)  技术组件，除了提供定时任务的功能，还提供了 Async 异步任务的能力。系统使用异步任务，提升执行效率。例如说：
 
 - [操作日志模块](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-module-system/src/main/java/cn/iocoder/yudao/module/system/service/logger/OperateLogServiceImpl.java#L42-L56) ，异步记录【操作日志】

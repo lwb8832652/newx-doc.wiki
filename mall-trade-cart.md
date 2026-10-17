@@ -1,7 +1,5 @@
 # 【交易】购物车
 
-> 原文：https://doc.iocoder.cn/mall/trade-cart/
-
 ## 1. 表结构
 
 购物车表，由 `yudao-module-trade` 后端模块的 `cart` 包实现。表结构如下：
@@ -11,12 +9,12 @@
 ```SQL
 CREATE TABLE `trade_cart`  (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号，唯一自增。',
-    
+
   `user_id` bigint NOT NULL COMMENT '用户编号',
-    
+
   `spu_id` bigint NOT NULL COMMENT '商品 SPU 编号',
   `sku_id` bigint NOT NULL COMMENT '商品 SKU 编号',
-  
+
   `count` int NOT NULL COMMENT '商品购买数量',
   `selected` bit(1) NOT NULL DEFAULT b'1' COMMENT '是否选中',
   PRIMARY KEY (`id`) USING BTREE

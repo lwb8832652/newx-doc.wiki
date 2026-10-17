@@ -1,7 +1,5 @@
 # 【生产】生产工单
 
-> 原文：https://doc.iocoder.cn/mes/pro/work-order/
-
 生产工单模块，由 `yudao-module-mes` 后端模块的 `pro.workorder` 包实现，是 MES 系统中**生产执行的核心驱动单据**。
 
 生产工单是工厂车间执行生产的指令，其来源可以是客户订单也可以是库存备货要求，核心信息为"生产的产品"、"生产的数量"、"需求日期"。保存工单后，系统会自动根据产品 BOM 配置，计算出依赖的物资需求数量。若一个产成品依赖多个半成品，可为每个半成品生成子工单；按此逻辑逐层追溯到原材料级别，即可实现最终产品到原材料的完整工单分解。
@@ -73,10 +71,10 @@ CREATE TABLE `mes_pro_work_order` (
 
 | 字段 | 说明 |
 | --- | --- |
-| `quantity` | 计划生产数量（创建时填写） |
-| `quantity_produced` | 已生产数量（自行生产：关键非质检工序审批通过时即时累加，关键质检工序在 IPQC 完成后累加，非关键工序不更新；外协工单：外协入库单完成时累加） |
-| `quantity_changed` | 调整数量（预留字段，当前后端暂无自动回写逻辑） |
-| `quantity_scheduled` | 已排产数量（预留字段，当前后端暂无自动回写逻辑） |
+| `quantity` | 计划生产数量（创建时填写）|
+| `quantity_produced` | 已生产数量（自行生产：关键非质检工序审批通过时即时累加，关键质检工序在 IPQC 完成后累加，非关键工序不更新；外协工单：外协入库单完成时累加）|
+| `quantity_changed` | 调整数量（预留字段，当前后端暂无自动回写逻辑）|
+| `quantity_scheduled` | 已排产数量（预留字段，当前后端暂无自动回写逻辑）|
 
 ⑦ `client_id` 关联 `mes_md_client` 表（客户）。前端仅在来源类型为客户订单（`ORDER`）时展示客户选择控件；但后端 `validateWorkOrderSaveData()` 会在产品批次配置 `clientFlag=true` 时强制要求 `clientId`，因此库存备货等其他场景下该字段也可能存在值。详见 [《【基础】客户管理、供应商管理》](mes-md-client-vendor)。
 
@@ -146,11 +144,11 @@ mes\_pro\_work\_order\_bom 表结构
 ```SQL
 CREATE TABLE `mes_pro_work_order_bom` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-    
+
   `work_order_id` bigint NOT NULL COMMENT '生产工单编号',
-    
+
   `item_id` bigint NOT NULL COMMENT 'BOM 物料编号',
-  
+
   `quantity` decimal(14,2) NOT NULL DEFAULT '0.00' COMMENT '预计使用量',
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`id`)

@@ -1,7 +1,5 @@
 # 通用方法
 
-> 原文：https://doc.iocoder.cn/admin-uniapp/util/
-
 本小节，分享前端项目的常用方法和工具类。
 
 ## 1. 工具类
@@ -10,7 +8,7 @@
 
 | 文件 | 作用 |
 | --- | --- |
-| `index.ts` | 通用工具（路由解析、页面跳转、环境配置等） |
+| `index.ts` | 通用工具（路由解析、页面跳转、环境配置等）|
 | `date.ts` | 日期格式化、相对时间 |
 | `tree.ts` | 树形结构构建、查找 |
 | `constants.ts` | 枚举常量导出 |
@@ -57,7 +55,7 @@ DICT_TYPE.BPM_TASK_STATUS // 'bpm_task_status'
 
 | 文件 | 模块 |
 | --- | --- |
-| `biz-system-enum.ts` | 系统模块（状态、菜单类型、角色类型等） |
+| `biz-system-enum.ts` | 系统模块（状态、菜单类型、角色类型等）|
 | `biz-infra-enum.ts` | 基础设施模块 |
 | `biz-bpm-enum.ts` | 工作流模块 |
 

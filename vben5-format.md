@@ -1,7 +1,5 @@
 # 代码格式化
 
-> 原文：https://doc.iocoder.cn/vben5/format/
-
 友情提示
 
 强烈建议先阅读 Vben Admin 官方文档，了解框架的基础概念和使用方式：

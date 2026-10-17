@@ -1,7 +1,5 @@
 # Redis 缓存
 
-> 原文：https://doc.iocoder.cn/redis-cache/
-
 [`yudao-spring-boot-starter-redis`](https://github.com/YunaiV/ruoyi-vue-pro/blob/master/yudao-framework/yudao-spring-boot-starter-redis/)  技术组件，使用 Redis 实现缓存的功能，它有 2 种使用方式：
 
 - 编程式缓存：基于 Spring Data Redis 框架的 RedisTemplate 操作模板

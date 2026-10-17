@@ -1,7 +1,5 @@
 # 功能列表
 
-> 原文：https://doc.iocoder.cn/feature/
-
 **芋道**，以开发者为中心，打造中国第一流的快速开发平台，全部开源，个人与企业可 100% 免费使用。
 
 ![架构图](images/0b539a47a9c9.png)
@@ -131,7 +129,7 @@
 | 条件分支 | （排它分支）用于在流程中实现决策，即根据条件选择一个分支执行 | ✅ |
 | 并行分支 | 允许将流程分成多条分支，不进行条件判断，所有分支都会执行 | ✅ |
 | 包容分支 | （条件分支 + 并行分支的结合体）允许基于条件选择多条分支执行，但如果没有任何一个分支满足条件，则可以选择默认分支 | ✅ |
-| 路由分支 | 根据条件选择一个分支执行（重定向到指定配置节点），也可以选择默认分支执行（继续往下执行） | ✅ |
+| 路由分支 | 根据条件选择一个分支执行（重定向到指定配置节点），也可以选择默认分支执行（继续往下执行）| ✅ |
 | 触发节点 | 执行到该节点，触发 HTTP 请求、HTTP 回调、更新数据、删除数据等 | ✅ |
 | 延迟节点 | 执行到该节点，审批等待一段时间再执行，支持固定时长、固定日期等 | ✅ |
 | 拓展设置 | 流程前置/后置通知，节点（任务）前置、后置通知，流程报表，自动审批去重，自定流程编号、标题、摘要，流程报表等 | ✅ |
@@ -171,7 +169,7 @@
 
 ### 商城系统
 
-演示地址：[https://doc.iocoder.cn/mall-preview/](mall-preview)
+[在线演示](mall-preview)
 
 ![功能图](images/6bc6ad03658c.png)
 
@@ -189,13 +187,13 @@
 
 ### ERP 系统
 
-演示地址：[https://doc.iocoder.cn/erp-preview/](erp-preview)
+[在线演示](erp-preview)
 
 ![功能图](images/4baedfd29af0.png)
 
 ### WMS 系统
 
-演示地址：[https://doc.iocoder.cn/wms-preview/](wms-preview)
+[在线演示](wms-preview)
 
 ![功能图](images/ba65a76316a3.png)
 
@@ -203,13 +201,13 @@
 
 ### CRM 系统
 
-演示地址：[https://doc.iocoder.cn/crm-preview/](crm-preview)
+[在线演示](crm-preview)
 
 ![功能图](images/5f5b9a5f7182.png)
 
 ### MES 系统
 
-演示地址：[https://doc.iocoder.cn/mes-preview/](mes-preview)
+[在线演示](mes-preview)
 
 ![功能图](images/ff0b4b0340b0.png)
 
@@ -217,7 +215,7 @@
 
 ### HRM 人力资源管理系统
 
-演示地址：[https://doc.iocoder.cn/hrm-preview/](hrm-preview)
+[在线演示](hrm-preview)
 
 HRM 面向企业人力资源管理场景，覆盖组织、员工、招聘、考勤、社保、薪资和绩效，并提供员工自助端与 uni-app 移动端。
 
@@ -227,7 +225,7 @@ HRM 面向企业人力资源管理场景，覆盖组织、员工、招聘、考�
 
 ### FMS 财务管理系统
 
-演示地址：[https://doc.iocoder.cn/fms-preview/](fms-preview)
+[在线演示](fms-preview)
 
 FMS 以账套为核算主体，覆盖账套设置、凭证管理、账簿查询、财务报表和期末结账，并提供 Vue3 + Element Plus 管理后台与 uni-app 移动端。
 
@@ -237,7 +235,7 @@ FMS 以账套为核算主体，覆盖账套设置、凭证管理、账簿查询�
 
 ### PMS 项目管理系统
 
-演示地址：[https://doc.iocoder.cn/pms-preview/](pms-preview)
+[在线演示](pms-preview)
 
 PMS 面向企业项目与知识协作场景，覆盖项目、迭代、工作项、工时、知识库和文档，并提供 Vue3 + Element Plus 管理后台与 uni-app 移动端。
 
@@ -247,7 +245,7 @@ PMS 面向企业项目与知识协作场景，覆盖项目、迭代、工作项�
 
 ### OA 协同办公系统
 
-演示地址：[https://doc.iocoder.cn/oa-preview/](oa-preview)
+[在线演示](oa-preview)
 
 OA 面向企业日常协作和行政办公场景，覆盖日程、任务、计划、汇报、公告、通讯录、笔记、企业邮箱、企业云盘、公文和各类办公申请，并提供 Vue3 + Element Plus 管理后台与 uni-app 移动端。
 
@@ -257,7 +255,7 @@ OA 面向企业日常协作和行政办公场景，覆盖日程、任务、计�
 
 ### AI 大模型
 
-演示地址：[https://doc.iocoder.cn/ai-preview/](ai-preview)
+[在线演示](ai-preview)
 
 ![功能图](images/a1b98fbb12bc.png)
 
@@ -265,7 +263,7 @@ OA 面向企业日常协作和行政办公场景，覆盖日程、任务、计�
 
 ### IoT 物联网
 
-演示地址：[https://doc.iocoder.cn/iot/build](iot-build)
+[在线演示](iot-build)
 
 ![功能图](images/8db3458deb2e.png)
 
@@ -273,7 +271,7 @@ OA 面向企业日常协作和行政办公场景，覆盖日程、任务、计�
 
 ### IM 即时通讯
 
-演示地址：[https://doc.iocoder.cn/im-preview/](im-preview)
+[在线演示](im-preview)
 
 ![功能图](images/b4afaf4aea24.png)
 

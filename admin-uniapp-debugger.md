@@ -1,7 +1,5 @@
 # IDE 调试
 
-> 原文：https://doc.iocoder.cn/admin-uniapp/debugger/
-
 除了使用 Chrome 调试 JS 代码外，我们也可以使用 IDEA / WebStorm 或 VS Code 进行代码的调试。
 
 ## 1. IDEA 调试

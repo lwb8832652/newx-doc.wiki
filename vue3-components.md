@@ -1,7 +1,5 @@
 # 系统组件
 
-> 原文：https://doc.iocoder.cn/vue3/components/
-
 ## 1. 常用组件
 
 ### 1.1 Editor 富文本组件
