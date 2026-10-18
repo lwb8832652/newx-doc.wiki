@@ -15,24 +15,24 @@
 
 按表数排序：
 
-| 模块 | 版本 | 表数 | 大小 | 关键表 |
-| --- | --- | --- | --- | --- |
-| MES | 2026-09-26 | 133 | 616 KB | `mes_pro_*`、`mes_wm_*`、`mes_cal_*` |
-| HRM | 2026-08-04 | 50 | 1.1 MB | `hrm_employee`、`hrm_salary_*`、`hrm_performance_*` |
-| 商城 | 2026-04-18 | 49 | 1.0 MB | `mall_product_*`、`mall_order_*`、`mall_promotion_*` |
-| OA | 2026-09-18 | 49 | 298 KB | `oa_leave`、`oa_expense`、`oa_attendance_*` |
-| ERP | 2026-04-18 | 33 | 76 KB | `erp_purchase_*`、`erp_sale_*`、`erp_stock_*` |
-| PMS | 2026-09-03 | 33 | 343 KB | `pms_project`、`pms_task`、`pms_kb_*` |
-| FMS | 2026-09-26 | 30 | 917 KB | `fms_account_set`、`fms_voucher_*` |
-| CRM | 2026-09-19 | 21 | 102 KB | `crm_customer`、`crm_business`、`crm_contract` |
-| IM | 2026-06-20 | 17 | 379 KB | `im_conversation`、`im_message`、`im_group` |
-| IoT | 2026-06-20 | 16 | 115 KB | `iot_device`、`iot_product`、`iot_rule_*` |
-| WMS | 2026-05-15 | 16 | 82 KB | `wms_warehouse`、`wms_inventory`、`wms_order_*` |
-| 支付 | 2026-04-18 | 14 | 655 KB | `pay_app`、`pay_order`、`pay_refund` |
-| AI 大模型 | 2026-04-16 | 13 | 2.1 MB | `ai_model`、`ai_chat_*`、`ai_knowledge_*` |
-| 会员中心 | 2026-05-30 | 11 | 83 KB | `member_user`、`member_level`、`member_point_*` |
-| 工作流 | 2026-04-18 | 8 | 902 KB | `bpm_definition`、`bpm_task`、`bpm_process_instance` |
-| 微信公众号 | 2026-04-18 | 8 | 22 KB | `mp_account`、`mp_material`、`mp_menu` |
+| 模块 | 版本 | 表数 | 大小 | 关键表 | 文档 |
+| --- | --- | --- | --- | --- | --- |
+| MES | 2026-09-26 | 133 | 616 KB | `mes_pro_*`、`mes_wm_*`、`mes_cal_*` | [功能开启](https://lwb8832652.github.io/newx-doc/mes/build) |
+| HRM | 2026-08-04 | 50 | 1.1 MB | `hrm_employee`、`hrm_salary_*`、`hrm_performance_*` | [功能开启](https://lwb8832652.github.io/newx-doc/hrm/build) |
+| 商城 | 2026-04-18 | 49 | 1.0 MB | `mall_product_*`、`mall_order_*`、`mall_promotion_*` | [功能开启](https://lwb8832652.github.io/newx-doc/mall/build) |
+| OA | 2026-09-18 | 49 | 298 KB | `oa_leave`、`oa_expense`、`oa_attendance_*` | [功能开启](https://lwb8832652.github.io/newx-doc/oa/build) |
+| ERP | 2026-04-18 | 33 | 76 KB | `erp_purchase_*`、`erp_sale_*`、`erp_stock_*` | [功能开启](https://lwb8832652.github.io/newx-doc/erp/build) |
+| PMS | 2026-09-03 | 33 | 343 KB | `pms_project`、`pms_task`、`pms_kb_*` | [功能开启](https://lwb8832652.github.io/newx-doc/pms/build) |
+| FMS | 2026-09-26 | 30 | 917 KB | `fms_account_set`、`fms_voucher_*` | [功能开启](https://lwb8832652.github.io/newx-doc/fms/build) |
+| CRM | 2026-09-19 | 21 | 102 KB | `crm_customer`、`crm_business`、`crm_contract` | [功能开启](https://lwb8832652.github.io/newx-doc/crm/build) |
+| IM | 2026-06-20 | 17 | 379 KB | `im_conversation`、`im_message`、`im_group` | [功能开启](https://lwb8832652.github.io/newx-doc/im/build) |
+| IoT | 2026-06-20 | 16 | 115 KB | `iot_device`、`iot_product`、`iot_rule_*` | [功能开启](https://lwb8832652.github.io/newx-doc/iot/build) |
+| WMS | 2026-05-15 | 16 | 82 KB | `wms_warehouse`、`wms_inventory`、`wms_order_*` | [功能开启](https://lwb8832652.github.io/newx-doc/wms/build) |
+| 支付 | 2026-04-18 | 14 | 655 KB | `pay_app`、`pay_order`、`pay_refund` | [功能开启](https://lwb8832652.github.io/newx-doc/pay/build) |
+| AI 大模型 | 2026-04-16 | 13 | 2.1 MB | `ai_model`、`ai_chat_*`、`ai_knowledge_*` | [功能开启](https://lwb8832652.github.io/newx-doc/ai/build) |
+| 会员中心 | 2026-05-30 | 11 | 83 KB | `member_user`、`member_level`、`member_point_*` | [功能开启](https://lwb8832652.github.io/newx-doc/member/build) |
+| 工作流 | 2026-04-18 | 8 | 902 KB | `bpm_definition`、`bpm_task`、`bpm_process_instance` | [功能开启](https://lwb8832652.github.io/newx-doc/bpm) |
+| 微信公众号 | 2026-04-18 | 8 | 22 KB | `mp_account`、`mp_material`、`mp_menu` | [功能开启](https://lwb8832652.github.io/newx-doc/mp/build) |
 
 > 工作流那份 902 KB 里大部分是 Flowable 的流程定义数据（335 条 INSERT），表本身只有 8 张。
 
