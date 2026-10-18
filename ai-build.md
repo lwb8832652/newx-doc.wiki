@@ -31,7 +31,7 @@ AI 系统，后端由 `yudao-module-ai` 模块实现，前端由 `yudao-ui-admin
 
 ## 2. 第二步，导入 SQL
 
-点击 [`ai-2025-08-29.sql.zip`](https://t.zsxq.com/09F92)  下载附件，解压出 SQL 文件，然后导入到数据库中。
+点击 [下载 SQL](https://lwb8832652.github.io/newx-doc/sql/ai.sql) 直接下载 SQL 文件，导入到数据库中。
 
 友情提示：↑↑↑ ai.sql 是可以点击下载的！ ↑↑↑
 

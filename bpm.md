@@ -29,7 +29,7 @@ BPM 系统，后端由 `yudao-module-bpm` 模块实现，前端由 `yudao-ui-adm
 
 ## 2. 第二步，导入 SQL
 
-点击 [`bpm-2025-10-04.sql.zip`](https://t.zsxq.com/150EPtWgV)  下载附件，解压出 SQL 文件，然后导入到数据库中。
+点击 [下载 SQL](https://lwb8832652.github.io/newx-doc/sql/bpm.sql) 直接下载 SQL 文件，导入到数据库中。
 
 友情提示：↑↑↑ bpm.sql 是可以点击下载的！ ↑↑↑
 

@@ -34,7 +34,7 @@
 
 ### 2.2 第二步，导入 SQL
 
-点击 [`member-2024-01-18.sql.zip`](https://t.zsxq.com/16XkmImMO)  下载附件，解压出 SQL 文件，然后导入到数据库中。
+点击 [下载 SQL](https://lwb8832652.github.io/newx-doc/sql/member.sql) 直接下载 SQL 文件，导入到数据库中。
 
 友情提示：↑↑↑ member.sql 是可以点击下载的！ ↑↑↑
 

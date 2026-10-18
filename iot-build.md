@@ -30,7 +30,7 @@ IoT 系统（对标 [阿里云物联网](https://help.aliyun.com/zh/iot/) ），
 
 ## 2. 第二步，导入 SQL
 
-① 点击 [`iot-2026-02-10.sql.zip`](https://t.zsxq.com/dQTQ2)  下载附件，解压出 SQL 文件，然后导入到数据库中。
+① 点击 [下载 SQL](https://lwb8832652.github.io/newx-doc/sql/iot.sql) 直接下载 SQL 文件，导入到数据库中。
 
 所有表名字，都使用 `iot_` 作为前缀。
 

@@ -34,7 +34,7 @@ OA 系统，后端由 `yudao-module-oa` 模块实现，前端由 `yudao-ui-admin
 
 ## 2. 第二步，导入 SQL
 
-点击 [`oa.sql.zip`](https://t.zsxq.com/pgX9C)  下载附件，解压出 SQL 文件，然后导入到数据库中。如下图所示：
+点击 [下载 SQL](https://lwb8832652.github.io/newx-doc/sql/oa.sql) 直接下载 SQL 文件，导入到数据库中。如下图所示：
 
 友情提示：↑↑↑ oa.sql 是可以点击下载的！ ↑↑↑
 

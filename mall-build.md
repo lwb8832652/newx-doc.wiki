@@ -52,7 +52,7 @@
 
 ### 2.2 第二步，导入 SQL
 
-点击 [`mall-2025-05-12.sql.zip`](https://t.zsxq.com/15mDotnaB)  下载附件，解压出 SQL 文件，然后导入到数据库中。
+点击 [下载 SQL](https://lwb8832652.github.io/newx-doc/sql/mall.sql) 直接下载 SQL 文件，导入到数据库中。
 
 友情提示：↑↑↑ mall.sql 是可以点击下载的！ ↑↑↑
 
